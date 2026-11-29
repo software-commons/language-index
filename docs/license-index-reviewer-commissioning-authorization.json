@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "kind": "standing-reviewer-commissioning-owner-authorization",
+  "repository": "software-commons/license-index",
+  "repository_id": 1468281504,
+  "base_ref": "main",
+  "ruleset_id": 27875276,
+  "review_app_id": 5893334,
+  "delegate": "Codex",
+  "scope": "license-index-authorized-development",
+  "actions": [
+    "validate-reviewer-revisions",
+    "commission-reviewer-revisions-on-the-isolated-trial",
+    "activate-independently-verified-reviewer-revisions",
+    "restore-a-previously-verified-revision"
+  ],
+  "authorization_model": "No repeat owner authorization is required for an activation satisfying every condition in this grant. The named owner-authorization ref must still point to this signed grant.",
+  "revocation": "owner-revocation-or-supersession",
+  "preserved_controls": [
+    "Independent SCES/SCIRS scientific research and review",
+    "Distinct technical admission and final merge-group reviews",
+    "Exact workflow, attempt, job, App, repository, ref, tree and commit bindings",
+    "The existing strict native CI checks and singleton protected queue with zero bypass actors",
+    "Candidate trust isolation and repository-scoped App privileges"
+  ],
+  "commissioning_requirements": [
+    "Authenticate this live GitHub-signed Software Commons owner grant before activation.",
+    "Review the exact revision and its policy binding in a separate independent execution.",
+    "Use the existing isolated trial to verify exact successful admission and final merge-group review, required GitHub CI, evidence delivery, and refusal of a changed or stale target.",
+    "Activate only the reviewed executable digest against the observed predecessor pin. Preserve the previous verified digest and all commissioning receipts.",
+    "Keep the current verified revision in production whenever required validation is inconclusive, failed, or stale."
+  ],
+  "reserved_actions": [
+    "Changes to protected rulesets, bypass actors, App permissions, SCES/SCIRS requirements, or publication authority",
+    "Public dataset release"
+  ],
+  "prior_campaign_grant": "108cfb53739c469a680ef9071f1e2c7754131a49"
+}
