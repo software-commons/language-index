@@ -1,0 +1,1 @@
+{"basis":{"id":"firebase-firestore-template-8d41","kind":"source","revision":1},"citation":{"locator":"templates/init/firestore/firestore.rules, lines 1-18","modality":"descriptive"},"claim":{"id":"firebase-cli-8d41-firestore-rule-template","kind":"claim","revision":1},"id":"supports-firebase-cli-8d41-template","kind":"dependency","relation":"support","revision":1}
