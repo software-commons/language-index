@@ -1,0 +1,64 @@
+{
+  "review": "independent Linguist/W3C candidate crosswalk adjudication",
+  "catalog_commit": "cfd7a0113aa1efab99faeff38756f0ed4d48add8",
+  "archive_commit": "aa5c90526eafda8d88f0156ddb4ac2b1ba5667ba",
+  "scope": "Discovery attribution to an unversioned Language Index language identity only; no edition, feature, conformance, alias, extension-wide, processor, or classifier-type transfer.",
+  "identity_reconciliation": {
+    "status": "blocking for final XSLT and XQuery target selection; potentially blocking for SPARQL Query boundary",
+    "finding": "The W3C branch descends from the archive commit yet omits the archive's permanent XQuery f4725ae8cc6c47d5b5d42ed4b4ce23c5 and XSLT ac9dff4d9bf2463caace9c2d497613f5 entities and introduces new c94d73e41b5f4e63bd211c84ae5ba8dc and ec3c4ff8d9ae4da4a96f5c302933ae54 entities for the same names. The archived SPARQL Query entity 98fbb4c232c54b8ba13606e6aa0dd787 is unselected but also requires an explicit scope/reuse decision before using the current query-scoped SPARQL entity cb02c3f777454f049ece7248fb7cc736. The repository scope requires opaque ID retention and lineage for consequential identity changes."
+  },
+  "leads": [
+    {
+      "candidate": "2375866cc6dd44b0ab1cc83edb938298",
+      "name": "XProc",
+      "verdict": "supported narrowly, subject to ordinary release gates",
+      "proposed_disposition": "canonical",
+      "proposed_entity": "a88b826060374e8aa02b58d3ade7147c",
+      "proposed_evidence": [{"kind":"claim","id":"w3c-xproc10-language-identity","revision":1}],
+      "reason": "The pinned catalog names XProc at line 9292 and lists .xpl/.xproc. Its same-commit xproc.xpl contains a p:declare-step document in the XProc namespace, p:input, p:output and p:identity, and explicitly says version=1.0. The dated 2010 W3C Recommendation names XProc as an XML pipeline language and §2.13 identifies 1.0 as that specification's version. These identify the unversioned XProc referent.",
+      "adverse_findings": ["The row's tm_scope, ace_mode and codemirror_mode are generic XML editor classifications, not evidence of XProc language semantics.", "The sample is explicitly 1.0; later XProc editions and all associated suffixes are not established."],
+      "citations": ["https://github.com/github-linguist/linguist/blob/cfd7a0113aa1efab99faeff38756f0ed4d48add8/lib/linguist/languages.yml#L9292-L9301", "https://github.com/github-linguist/linguist/blob/cfd7a0113aa1efab99faeff38756f0ed4d48add8/samples/XProc/xproc.xpl", "https://www.w3.org/TR/2010/REC-xproc-20100511/#versioning-considerations"]
+    },
+    {
+      "candidate": "50420b2683d04a79badd8e82eab62612",
+      "name": "SPARQL",
+      "verdict": "held",
+      "proposed_disposition": "unresolved",
+      "proposed_entity": null,
+      "proposed_evidence": [],
+      "reason": "The two pinned .sparql specimens are Query forms: foaf.sparql has PREFIX, SELECT and WHERE; string-matching.sparql has SELECT, SERVICE, GRAPH and GROUP_CONCAT. The 2013 W3C Query Recommendation supports this bounded association, and Linguist's type=data does not negate its language status. The complete classifier row is broader: source.sparql points to a pinned grammar including source.turtle#sparqlKeywords; its keyword list includes INSERT, DELETE, LOAD, CLEAR and other update terms. The same grammar bundle README explicitly distinguishes Query and Update endpoints. W3C separately defines SPARQL 1.1 Update as an RDF update language. This leaves the aggregate row's Query versus Query/Update identity boundary unresolved.",
+      "adverse_findings": ["Do not canonicalize this aggregate row against a query-only claim on the strength of two Query samples.", "The archival SPARQL Query identity 98fbb4c232c54b8ba13606e6aa0dd787 must be reconciled with the current query-scoped SPARQL entity cb02c3f777454f049ece7248fb7cc736 before any target is chosen."],
+      "citations": ["https://github.com/github-linguist/linguist/blob/cfd7a0113aa1efab99faeff38756f0ed4d48add8/lib/linguist/languages.yml#L7310-L7320", "https://github.com/peta/turtle.tmbundle/blob/0782b476573a317917fb9b3bbe7e6a68abefa7a5/Syntaxes/SPARQL.tmLanguage", "https://github.com/peta/turtle.tmbundle/blob/0782b476573a317917fb9b3bbe7e6a68abefa7a5/Syntaxes/Turtle.tmLanguage#L648-L670", "https://github.com/peta/turtle.tmbundle/blob/0782b476573a317917fb9b3bbe7e6a68abefa7a5/README.md", "https://www.w3.org/TR/2013/REC-sparql11-query-20130321/", "https://www.w3.org/TR/2013/REC-sparql11-update-20130321/"]
+    },
+    {
+      "candidate": "9e35f27518b547899dec17de7c910b5c",
+      "name": "XQuery",
+      "verdict": "held",
+      "proposed_disposition": "unresolved",
+      "proposed_entity": null,
+      "proposed_evidence": [],
+      "reason": "The pinned xproc.xqm explicitly declares xquery version 3.0 and contains an XQuery module namespace, imports, declarations and functions. W3C's XQuery 3.0 Recommendation identifies that language; W3C's 3.1 Recommendation says 3.1 extends it. But the aggregate classifier's source.xq grammar, at its pinned submodule commit, conditionally recognizes a jsoniq version header and delegates to source.jsoniq. Linguist also has a distinct JSONiq row. This grammar overlap leaves the exact aggregate classifier boundary insufficiently established for a one-identity canonical link; the specimen alone supports only an XQuery association.",
+      "adverse_findings": ["The sample is XQuery 3.0, so it does not support a 3.1 feature or conformance transfer.", "The sample's XProc-related module content does not make it an XProc specimen or establish an XProc/XQuery identity relation.", "The archived XQuery permanent ID f4725ae8cc6c47d5b5d42ed4b4ce23c5 conflicts with the current c94d73e41b5f4e63bd211c84ae5ba8dc entity and must be reconciled even if the classifier ambiguity is later resolved."],
+      "citations": ["https://github.com/github-linguist/linguist/blob/cfd7a0113aa1efab99faeff38756f0ed4d48add8/lib/linguist/languages.yml#L9302-L9315", "https://github.com/github-linguist/linguist/blob/cfd7a0113aa1efab99faeff38756f0ed4d48add8/samples/XQuery/xproc.xqm", "https://github.com/wcandillon/language-jsoniq/blob/89a3515410d82ef32995a1d713ece09bd15eb840/grammars/xquery.cson#L1-L20", "https://www.w3.org/TR/2014/REC-xquery-30-20140408/", "https://www.w3.org/TR/2017/REC-xquery-31-20170321/"]
+    },
+    {
+      "candidate": "6c3b6b170a8040bead6d92f4d31bce03",
+      "name": "XSLT",
+      "verdict": "supported in substance; current target blocked by permanent-ID collision",
+      "proposed_disposition": "canonical only after restoring/reconciling archived identity",
+      "proposed_entity": "ac9dff4d9bf2463caace9c2d497613f5",
+      "proposed_evidence": [{"kind":"claim","id":"xslt-language-identity","revision":1}],
+      "reason": "The pinned catalog names XSLT at line 9325. Its sole stylesheet sample declares xsl:stylesheet in the W3C transform namespace with version=1.0 and xsl:template/for-each/value-of elements. The W3C 1999 Recommendation defines XSLT 1.0 as the transformation language, while the 2017 Recommendation explicitly calls 3.0 a revised version of XSLT. This is enough for an unversioned language referent, consistent with the archived canonical crosswalk.",
+      "adverse_findings": ["The sample provides no XSLT 3.0 conformance or feature evidence.", "The catalog's xsl alias, XML editor modes, extensions and embedded XPath selections do not independently establish aliases, all files, or XPath identity.", "The current W3C branch's ec3c4ff8d9ae4da4a96f5c302933ae54 target duplicates the archived permanent XSLT ID ac9dff4d9bf2463caace9c2d497613f5; use the restored/reconciled permanent identity, not the duplicate."],
+      "citations": ["https://github.com/github-linguist/linguist/blob/cfd7a0113aa1efab99faeff38756f0ed4d48add8/lib/linguist/languages.yml#L9325-L9337", "https://github.com/github-linguist/linguist/blob/cfd7a0113aa1efab99faeff38756f0ed4d48add8/samples/XSLT/test.xslt", "https://www.w3.org/TR/1999/REC-xslt-19991116", "https://www.w3.org/TR/2017/REC-xslt-30-20170608/"]
+    }
+  ],
+  "acquisitions": {
+    "catalog_sha256": "05e20bd736808a9e468ae1546e1a3b518b95fa215ee6f746903f7e164a9fd37b",
+    "xquery_sample_sha256": "57b4ebcae5827bf549ee39eb5db66f31ddb4d53df6f7b3d1910c3d281ef8c29b",
+    "xslt_sample_sha256": "f60a2c92c672822c8fab113745d2eba9f80cfbfb2f946429d54e274f1bff0b47",
+    "sparql_foaf_sample_sha256": "a99a2636f13e412f1f6f925ec9bf270b38691ba6a621a670b32296b4333e8b6a",
+    "sparql_string_sample_sha256": "8fae3f12fe8e6e701b5aa6ede16c0b2f3f4dbffda03118c68e981facc2bfbf1c",
+    "xproc_sample_sha256": "2b50942f9c2206989a4380affa6cd09a8ddfc5aed92d9c0fe0b6381655bd710a"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "sparql-catalog": {
+    "byte_range": [
+      126148,
+      126365
+    ],
+    "excerpt_sha256": "ebe6af8dbb763c696f3195317ff933f7af8b2292f202323d39fb8d4b01b418f6",
+    "lines": [
+      7310,
+      7320
+    ],
+    "source_id": "linguist-languages-cfd7"
+  },
+  "sparql-foaf-sample": {
+    "byte_range": [
+      0,
+      152
+    ],
+    "excerpt_sha256": "a99a2636f13e412f1f6f925ec9bf270b38691ba6a621a670b32296b4333e8b6a",
+    "lines": [
+      1,
+      7
+    ],
+    "source_id": "linguist-cfd7a0113aa1-sparql-foaf-sparql"
+  },
+  "sparql-string-sample": {
+    "byte_range": [
+      0,
+      345
+    ],
+    "excerpt_sha256": "bcb2cf9e5adb956e99e57773aea4808c47ec2aa93d24625de7c6a5e70225ca9f",
+    "lines": [
+      1,
+      10
+    ],
+    "source_id": "linguist-cfd7a0113aa1-sparql-string-matching-sparql"
+  },
+  "xproc-catalog": {
+    "byte_range": [
+      159523,
+      159700
+    ],
+    "excerpt_sha256": "1197ef439f021b917ec2cf468fcf5eb78ea7d475a4b1a4ddd6f12b2a0ea81bfe",
+    "lines": [
+      9292,
+      9301
+    ],
+    "source_id": "linguist-languages-cfd7"
+  },
+  "xproc-sample": {
+    "byte_range": [
+      0,
+      336
+    ],
+    "excerpt_sha256": "2b50942f9c2206989a4380affa6cd09a8ddfc5aed92d9c0fe0b6381655bd710a",
+    "lines": [
+      1,
+      11
+    ],
+    "source_id": "linguist-cfd7a0113aa1-xproc-xproc-xpl"
+  },
+  "xquery-catalog": {
+    "byte_range": [
+      159700,
+      159947
+    ],
+    "excerpt_sha256": "f4006e39f98878922271f4d24595e5918fca898758064e452b71a281929a0618",
+    "lines": [
+      9302,
+      9315
+    ],
+    "source_id": "linguist-languages-cfd7"
+  },
+  "xquery-sample": {
+    "byte_range": [
+      0,
+      379
+    ],
+    "excerpt_sha256": "db9d698fcd2756a294af702a93d76c3dcffdd557848d606cb08df5975925e96a",
+    "lines": [
+      1,
+      10
+    ],
+    "source_id": "linguist-cfd7a0113aa1-xquery-xproc-xqm"
+  },
+  "xslt-catalog": {
+    "byte_range": [
+      160114,
+      160331
+    ],
+    "excerpt_sha256": "4fcb8b357c3b14a822d5a2538bf9971037342b30ef0ff211a67b6c94fba8cd07",
+    "lines": [
+      9325,
+      9337
+    ],
+    "source_id": "linguist-languages-cfd7"
+  },
+  "xslt-sample": {
+    "byte_range": [
+      0,
+      129
+    ],
+    "excerpt_sha256": "0d7625ed3544f643bd41321716562094cda75bc088fd168c4f9903183bad8026",
+    "lines": [
+      1,
+      5
+    ],
+    "source_id": "linguist-cfd7a0113aa1-xslt-test-xslt"
+  }
+}
