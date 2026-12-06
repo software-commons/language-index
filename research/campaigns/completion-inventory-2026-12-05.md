@@ -26,7 +26,7 @@ The 1,120-row November 22 census, two publisher leads from the Atlas follow-up, 
 | Accepted entity files | 205 | Reconcile 154 languages, 28 dialects, 8 editions, and 15 supporting implementations. |
 | Archived selected claims | 822 | Recheck selection, passage audits, receipt provenance, adverse findings, and qualification against the protected base. |
 | Archived claim revisions outside that selection | 318 | Preserve adverse, superseded, and provisional records; assess before any later selection. |
-| Deferred historical release files | 40 | Reconcile the 20 claims/qualification pairs before restoring historical release visibility. |
+| Archived draft qualification files | 40 | Verify the 20 claims/qualification pairs and preserve their candidate-history status; they are not active releases. |
 
 The archived coverage declaration still reports 179 resolved and 947 unresolved. The final Harlowe follow-on changed one candidate file after that declaration. A successor coverage snapshot must use the actual 180/946 tree count and explain the one-lead delta. Current protected `main` has 1,122 candidate files, 20 resolved leads, 53 entity files, and 264 selected claims. PR #25 stages 460 evidence files without changing that active selection.
 
@@ -38,7 +38,7 @@ For each accepted entity, inventory the applicable specification and edition, de
 
 ## Integration and acceptance gates
 
-1. Restore valid archived notes, candidate decisions, entities, evidence, reviews, and historical release pairs without altering current active release bytes. Keep PR #25 and its unique evidence in view when splitting recovery into reviewable checkpoints.
+1. Reconcile archived notes, candidate decisions, entities, evidence, reviews, and draft qualification pairs without altering current active release bytes. Preserve draft qualifications as candidate history. Keep PR #25 and its unique evidence in view when splitting recovery into reviewable checkpoints.
 2. Audit the passage reviews and two actual independent execution traces for every proposed selected claim. Retain adverse and inconclusive outcomes. Requalify the exact revised selection; do not treat archived qualification as authorization for a changed source tree.
 3. Resolve each bounded lead and dimension inventory, update the coverage snapshot with the actual research cutoff, and document remaining legitimate evidence gaps.
 4. Run pinned SCES and Registry validation, all applicable tests, deterministic consumer export reproduction, and independent technical review against each exact protected merge group. Integrate through the protected queue. Verify ancestry and exact artifact bytes before closing PRs or pruning branches.
