@@ -1,0 +1,1 @@
+{"basis":{"id":"posix-2024-regex","kind":"source","revision":1},"citation":{"locator":"POSIX.1-2024 Chapter 9, introduction and sections 9.3-9.4","modality":"descriptive"},"claim":{"id":"posix-2024-bre-ere-forms","kind":"claim","revision":1},"id":"supports-posix-2024-bre-ere-forms-posix-2024-regex","kind":"dependency","relation":"support","revision":1}
