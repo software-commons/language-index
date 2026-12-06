@@ -28,6 +28,8 @@ The 1,120-row November 22 census, two publisher leads from the Atlas follow-up, 
 | Archived claim revisions outside that selection | 318 | Preserve adverse, superseded, and provisional records; assess before any later selection. |
 | Archived draft qualification files | 40 | Verify the 20 claims/qualification pairs and preserve their candidate-history status; they are not active releases. |
 
+The 822-claim rc20 qualification belongs to its original release commit `105db99c3be234756693100ef0749aedf3fc339b` and frozen source `cb96cf708da7a403fe79aadf4fcc23dad45fb4db`. Pinned validation passes at that release commit. It has 153 entities, 129 resolved leads, and 902 registered claims. Between that release and the later archive tip, 52 entities and 238 claim records were added and 66 candidate files changed, raising resolved leads to 180. These later changes are not covered by rc20 qualification; validating its active selector against the later tip fails the exact-source entity-byte check. Reconcile and qualify that later research separately.
+
 The archived coverage declaration still reports 179 resolved and 947 unresolved. The final Harlowe follow-on changed one candidate file after that declaration. A successor coverage snapshot must use the actual 180/946 tree count and explain the one-lead delta. Current protected `main` has 1,122 candidate files, 20 resolved leads, 53 entity files, and 264 selected claims. PR #25 stages 460 evidence files without changing that active selection.
 
 ## Per-lead and per-entity closure
