@@ -1,33 +1,22 @@
 {
   "actions": [
-    "commission",
     "review-protected-controls",
-    "review-revised-candidates",
-    "activate-verified-governance",
-    "merge-through-protected-queue",
-    "clean-verified-integrated-branches"
+    "merge-through-protected-queue"
   ],
   "expiry": "completion-or-owner-revocation",
   "integration_prs": {
-    "software-commons/language-index": [
-      3
-    ],
     "software-commons/license-index": [
-      29,
-      32,
-      127
+      128
     ]
   },
-  "issued_on": "2026-12-06",
+  "issued_on": "2026-12-09",
   "kind": "standing-commissioning-owner-authorization",
   "publication_authorization": "required-separately",
   "repositories": [
-    "software-commons/language-index",
     "software-commons/license-index"
   ],
   "rulesets": [
-    27874363,
     27875276
   ],
-  "scope": "commissioning-and-existing-integration"
+  "scope": "license-index-validation-performance"
 }
