@@ -75,6 +75,25 @@ class ObservationContract(unittest.TestCase):
         self.assertEqual(before, {path.relative_to(self.root): path.read_bytes()
                                   for path in self.root.rglob("*.json")})
 
+    def test_observation_accepts_hyphenated_ontology_metric_and_industry_ids(self):
+        metric_id = "developers.active-survey-respondents"
+        industry_id = "financial-services.banking"
+        metric_path = self.root / "ontology/v1/metrics/repositories.active.json"
+        metric = json.loads(metric_path.read_text(encoding="utf-8"))
+        metric.update(id=metric_id, family="developers", unit="persons",
+                      counted_object="Survey respondent")
+        write(self.root, f"ontology/v1/metrics/{metric_id}.json", metric)
+        industry = {"version": "ontology-v1", "kind": "industry", "id": industry_id,
+                    "label": "Banking", "definition": "Banking industry."}
+        write(self.root, f"ontology/v1/industries/{industry_id}.json", industry)
+        method = deepcopy(self.method)
+        method["unit"] = "persons"
+        write(self.root, "research/methods/fixture.method--1.json", method)
+        row = deepcopy(self.observation)
+        row.update(metric=metric_id, industry=industry_id, unit="persons")
+        self.path.write_bytes(encode(row))
+        self.assertIn(OBSERVATION, ObservationRegistry(self.root).observations)
+
     def test_wrong_unit_or_missing_denominator_is_rejected(self):
         row = deepcopy(self.observation)
         row["unit"] = "persons"
