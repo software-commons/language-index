@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Exact $defs.scope constraints from SCES contracts.schema.json at ab26f278422772f2d9e5d4dd016407d14372a710 (full file SHA-256 574956395247de677332da8e2cec19453bd34cf0497b40c31280b202cfd8630c).",
+  "type": "object",
+  "minProperties": 1,
+  "propertyNames": {
+    "type": "string",
+    "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+  },
+  "additionalProperties": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9][A-Za-z0-9._+:-]*$"
+  }
+}
