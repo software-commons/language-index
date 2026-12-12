@@ -16,8 +16,9 @@ from jsonschema import Draft202012Validator
 
 
 SCHEMA = "atlas-consumer-v1"
-ASSETS = ("registry", "features", "observations", "relationships", "coverage", "sources")
+ASSETS = ("registry", "features", "observations", "relationships", "coverage", "evidence")
 SHA256 = re.compile(r"[0-9a-f]{64}")
+RECORD_KINDS = {"source", "claim", "dependency", "verification", "disposition", "conflict"}
 
 
 class ConsumerError(ValueError):
@@ -55,6 +56,13 @@ def ref_key(ref):
     return ref["kind"], ref["id"], ref["revision"]
 
 
+def record_key(row):
+    require(type(row) is dict and row.get("kind") in RECORD_KINDS and
+            type(row.get("id")) is str and type(row.get("revision")) is int and
+            row["revision"] > 0, "Malformed evidence record")
+    return row["kind"], row["id"], row["revision"]
+
+
 def selected_key(row):
     claim = row["claim"]
     return ref_key({"kind": "claim", "id": claim["id"], "revision": claim["revision"]})
@@ -68,10 +76,11 @@ def _date(value):
 
 class Package:
     def __init__(self, manifest_path, expected_sha256):
-        self.path = Path(manifest_path).resolve()
+        self.path = Path(manifest_path).absolute()
         require(type(expected_sha256) is str and SHA256.fullmatch(expected_sha256),
                 "Pin the exact manifest SHA-256")
-        require(self.path.is_file() and not self.path.is_symlink(), "Missing or linked manifest")
+        require(self.path.is_file() and self.path.resolve() == self.path,
+                "Missing or linked manifest")
         raw = self.path.read_bytes()
         require(sha256(raw).hexdigest() == expected_sha256, "Manifest SHA-256 mismatch")
         self.manifest = decode(raw)
@@ -102,8 +111,18 @@ class Package:
         registry = self.assets["registry"]
         require(type(registry) is dict and set(registry) == {"release", "entities", "claims"}
                 and registry["release"]["release"] == release and
+                registry["release"]["dataset_version"] == self.manifest["dataset_version"] and
                 registry["release"]["source_commit"] == commit,
                 "Registry release differs from manifest")
+        report = registry["release"]
+        self.report = report
+        require(report.get("repository") == "software-commons/language-index" and
+                report.get("dataset") == "language-index" and
+                report.get("schema_version") == "registry-v1" and
+                report.get("policy") == "SCES-1.0" and
+                report.get("outcome") == "structure-and-recorded-review-qualified" and
+                report.get("synthetic") is False,
+                "Registry report is not a real qualified Language Index selection")
         self.entities = {}
         for row in registry["entities"]:
             identifier = row["id"]
@@ -116,6 +135,9 @@ class Package:
                     row["claim"]["subject"][2:] in self.entities,
                     "Duplicate or foreign selected claim")
             self.claims[key] = row
+        selected_refs = [ref_key(ref) for ref in report["claims"]]
+        require(len(selected_refs) == len(self.claims) and set(selected_refs) == set(self.claims),
+                "Registry payload differs from the qualification report's selected claims")
         shapes = {
             "features": ("features-v1", "selected_feature_findings"),
             "observations": ("observations-v1", "selected_observations"),
@@ -125,7 +147,9 @@ class Package:
             asset = self.assets[name]
             require(type(asset) is dict and asset.get("schema") == schema and
                     asset.get("release") == release and asset.get("source_commit") == commit and
-                    type(asset.get(field)) is list,
+                    type(asset.get(field)) is list and bool(asset.get(field)) and
+                    (name != "relationships" or
+                     type(asset.get("selected_with_provisional_targets")) is list),
                     f"{name} does not bind the selected release")
             for row in asset[field] + (asset.get("selected_with_provisional_targets", [])
                                        if name == "relationships" else []):
@@ -133,6 +157,13 @@ class Package:
                 require(key in self.claims and row["subject"] in self.entities and
                         self.claims[key]["claim"]["subject"] == "e-" + row["subject"],
                         f"{name} record is not selected for its subject")
+                claim = self.claims[key]["claim"]
+                predicate = ("feature-support" if name == "features" else
+                             "empirical-observation" if name == "observations" else row["kind"])
+                value = encode({part: item for part, item in row.items()
+                                if part != "claim"}).decode("utf-8").removesuffix("\n")
+                require(claim.get("predicate") == predicate and claim.get("value") == value,
+                        f"{name} record differs from its selected claim")
         require(self.assets["features"].get("status") == "selected-claims-projected",
                 "Provisional feature payload cannot enter the Atlas package")
         coverage = self.assets["coverage"]
@@ -141,29 +172,52 @@ class Package:
                 type(coverage.get("statuses")) is dict and
                 sum(coverage["statuses"].values()) == coverage["denominators"]["expected_obligations"],
                 "Research coverage totals are invalid or mislabeled")
-        sources = self.assets["sources"]
-        require(type(sources) is dict and sources.get("schema") == "sces-source-catalog-v1" and
-                sources.get("release") == release and sources.get("source_commit") == commit and
-                type(sources.get("sources")) is list,
-                "Source catalog differs from selected release")
-        self.sources = {}
-        for row in sources["sources"]:
-            key = ref_key({"kind": "source", "id": row["id"], "revision": row["revision"]})
-            require(row.get("kind") == "source" and key not in self.sources,
-                    "Duplicate or malformed source record")
-            self.sources[key] = row
+        if self.manifest["dataset_version"] == "1.0.0":
+            require(all(coverage["statuses"].get(state, 0) == 0 for state in
+                        ("unperformed", "legacy-work", "investigating")) and
+                    coverage["explicit_assessments"] ==
+                    coverage["denominators"]["expected_obligations"],
+                    "A v1.0.0 package cannot contain open research obligations")
+        evidence = self.assets["evidence"]
+        require(type(evidence) is dict and evidence.get("schema") == "sces-evidence-catalog-v1" and
+                evidence.get("release") == release and evidence.get("source_commit") == commit and
+                evidence.get("scope") ==
+                "archival evidence metadata; inclusion is not selected factual knowledge" and
+                type(evidence.get("records")) is list,
+                "Evidence catalog differs from selected release")
+        self.evidence = {}
+        self.dependencies = {}
+        for row in evidence["records"]:
+            key = record_key(row)
+            require(key not in self.evidence, "Duplicate evidence record")
+            self.evidence[key] = row
+            if key[0] == "dependency":
+                claim = ref_key(row["claim"])
+                self.dependencies.setdefault(claim, []).append(row)
         for row in self.claims.values():
+            require(self.evidence.get(selected_key(row)) == row["claim"],
+                    "Selected claim differs from frozen evidence catalog")
             for edge in row["dependencies"]:
-                ref = edge["basis"]
-                if ref["kind"] == "source":
-                    require(ref_key(ref) in self.sources,
-                            "Selected claim lacks source provenance")
-        for row in self.sources.values():
-            for ref in row["upstream"]:
-                require(ref_key(ref) in self.sources, "Source catalog lacks upstream provenance")
+                require(self.evidence.get(record_key(edge)) == edge and
+                        ref_key(edge["basis"]) in self.evidence,
+                        "Selected claim lacks frozen dependency provenance")
+        for key, row in self.evidence.items():
+            if key[0] == "source":
+                for ref in row["upstream"]:
+                    require(ref_key(ref) in self.evidence,
+                            "Evidence catalog lacks upstream provenance")
+            elif key[0] == "dependency":
+                require(ref_key(row["claim"]) in self.evidence and
+                        ref_key(row["basis"]) in self.evidence,
+                        "Evidence catalog has an incomplete dependency")
+            elif key[0] in {"verification", "disposition"}:
+                target = row["claim"] if key[0] == "verification" else row["target"]
+                require(ref_key(target) in self.evidence,
+                        "Evidence catalog has an incomplete review target")
 
     def summary(self):
         return {"schema": SCHEMA, "release": self.manifest["release"],
+                "dataset_version": self.manifest["dataset_version"],
                 "source_commit": self.manifest["source_commit"],
                 "entities": len(self.entities), "selected_claims": len(self.claims),
                 "selected_features": len(self.assets["features"]["selected_feature_findings"]),
@@ -176,6 +230,34 @@ class Package:
         claims = [row for key, row in sorted(self.claims.items())
                   if row["claim"]["subject"] == "e-" + identifier]
         return {"entity": self.entities[identifier], "selected_claims": claims}
+
+    def lookup(self, query):
+        require(type(query) is str and query.strip(), "Lookup text is required")
+        needle = query.casefold()
+        matches = []
+        for row in self.entities.values():
+            names = [row["id"], row["name"],
+                     *(alias["name"] for alias in row.get("aliases", []))]
+            if any(needle in value.casefold() for value in names):
+                matches.append({"id": row["id"], "kind": row.get("kind"),
+                                "name": row["name"]})
+        return sorted(matches, key=lambda row: row["id"])
+
+    def history(self, identifier):
+        require(identifier in self.entities, "Unknown Language Index identity")
+        historical = [row for row in self.claims.values()
+                      if row["claim"]["subject"] == "e-" + identifier and
+                      row["claim"].get("predicate") == "language-history"]
+        related = []
+        for row in self.entities.values():
+            for edge in row.get("relations", []):
+                if (edge["type"] in {"edition-of", "dialect-of", "derived-from", "forked-from",
+                                     "supersedes", "split-from", "merged-from"} and
+                        edge["target"].get("id") == identifier):
+                    related.append({"entity": row, "relation": edge})
+        return {"subject": identifier,
+                "historical_claims": sorted(historical, key=selected_key),
+                "related_identities": sorted(related, key=lambda item: item["entity"]["id"])}
 
     def features(self, identifier, *, feature=None, plane=None, edition=None):
         require(identifier in self.entities, "Unknown Language Index identity")
@@ -215,20 +297,35 @@ class Package:
     def provenance(self, claim_id, revision):
         key = ("claim", claim_id, revision)
         require(key in self.claims, "Claim is not selected in this release")
-        row = self.claims[key]
-        source_keys = set()
-        pending = [edge["basis"] for edge in row["dependencies"] if edge["basis"]["kind"] == "source"]
+        visited = set()
+        pending = [key]
         while pending:
-            ref = pending.pop()
-            source_key = ref_key(ref)
-            if source_key in source_keys:
+            current = pending.pop()
+            if current in visited:
                 continue
-            source_keys.add(source_key)
-            pending.extend(self.sources[source_key]["upstream"])
-        return {"claim": row, "sources": [self.sources[item] for item in sorted(source_keys)],
-                "premise_claims": [edge["basis"] for edge in row["dependencies"]
-                                   if edge["basis"]["kind"] == "claim"],
-                "qualification": self.assets["registry"]["release"]}
+            visited.add(current)
+            record = self.evidence[current]
+            if current[0] == "claim":
+                for edge in self.dependencies.get(current, []):
+                    pending.append(record_key(edge))
+                    pending.append(ref_key(edge["basis"]))
+            elif current[0] == "source":
+                pending.extend(ref_key(ref) for ref in record["upstream"])
+        claim_keys = {item for item in visited if item[0] == "claim"}
+        reviews = [row for item, row in self.evidence.items()
+                   if item[0] in {"verification", "disposition"} and
+                   ref_key(row["claim"] if item[0] == "verification" else row["target"])
+                   in claim_keys]
+        return {"selected_claim": self.claims[key],
+                "sources": [self.evidence[item] for item in sorted(visited) if item[0] == "source"],
+                "premise_claims": [self.evidence[item] for item in sorted(claim_keys)
+                                   if item != key],
+                "dependencies": [self.evidence[item] for item in sorted(visited)
+                                 if item[0] == "dependency"],
+                "review_records": sorted(reviews, key=record_key),
+                "archival_premises_are_not_selected":
+                [item[1:] for item in sorted(claim_keys) if item not in self.claims],
+                "qualification": self.report}
 
 
 def main():
@@ -238,7 +335,9 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("validate")
     commands.add_parser("coverage")
+    commands.add_parser("lookup").add_argument("query")
     commands.add_parser("entity").add_argument("id")
+    commands.add_parser("history").add_argument("id")
     features = commands.add_parser("features")
     features.add_argument("id")
     features.add_argument("--feature")
@@ -262,6 +361,10 @@ def main():
             result = package.assets["coverage"]
         elif args.command == "entity":
             result = package.entity(args.id)
+        elif args.command == "lookup":
+            result = package.lookup(args.query)
+        elif args.command == "history":
+            result = package.history(args.id)
         elif args.command == "features":
             result = package.features(args.id, feature=args.feature, plane=args.plane,
                                       edition=args.edition)
