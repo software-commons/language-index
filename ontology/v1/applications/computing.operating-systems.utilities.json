@@ -1,0 +1,8 @@
+{
+  "definition": "Software that administers or exposes operating-system functions.",
+  "id": "computing.operating-systems.utilities",
+  "kind": "application",
+  "label": "System utilities",
+  "parent": "computing.operating-systems",
+  "version": "ontology-v1"
+}

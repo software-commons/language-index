@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily creating or distributing written or digital publications.",
+  "id": "media.publishing",
+  "kind": "industry",
+  "label": "Publishing",
+  "parent": "media",
+  "version": "ontology-v1"
+}

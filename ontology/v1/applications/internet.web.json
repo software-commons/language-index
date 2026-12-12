@@ -1,0 +1,7 @@
+{
+  "definition": "Software that delivers or processes resources through web protocols and browser environments.",
+  "id": "internet.web",
+  "kind": "application",
+  "label": "Web systems",
+  "version": "ontology-v1"
+}

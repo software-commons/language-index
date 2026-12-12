@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily providing network connectivity or carriage.",
+  "id": "telecommunications.carriers",
+  "kind": "industry",
+  "label": "Network carriers",
+  "parent": "telecommunications",
+  "version": "ontology-v1"
+}

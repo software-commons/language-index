@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide sum or variant values under this definition?",
+  "definition": "The data model represents a value as one of distinguishable alternatives.",
+  "domain": "data",
+  "exclusions": [],
+  "id": "data.sum-variants",
+  "kind": "feature",
+  "label": "Sum or variant values",
+  "planes": [
+    "structured-data",
+    "executable-expression"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

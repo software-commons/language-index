@@ -1,0 +1,8 @@
+{
+  "definition": "Software that performs cryptographic operations for confidentiality, integrity, or authentication.",
+  "id": "cybersecurity.cryptography",
+  "kind": "application",
+  "label": "Cryptographic services",
+  "parent": "cybersecurity",
+  "version": "ontology-v1"
+}

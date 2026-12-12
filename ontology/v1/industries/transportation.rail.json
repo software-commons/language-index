@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily producing or operating rail transport systems.",
+  "id": "transportation.rail",
+  "kind": "industry",
+  "label": "Rail",
+  "parent": "transportation",
+  "version": "ontology-v1"
+}

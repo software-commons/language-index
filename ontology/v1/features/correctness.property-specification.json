@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide property specification under this definition?",
+  "definition": "The notation can state properties of a system for checking or proof without requiring an executable implementation.",
+  "domain": "correctness",
+  "exclusions": [],
+  "id": "correctness.property-specification",
+  "kind": "feature",
+  "label": "Property specification",
+  "planes": [
+    "declarative-constraint",
+    "executable-expression"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

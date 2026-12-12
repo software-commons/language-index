@@ -1,0 +1,8 @@
+{
+  "definition": "Software that establishes or processes interactive audio or video communication.",
+  "id": "communications.voice-video",
+  "kind": "application",
+  "label": "Voice and video communications",
+  "parent": "communications",
+  "version": "ontology-v1"
+}

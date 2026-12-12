@@ -1,0 +1,8 @@
+{
+  "definition": "Software that sends, receives, stores, or routes messages.",
+  "id": "communications.messaging",
+  "kind": "application",
+  "label": "Messaging",
+  "parent": "communications",
+  "version": "ontology-v1"
+}

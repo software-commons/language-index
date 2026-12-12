@@ -1,0 +1,8 @@
+{
+  "definition": "Software that routes and tracks organizational tasks or approvals.",
+  "id": "enterprise.workflow",
+  "kind": "application",
+  "label": "Business workflow",
+  "parent": "enterprise",
+  "version": "ontology-v1"
+}

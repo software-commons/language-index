@@ -1,0 +1,8 @@
+{
+  "definition": "Software that processes or analyzes biological sequence or molecular data.",
+  "id": "scientific-computing.bioinformatics",
+  "kind": "application",
+  "label": "Bioinformatics",
+  "parent": "scientific-computing",
+  "version": "ontology-v1"
+}

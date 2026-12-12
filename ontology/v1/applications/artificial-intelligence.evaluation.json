@@ -1,0 +1,8 @@
+{
+  "definition": "Software that measures model behavior against stated criteria.",
+  "id": "artificial-intelligence.evaluation",
+  "kind": "application",
+  "label": "Model evaluation",
+  "parent": "artificial-intelligence",
+  "version": "ontology-v1"
+}

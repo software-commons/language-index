@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide external reference under this definition?",
+  "definition": "The notation includes a defined mechanism to refer to an external resource or document location.",
+  "domain": "markup",
+  "exclusions": [],
+  "id": "markup.external-reference",
+  "kind": "feature",
+  "label": "External reference",
+  "planes": [
+    "structured-data",
+    "textual-syntax"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

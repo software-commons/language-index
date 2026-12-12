@@ -1,0 +1,8 @@
+{
+  "definition": "Software that plans or controls robotic equipment in industrial settings.",
+  "id": "industrial-automation.robotics",
+  "kind": "application",
+  "label": "Industrial robotics",
+  "parent": "industrial-automation",
+  "version": "ontology-v1"
+}

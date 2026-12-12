@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide constraint solving under this definition?",
+  "definition": "A result is obtained by satisfying stated constraints rather than by following only a prescribed operation sequence.",
+  "domain": "evaluation",
+  "exclusions": [],
+  "id": "evaluation.constraint-solving",
+  "kind": "feature",
+  "label": "Constraint solving",
+  "planes": [
+    "executable-expression",
+    "runtime-computation"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

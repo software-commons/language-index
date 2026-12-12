@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide build configuration selection under this definition?",
+  "definition": "A construct selects build parameters or dependencies according to a named configuration.",
+  "domain": "build",
+  "exclusions": [],
+  "id": "build.configuration-selection",
+  "kind": "feature",
+  "label": "Build configuration selection",
+  "planes": [
+    "declarative-constraint",
+    "compile-time-transform"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

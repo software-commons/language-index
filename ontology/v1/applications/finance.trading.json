@@ -1,0 +1,8 @@
+{
+  "definition": "Software that submits, matches, executes, or monitors trades.",
+  "id": "finance.trading",
+  "kind": "application",
+  "label": "Trading",
+  "parent": "finance",
+  "version": "ontology-v1"
+}

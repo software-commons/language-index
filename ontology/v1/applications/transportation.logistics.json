@@ -1,0 +1,8 @@
+{
+  "definition": "Software that plans or tracks movement and delivery of goods.",
+  "id": "transportation.logistics",
+  "kind": "application",
+  "label": "Logistics",
+  "parent": "transportation",
+  "version": "ontology-v1"
+}

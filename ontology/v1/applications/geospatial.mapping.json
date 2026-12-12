@@ -1,0 +1,8 @@
+{
+  "definition": "Software that creates or displays maps from geographic data.",
+  "id": "geospatial.mapping",
+  "kind": "application",
+  "label": "Mapping",
+  "parent": "geospatial",
+  "version": "ontology-v1"
+}

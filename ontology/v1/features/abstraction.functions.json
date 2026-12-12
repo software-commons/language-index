@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide functions or procedures under this definition?",
+  "definition": "The language defines callable units with parameters and a governed invocation rule.",
+  "domain": "abstraction",
+  "exclusions": [],
+  "id": "abstraction.functions",
+  "kind": "feature",
+  "label": "Functions or procedures",
+  "planes": [
+    "executable-expression",
+    "compile-time-transform"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

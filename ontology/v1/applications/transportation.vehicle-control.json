@@ -1,0 +1,8 @@
+{
+  "definition": "Software that controls or assists vehicle functions.",
+  "id": "transportation.vehicle-control",
+  "kind": "application",
+  "label": "Vehicle control",
+  "parent": "transportation",
+  "version": "ontology-v1"
+}

@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide effect tracking under this definition?",
+  "definition": "The type or judgment system records and constrains effects in addition to value types.",
+  "domain": "types",
+  "exclusions": [],
+  "id": "types.effect-tracking",
+  "kind": "feature",
+  "label": "Effect tracking",
+  "planes": [
+    "executable-expression",
+    "declarative-constraint"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

@@ -1,0 +1,18 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide task parallelism under this definition?",
+  "definition": "A construct expresses multiple tasks eligible to execute concurrently or in parallel.",
+  "domain": "parallelism",
+  "exclusions": [],
+  "id": "parallelism.task-parallel",
+  "kind": "feature",
+  "label": "Task parallelism",
+  "planes": [
+    "runtime-computation",
+    "hardware-signal"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "execution-profile"
+  ],
+  "version": "ontology-v1"
+}

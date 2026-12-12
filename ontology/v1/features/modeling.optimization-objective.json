@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide optimization objective under this definition?",
+  "definition": "The language declares a quantity to minimize or maximize subject to constraints.",
+  "domain": "modeling",
+  "exclusions": [],
+  "id": "modeling.optimization-objective",
+  "kind": "feature",
+  "label": "Optimization objective",
+  "planes": [
+    "declarative-constraint",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

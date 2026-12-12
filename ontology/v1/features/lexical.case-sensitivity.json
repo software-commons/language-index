@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide case-sensitive identifiers under this definition?",
+  "definition": "Identifier equality distinguishes at least one case variant under the specified lexical context.",
+  "domain": "lexical",
+  "exclusions": [],
+  "id": "lexical.case-sensitivity",
+  "kind": "feature",
+  "label": "Case-sensitive identifiers",
+  "planes": [
+    "textual-syntax"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "lexical-context"
+  ],
+  "version": "ontology-v1"
+}

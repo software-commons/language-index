@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide refinement types under this definition?",
+  "definition": "A type can constrain values with a predicate or property beyond the membership of a broader base type.",
+  "domain": "types",
+  "exclusions": [],
+  "id": "types.refinement",
+  "kind": "feature",
+  "label": "Refinement types",
+  "planes": [
+    "executable-expression",
+    "declarative-constraint"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

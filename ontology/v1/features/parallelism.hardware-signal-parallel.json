@@ -1,0 +1,18 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide parallel hardware signals under this definition?",
+  "definition": "The semantics describe concurrent signal or hardware-process activity rather than one sequential instruction stream.",
+  "domain": "parallelism",
+  "exclusions": [],
+  "id": "parallelism.hardware-signal-parallel",
+  "kind": "feature",
+  "label": "Parallel hardware signals",
+  "planes": [
+    "runtime-computation",
+    "hardware-signal"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "execution-profile"
+  ],
+  "version": "ontology-v1"
+}

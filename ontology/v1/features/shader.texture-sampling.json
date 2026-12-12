@@ -1,0 +1,18 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide texture sampling under this definition?",
+  "definition": "The language defines an operation that samples a texture or image resource under stated coordinate rules.",
+  "domain": "shader",
+  "exclusions": [],
+  "id": "shader.texture-sampling",
+  "kind": "feature",
+  "label": "Texture sampling",
+  "planes": [
+    "hardware-signal",
+    "executable-expression"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "pipeline-stage"
+  ],
+  "version": "ontology-v1"
+}

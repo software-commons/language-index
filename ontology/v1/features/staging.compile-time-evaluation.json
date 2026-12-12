@@ -1,0 +1,16 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide compile-time evaluation under this definition?",
+  "definition": "A defined class of expressions can be evaluated during translation or build before runtime.",
+  "domain": "staging",
+  "exclusions": [],
+  "id": "staging.compile-time-evaluation",
+  "kind": "feature",
+  "label": "Compile-time evaluation",
+  "planes": [
+    "compile-time-transform"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

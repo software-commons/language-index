@@ -1,0 +1,8 @@
+{
+  "definition": "Software that serves application behavior or data through web interfaces.",
+  "id": "internet.web.service",
+  "kind": "application",
+  "label": "Web services",
+  "parent": "internet.web",
+  "version": "ontology-v1"
+}

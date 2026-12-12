@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide block delimitation under this definition?",
+  "definition": "The grammar groups multiple constructs into a nested unit using explicit tokens or layout rules.",
+  "domain": "syntax",
+  "exclusions": [],
+  "id": "syntax.block-delimitation",
+  "kind": "feature",
+  "label": "Block delimitation",
+  "planes": [
+    "textual-syntax"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "grammar-context"
+  ],
+  "version": "ontology-v1"
+}

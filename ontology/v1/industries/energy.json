@@ -1,0 +1,7 @@
+{
+  "definition": "Organizations primarily producing, transmitting, storing, or supplying energy.",
+  "id": "energy",
+  "kind": "industry",
+  "label": "Energy",
+  "version": "ontology-v1"
+}

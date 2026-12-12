@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily producing devices used in health care.",
+  "id": "healthcare.medical-devices",
+  "kind": "industry",
+  "label": "Medical devices",
+  "parent": "healthcare",
+  "version": "ontology-v1"
+}

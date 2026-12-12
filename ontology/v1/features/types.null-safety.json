@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide null safety rules under this definition?",
+  "definition": "The type or static analysis rules distinguish potentially absent values and restrict operations that require presence.",
+  "domain": "types",
+  "exclusions": [],
+  "id": "types.null-safety",
+  "kind": "feature",
+  "label": "Null safety rules",
+  "planes": [
+    "executable-expression",
+    "declarative-constraint"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

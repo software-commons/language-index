@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily producing or publishing games.",
+  "id": "media.games",
+  "kind": "industry",
+  "label": "Games industry",
+  "parent": "media",
+  "version": "ontology-v1"
+}

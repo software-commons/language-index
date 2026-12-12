@@ -1,0 +1,20 @@
+{
+  "comparability": "Compare only observations with independently reviewed compatible source frames, methods, classifiers, units, and periods; never infer worldwide prevalence from a bounded corpus.",
+  "counted_object": "Distinct employment listings that mention the language under a stated query and deduplication rule.",
+  "definition": "Distinct employment listings that mention the language under a stated query and deduplication rule.",
+  "denominator": "Listings in the named employment corpus meeting the same inclusion filter.",
+  "denominator_required": true,
+  "family": "jobs",
+  "id": "jobs.listings-mentioning",
+  "kind": "metric",
+  "label": "Job listings mentioning a language",
+  "required_scope": [
+    "period",
+    "geography",
+    "job-corpus-revision",
+    "query-revision",
+    "deduplication-rule"
+  ],
+  "unit": "job-listings",
+  "version": "ontology-v1"
+}

@@ -1,0 +1,8 @@
+{
+  "definition": "Software that organizes data for analytical storage and retrieval.",
+  "id": "data.processing.warehousing",
+  "kind": "application",
+  "label": "Data warehousing",
+  "parent": "data.processing",
+  "version": "ontology-v1"
+}

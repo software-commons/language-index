@@ -1,0 +1,8 @@
+{
+  "definition": "Software that coordinates organizational resources and operational records.",
+  "id": "enterprise.resource-planning",
+  "kind": "application",
+  "label": "Enterprise resource planning",
+  "parent": "enterprise",
+  "version": "ontology-v1"
+}

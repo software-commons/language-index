@@ -1,0 +1,18 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide message passing under this definition?",
+  "definition": "Concurrent components exchange discrete messages under defined delivery or receipt rules.",
+  "domain": "concurrency",
+  "exclusions": [],
+  "id": "concurrency.message-passing",
+  "kind": "feature",
+  "label": "Message passing",
+  "planes": [
+    "runtime-computation",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "execution-profile"
+  ],
+  "version": "ontology-v1"
+}

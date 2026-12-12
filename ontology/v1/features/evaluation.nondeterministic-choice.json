@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide nondeterministic choice under this definition?",
+  "definition": "Semantics permit more than one eligible next result or transition without prescribing a unique choice.",
+  "domain": "evaluation",
+  "exclusions": [],
+  "id": "evaluation.nondeterministic-choice",
+  "kind": "feature",
+  "label": "Nondeterministic choice",
+  "planes": [
+    "executable-expression",
+    "runtime-computation"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

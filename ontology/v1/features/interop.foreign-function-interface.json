@@ -1,0 +1,20 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide foreign function interface under this definition?",
+  "definition": "The language defines or standardizes calls across a boundary to code governed by another language or ABI.",
+  "domain": "interop",
+  "exclusions": [
+    "An implementation-specific external package alone does not establish native language support."
+  ],
+  "id": "interop.foreign-function-interface",
+  "kind": "feature",
+  "label": "Foreign function interface",
+  "planes": [
+    "host-embedded",
+    "runtime-computation"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "target-or-host"
+  ],
+  "version": "ontology-v1"
+}

@@ -1,0 +1,7 @@
+{
+  "definition": "Software that supports teaching, learning, assessment, or educational administration.",
+  "id": "education",
+  "kind": "application",
+  "label": "Education",
+  "version": "ontology-v1"
+}

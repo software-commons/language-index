@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily assembling distinct manufactured items.",
+  "id": "manufacturing.discrete",
+  "kind": "industry",
+  "label": "Discrete manufacturing",
+  "parent": "manufacturing",
+  "version": "ontology-v1"
+}

@@ -1,0 +1,7 @@
+{
+  "definition": "Organizations primarily delivering care, producing medical products, or administering health services.",
+  "id": "healthcare",
+  "kind": "industry",
+  "label": "Healthcare",
+  "version": "ontology-v1"
+}

@@ -1,0 +1,7 @@
+{
+  "definition": "Organizations primarily providing lodging, food service, or tourism services.",
+  "id": "hospitality",
+  "kind": "industry",
+  "label": "Hospitality",
+  "version": "ontology-v1"
+}

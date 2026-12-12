@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily extracting, processing, or distributing fuel.",
+  "id": "energy.fuels",
+  "kind": "industry",
+  "label": "Fuel production",
+  "parent": "energy",
+  "version": "ontology-v1"
+}

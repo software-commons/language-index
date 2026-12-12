@@ -1,0 +1,50 @@
+{
+  "planes": [
+    {
+      "definition": "Rules for recognizing written tokens, delimiters, and structural text.",
+      "id": "textual-syntax",
+      "label": "Textual syntax"
+    },
+    {
+      "definition": "Rules for expressing or constraining structured values or documents.",
+      "id": "structured-data",
+      "label": "Structured data"
+    },
+    {
+      "definition": "Rules that state constraints, relations, or required properties without fixing one execution order.",
+      "id": "declarative-constraint",
+      "label": "Declarative constraint"
+    },
+    {
+      "definition": "Rules for evaluating expressions or commands as software behavior.",
+      "id": "executable-expression",
+      "label": "Executable expression"
+    },
+    {
+      "definition": "Rules for specifying changes between states, including event or cycle behavior.",
+      "id": "state-transition",
+      "label": "State transition"
+    },
+    {
+      "definition": "Rules for transforming or generating representations before a later execution or processing stage.",
+      "id": "compile-time-transform",
+      "label": "Compile-time transform"
+    },
+    {
+      "definition": "Rules that govern values, effects, or resources during an executing program.",
+      "id": "runtime-computation",
+      "label": "Runtime computation"
+    },
+    {
+      "definition": "Rules for describing signals, timing, or hardware structure.",
+      "id": "hardware-signal",
+      "label": "Hardware signal"
+    },
+    {
+      "definition": "Rules whose evaluation or integration is defined in relation to a named host language or environment.",
+      "id": "host-embedded",
+      "label": "Host embedded"
+    }
+  ],
+  "version": "ontology-v1"
+}

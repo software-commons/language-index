@@ -1,0 +1,8 @@
+{
+  "definition": "Software that initiates, clears, settles, or records payments.",
+  "id": "finance.payments",
+  "kind": "application",
+  "label": "Payments",
+  "parent": "finance",
+  "version": "ontology-v1"
+}

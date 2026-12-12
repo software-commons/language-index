@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide markup schema constraints under this definition?",
+  "definition": "The notation defines constraints on the permitted structure or content of marked-up documents.",
+  "domain": "markup",
+  "exclusions": [],
+  "id": "markup.schema-constraints",
+  "kind": "feature",
+  "label": "Markup schema constraints",
+  "planes": [
+    "structured-data",
+    "textual-syntax"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

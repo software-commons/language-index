@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily producing crops or livestock.",
+  "id": "agriculture.farming",
+  "kind": "industry",
+  "label": "Farming",
+  "parent": "agriculture",
+  "version": "ontology-v1"
+}

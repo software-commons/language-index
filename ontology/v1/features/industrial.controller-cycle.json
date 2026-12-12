@@ -1,0 +1,18 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide controller cycle under this definition?",
+  "definition": "The language defines behavior within a repeated control scan or execution cycle.",
+  "domain": "industrial",
+  "exclusions": [],
+  "id": "industrial.controller-cycle",
+  "kind": "feature",
+  "label": "Controller cycle",
+  "planes": [
+    "state-transition",
+    "hardware-signal"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "controller-profile"
+  ],
+  "version": "ontology-v1"
+}

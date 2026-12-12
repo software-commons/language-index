@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily selling through digital storefronts.",
+  "id": "retail.digital",
+  "kind": "industry",
+  "label": "Digital retail",
+  "parent": "retail",
+  "version": "ontology-v1"
+}

@@ -1,0 +1,7 @@
+{
+  "definition": "Software that supports care delivery, clinical records, imaging, or medical operations.",
+  "id": "healthcare",
+  "kind": "application",
+  "label": "Healthcare systems",
+  "version": "ontology-v1"
+}

@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide generators under this definition?",
+  "definition": "A construct yields a sequence of results across resumable executions.",
+  "domain": "control",
+  "exclusions": [],
+  "id": "control.generators",
+  "kind": "feature",
+  "label": "Generators",
+  "planes": [
+    "executable-expression",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

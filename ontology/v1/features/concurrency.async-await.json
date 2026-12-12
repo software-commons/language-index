@@ -1,0 +1,18 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide async and await under this definition?",
+  "definition": "The language defines asynchronous operations and a suspension or resumption construct for their results.",
+  "domain": "concurrency",
+  "exclusions": [],
+  "id": "concurrency.async-await",
+  "kind": "feature",
+  "label": "Async and await",
+  "planes": [
+    "runtime-computation",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "execution-profile"
+  ],
+  "version": "ontology-v1"
+}

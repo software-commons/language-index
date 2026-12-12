@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide relational query operations under this definition?",
+  "definition": "The language defines operations over relations or tables with relational result semantics.",
+  "domain": "query",
+  "exclusions": [],
+  "id": "query.relational-operations",
+  "kind": "feature",
+  "label": "Relational query operations",
+  "planes": [
+    "declarative-constraint",
+    "structured-data"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

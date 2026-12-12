@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide coroutines under this definition?",
+  "definition": "An execution unit can suspend and resume at defined points while preserving its local continuation.",
+  "domain": "control",
+  "exclusions": [],
+  "id": "control.coroutines",
+  "kind": "feature",
+  "label": "Coroutines",
+  "planes": [
+    "executable-expression",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

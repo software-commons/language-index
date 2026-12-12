@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily producing or operating renewable energy systems.",
+  "id": "energy.renewables",
+  "kind": "industry",
+  "label": "Renewable energy",
+  "parent": "energy",
+  "version": "ontology-v1"
+}

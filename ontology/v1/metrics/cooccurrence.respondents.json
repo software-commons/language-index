@@ -1,0 +1,20 @@
+{
+  "comparability": "Compare only observations with independently reviewed compatible source frames, methods, classifiers, units, and periods; never infer worldwide prevalence from a bounded corpus.",
+  "counted_object": "Distinct survey respondents who report using both specified languages under the same survey question and period.",
+  "definition": "Distinct survey respondents who report using both specified languages under the same survey question and period.",
+  "denominator": "Respondents who answered the relevant question for both languages in the same survey wave.",
+  "denominator_required": true,
+  "family": "cooccurrence",
+  "id": "cooccurrence.respondents",
+  "kind": "metric",
+  "label": "Respondents using paired languages",
+  "required_scope": [
+    "period",
+    "survey-revision",
+    "question",
+    "language-pair",
+    "population"
+  ],
+  "unit": "persons",
+  "version": "ontology-v1"
+}

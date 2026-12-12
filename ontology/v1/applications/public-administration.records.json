@@ -1,0 +1,8 @@
+{
+  "definition": "Software that manages records for a public authority.",
+  "id": "public-administration.records",
+  "kind": "application",
+  "label": "Public records",
+  "parent": "public-administration",
+  "version": "ontology-v1"
+}

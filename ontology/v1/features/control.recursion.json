@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide recursive definitions or calls under this definition?",
+  "definition": "A definition or call may refer to itself through a governed recursion rule.",
+  "domain": "control",
+  "exclusions": [],
+  "id": "control.recursion",
+  "kind": "feature",
+  "label": "Recursive definitions or calls",
+  "planes": [
+    "executable-expression",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

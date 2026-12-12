@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily underwriting or administering insurance.",
+  "id": "financial-services.insurance",
+  "kind": "industry",
+  "label": "Insurance",
+  "parent": "financial-services",
+  "version": "ontology-v1"
+}

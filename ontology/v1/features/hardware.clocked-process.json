@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide clocked process under this definition?",
+  "definition": "The language defines behavior triggered by a clock or specified signal edge.",
+  "domain": "hardware",
+  "exclusions": [],
+  "id": "hardware.clocked-process",
+  "kind": "feature",
+  "label": "Clocked process",
+  "planes": [
+    "hardware-signal"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "synthesis-or-simulation-context"
+  ],
+  "version": "ontology-v1"
+}

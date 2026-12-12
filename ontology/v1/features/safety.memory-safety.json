@@ -1,0 +1,20 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide memory safety guarantees under this definition?",
+  "definition": "The semantics rule out a defined class of invalid memory access in a specified safe fragment or configuration.",
+  "domain": "safety",
+  "exclusions": [
+    "A bounded guarantee for one configuration cannot be generalized to every program or implementation."
+  ],
+  "id": "safety.memory-safety",
+  "kind": "feature",
+  "label": "Memory safety guarantees",
+  "planes": [
+    "runtime-computation",
+    "executable-expression"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "safe-fragment-or-configuration"
+  ],
+  "version": "ontology-v1"
+}

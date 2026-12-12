@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily trading, clearing, managing, or servicing investments.",
+  "id": "financial-services.capital-markets",
+  "kind": "industry",
+  "label": "Capital markets",
+  "parent": "financial-services",
+  "version": "ontology-v1"
+}

@@ -1,0 +1,8 @@
+{
+  "definition": "Software closely coupled to device hardware for boot, control, or operation.",
+  "id": "embedded-devices.firmware",
+  "kind": "application",
+  "label": "Firmware",
+  "parent": "embedded-devices",
+  "version": "ontology-v1"
+}

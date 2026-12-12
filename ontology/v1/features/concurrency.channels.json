@@ -1,0 +1,18 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide channels under this definition?",
+  "definition": "The language defines channel endpoints or queues as a communication construct between concurrent components.",
+  "domain": "concurrency",
+  "exclusions": [],
+  "id": "concurrency.channels",
+  "kind": "feature",
+  "label": "Channels",
+  "planes": [
+    "runtime-computation",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "execution-profile"
+  ],
+  "version": "ontology-v1"
+}

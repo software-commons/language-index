@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide reactive evaluation under this definition?",
+  "definition": "Changes in inputs or events trigger recomputation or propagation through declared dependencies.",
+  "domain": "evaluation",
+  "exclusions": [],
+  "id": "evaluation.reactive",
+  "kind": "feature",
+  "label": "Reactive evaluation",
+  "planes": [
+    "executable-expression",
+    "runtime-computation"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

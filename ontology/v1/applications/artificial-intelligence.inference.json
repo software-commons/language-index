@@ -1,0 +1,8 @@
+{
+  "definition": "Software that applies a trained or specified model to input data.",
+  "id": "artificial-intelligence.inference",
+  "kind": "application",
+  "label": "Model inference",
+  "parent": "artificial-intelligence",
+  "version": "ontology-v1"
+}

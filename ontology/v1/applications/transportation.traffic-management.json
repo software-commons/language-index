@@ -1,0 +1,8 @@
+{
+  "definition": "Software that measures or coordinates traffic flow in transport networks.",
+  "id": "transportation.traffic-management",
+  "kind": "application",
+  "label": "Traffic management",
+  "parent": "transportation",
+  "version": "ontology-v1"
+}

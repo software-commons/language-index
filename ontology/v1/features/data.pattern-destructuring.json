@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide destructuring data bindings under this definition?",
+  "definition": "A binding form extracts multiple components of a structured value by matching its shape.",
+  "domain": "data",
+  "exclusions": [],
+  "id": "data.pattern-destructuring",
+  "kind": "feature",
+  "label": "Destructuring data bindings",
+  "planes": [
+    "structured-data",
+    "executable-expression"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

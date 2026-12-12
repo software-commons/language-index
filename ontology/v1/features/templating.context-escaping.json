@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide contextual escaping under this definition?",
+  "definition": "The template language defines escaping or encoding rules for inserted values in a named output context.",
+  "domain": "templating",
+  "exclusions": [],
+  "id": "templating.context-escaping",
+  "kind": "feature",
+  "label": "Contextual escaping",
+  "planes": [
+    "compile-time-transform",
+    "structured-data"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

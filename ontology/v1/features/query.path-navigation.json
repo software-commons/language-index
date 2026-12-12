@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide path navigation under this definition?",
+  "definition": "A query can select nodes or values by following a defined path through structured data.",
+  "domain": "query",
+  "exclusions": [],
+  "id": "query.path-navigation",
+  "kind": "feature",
+  "label": "Path navigation",
+  "planes": [
+    "declarative-constraint",
+    "structured-data"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

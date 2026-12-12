@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide tree structure under this definition?",
+  "definition": "The notation defines nested elements or nodes forming a tree-shaped document model.",
+  "domain": "markup",
+  "exclusions": [],
+  "id": "markup.tree-structure",
+  "kind": "feature",
+  "label": "Tree structure",
+  "planes": [
+    "structured-data",
+    "textual-syntax"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

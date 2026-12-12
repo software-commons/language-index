@@ -1,0 +1,19 @@
+{
+  "comparability": "Compare only observations with independently reviewed compatible source frames, methods, classifiers, units, and periods; never infer worldwide prevalence from a bounded corpus.",
+  "counted_object": "Distinct packages with a dependency on a defined language ecosystem package or component.",
+  "definition": "Distinct packages with a dependency on a defined language ecosystem package or component.",
+  "denominator": "Packages in the same registry snapshot whose dependency metadata was inspected.",
+  "denominator_required": true,
+  "family": "packages",
+  "id": "packages.dependent",
+  "kind": "metric",
+  "label": "Dependent packages",
+  "required_scope": [
+    "period",
+    "registry-revision",
+    "dependency-rule",
+    "package-identity-rule"
+  ],
+  "unit": "packages",
+  "version": "ontology-v1"
+}

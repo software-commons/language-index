@@ -1,0 +1,7 @@
+{
+  "definition": "Software that trains, applies, evaluates, or operates computational models for inference or generation.",
+  "id": "artificial-intelligence",
+  "kind": "application",
+  "label": "Artificial intelligence",
+  "version": "ontology-v1"
+}

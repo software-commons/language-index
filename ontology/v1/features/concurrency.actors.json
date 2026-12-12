@@ -1,0 +1,18 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide actors under this definition?",
+  "definition": "The concurrency model defines actors with independently managed state and message-driven behavior.",
+  "domain": "concurrency",
+  "exclusions": [],
+  "id": "concurrency.actors",
+  "kind": "feature",
+  "label": "Actors",
+  "planes": [
+    "runtime-computation",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "execution-profile"
+  ],
+  "version": "ontology-v1"
+}

@@ -1,0 +1,8 @@
+{
+  "definition": "Software that measures and controls ongoing industrial processes.",
+  "id": "industrial-automation.process-control",
+  "kind": "application",
+  "label": "Process control",
+  "parent": "industrial-automation",
+  "version": "ontology-v1"
+}

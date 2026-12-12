@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide parametric polymorphism under this definition?",
+  "definition": "One definition can be instantiated at multiple types through parameters governed by uniform type rules.",
+  "domain": "types",
+  "exclusions": [],
+  "id": "types.parametric-polymorphism",
+  "kind": "feature",
+  "label": "Parametric polymorphism",
+  "planes": [
+    "executable-expression",
+    "declarative-constraint"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

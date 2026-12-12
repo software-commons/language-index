@@ -1,0 +1,7 @@
+{
+  "definition": "Organizations primarily moving people or goods or producing transport systems.",
+  "id": "transportation",
+  "kind": "industry",
+  "label": "Transportation",
+  "version": "ontology-v1"
+}

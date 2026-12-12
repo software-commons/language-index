@@ -1,0 +1,8 @@
+{
+  "definition": "Software that records and manages stock or supplies.",
+  "id": "commerce.inventory",
+  "kind": "application",
+  "label": "Inventory management",
+  "parent": "commerce",
+  "version": "ontology-v1"
+}

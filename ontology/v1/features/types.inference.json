@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide type inference under this definition?",
+  "definition": "The type rules derive a type for a construct without requiring that type to be written explicitly at that construct.",
+  "domain": "types",
+  "exclusions": [],
+  "id": "types.inference",
+  "kind": "feature",
+  "label": "Type inference",
+  "planes": [
+    "executable-expression",
+    "declarative-constraint"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

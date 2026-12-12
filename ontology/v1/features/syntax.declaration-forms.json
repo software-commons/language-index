@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide declaration syntax under this definition?",
+  "definition": "The grammar includes constructs that introduce named entities or constraints without being ordinary value expressions.",
+  "domain": "syntax",
+  "exclusions": [],
+  "id": "syntax.declaration-forms",
+  "kind": "feature",
+  "label": "Declaration syntax",
+  "planes": [
+    "textual-syntax"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "grammar-context"
+  ],
+  "version": "ontology-v1"
+}

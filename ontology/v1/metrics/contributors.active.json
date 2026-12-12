@@ -1,0 +1,19 @@
+{
+  "comparability": "Compare only observations with independently reviewed compatible source frames, methods, classifiers, units, and periods; never infer worldwide prevalence from a bounded corpus.",
+  "counted_object": "Distinct contributor identities with qualifying language-attributed activity during the period.",
+  "definition": "Distinct contributor identities with qualifying language-attributed activity during the period.",
+  "denominator": "Contributors eligible for attribution in the named corpus; identity deduplication must be stated.",
+  "denominator_required": true,
+  "family": "contributors",
+  "id": "contributors.active",
+  "kind": "metric",
+  "label": "Active contributors",
+  "required_scope": [
+    "period",
+    "corpus-revision",
+    "classifier-revision",
+    "identity-rule"
+  ],
+  "unit": "persons",
+  "version": "ontology-v1"
+}

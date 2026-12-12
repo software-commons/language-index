@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily producing goods through continuous or batch processes.",
+  "id": "manufacturing.process",
+  "kind": "industry",
+  "label": "Process manufacturing",
+  "parent": "manufacturing",
+  "version": "ontology-v1"
+}

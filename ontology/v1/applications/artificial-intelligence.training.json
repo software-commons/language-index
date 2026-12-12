@@ -1,0 +1,8 @@
+{
+  "definition": "Software that fits or updates model parameters from data or feedback.",
+  "id": "artificial-intelligence.training",
+  "kind": "application",
+  "label": "Model training",
+  "parent": "artificial-intelligence",
+  "version": "ontology-v1"
+}

@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide manual memory allocation under this definition?",
+  "definition": "Programs can explicitly allocate and release storage under language-defined or implementation-defined rules.",
+  "domain": "memory",
+  "exclusions": [],
+  "id": "memory.manual-allocation",
+  "kind": "feature",
+  "label": "Manual memory allocation",
+  "planes": [
+    "runtime-computation"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "implementation-or-profile"
+  ],
+  "version": "ontology-v1"
+}

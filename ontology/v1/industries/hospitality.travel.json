@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily arranging or supporting travel.",
+  "id": "hospitality.travel",
+  "kind": "industry",
+  "label": "Travel services",
+  "parent": "hospitality",
+  "version": "ontology-v1"
+}

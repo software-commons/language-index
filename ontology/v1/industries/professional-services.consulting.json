@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily providing advisory or implementation services.",
+  "id": "professional-services.consulting",
+  "kind": "industry",
+  "label": "Consulting",
+  "parent": "professional-services",
+  "version": "ontology-v1"
+}

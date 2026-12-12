@@ -1,0 +1,8 @@
+{
+  "definition": "Software that monitors or controls electrical distribution or transmission.",
+  "id": "energy.grid-control",
+  "kind": "application",
+  "label": "Power grid control",
+  "parent": "energy",
+  "version": "ontology-v1"
+}

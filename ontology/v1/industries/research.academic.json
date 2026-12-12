@@ -1,0 +1,8 @@
+{
+  "definition": "Research organizations based in educational institutions.",
+  "id": "research.academic",
+  "kind": "industry",
+  "label": "Academic research",
+  "parent": "research",
+  "version": "ontology-v1"
+}

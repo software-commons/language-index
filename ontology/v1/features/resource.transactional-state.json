@@ -1,0 +1,16 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide transactional state under this definition?",
+  "definition": "A group of state changes has a defined commit, rollback, or atomic visibility rule.",
+  "domain": "resource",
+  "exclusions": [],
+  "id": "resource.transactional-state",
+  "kind": "feature",
+  "label": "Transactional state",
+  "planes": [
+    "runtime-computation"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

@@ -1,0 +1,18 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide language embedding under this definition?",
+  "definition": "The language defines how its constructs are included and evaluated within another language or host document.",
+  "domain": "interop",
+  "exclusions": [],
+  "id": "interop.language-embedding",
+  "kind": "feature",
+  "label": "Language embedding",
+  "planes": [
+    "host-embedded",
+    "runtime-computation"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "target-or-host"
+  ],
+  "version": "ontology-v1"
+}

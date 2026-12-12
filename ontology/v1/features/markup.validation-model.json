@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide validation model under this definition?",
+  "definition": "The language specifies how a document is checked for conformity to declared constraints.",
+  "domain": "markup",
+  "exclusions": [],
+  "id": "markup.validation-model",
+  "kind": "feature",
+  "label": "Validation model",
+  "planes": [
+    "structured-data",
+    "textual-syntax"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

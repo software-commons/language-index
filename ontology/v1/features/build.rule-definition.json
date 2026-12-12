@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide build rules under this definition?",
+  "definition": "The language defines reusable rules that map inputs and parameters to build actions or outputs.",
+  "domain": "build",
+  "exclusions": [],
+  "id": "build.rule-definition",
+  "kind": "feature",
+  "label": "Build rules",
+  "planes": [
+    "declarative-constraint",
+    "compile-time-transform"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

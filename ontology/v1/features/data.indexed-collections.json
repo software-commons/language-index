@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide indexed collections under this definition?",
+  "definition": "The data model addresses elements of a collection by an ordered index or position.",
+  "domain": "data",
+  "exclusions": [],
+  "id": "data.indexed-collections",
+  "kind": "feature",
+  "label": "Indexed collections",
+  "planes": [
+    "structured-data",
+    "executable-expression"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide ownership discipline under this definition?",
+  "definition": "The language defines ownership of values or resources with constraints on transfer and use.",
+  "domain": "memory",
+  "exclusions": [],
+  "id": "memory.ownership",
+  "kind": "feature",
+  "label": "Ownership discipline",
+  "planes": [
+    "runtime-computation"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "implementation-or-profile"
+  ],
+  "version": "ontology-v1"
+}

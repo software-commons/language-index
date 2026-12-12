@@ -1,0 +1,7 @@
+{
+  "definition": "Software that monitors or controls physical industrial processes and equipment.",
+  "id": "industrial-automation",
+  "kind": "application",
+  "label": "Industrial automation",
+  "version": "ontology-v1"
+}

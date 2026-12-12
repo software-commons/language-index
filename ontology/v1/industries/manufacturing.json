@@ -1,0 +1,7 @@
+{
+  "definition": "Organizations primarily producing physical goods through industrial processes.",
+  "id": "manufacturing",
+  "kind": "industry",
+  "label": "Manufacturing",
+  "version": "ontology-v1"
+}

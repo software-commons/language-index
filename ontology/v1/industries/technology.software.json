@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily developing and distributing software products or services.",
+  "id": "technology.software",
+  "kind": "industry",
+  "label": "Software publishing",
+  "parent": "technology",
+  "version": "ontology-v1"
+}

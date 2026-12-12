@@ -1,0 +1,7 @@
+{
+  "definition": "Software that monitors, controls, plans, or accounts for energy production and delivery.",
+  "id": "energy",
+  "kind": "application",
+  "label": "Energy systems",
+  "version": "ontology-v1"
+}

@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide backtracking control under this definition?",
+  "definition": "Evaluation can revisit alternatives after a failed or incomplete path under defined search rules.",
+  "domain": "control",
+  "exclusions": [],
+  "id": "control.backtracking",
+  "kind": "feature",
+  "label": "Backtracking control",
+  "planes": [
+    "executable-expression",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

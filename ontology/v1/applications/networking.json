@@ -1,0 +1,7 @@
+{
+  "definition": "Software that connects, routes, monitors, or manages communication between computing nodes.",
+  "id": "networking",
+  "kind": "application",
+  "label": "Networking",
+  "version": "ontology-v1"
+}

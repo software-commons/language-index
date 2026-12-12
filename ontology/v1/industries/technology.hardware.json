@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily producing computing equipment or components.",
+  "id": "technology.hardware",
+  "kind": "industry",
+  "label": "Computing hardware",
+  "parent": "technology",
+  "version": "ontology-v1"
+}

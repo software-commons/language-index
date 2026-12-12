@@ -1,0 +1,8 @@
+{
+  "definition": "Software that supports commercial transactions through digital interfaces.",
+  "id": "commerce.ecommerce",
+  "kind": "application",
+  "label": "Electronic commerce",
+  "parent": "commerce",
+  "version": "ontology-v1"
+}

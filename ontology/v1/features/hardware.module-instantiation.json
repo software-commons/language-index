@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide hardware module instantiation under this definition?",
+  "definition": "The language composes hardware units by instantiating a defined module or component.",
+  "domain": "hardware",
+  "exclusions": [],
+  "id": "hardware.module-instantiation",
+  "kind": "feature",
+  "label": "Hardware module instantiation",
+  "planes": [
+    "hardware-signal"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "synthesis-or-simulation-context"
+  ],
+  "version": "ontology-v1"
+}

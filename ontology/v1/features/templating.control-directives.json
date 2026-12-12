@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide template control directives under this definition?",
+  "definition": "The template language includes condition or repetition directives that control emitted output.",
+  "domain": "templating",
+  "exclusions": [],
+  "id": "templating.control-directives",
+  "kind": "feature",
+  "label": "Template control directives",
+  "planes": [
+    "compile-time-transform",
+    "structured-data"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

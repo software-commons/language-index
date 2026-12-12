@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide lexical closures under this definition?",
+  "definition": "A callable value retains access to bindings from its defining lexical environment.",
+  "domain": "abstraction",
+  "exclusions": [],
+  "id": "abstraction.closures",
+  "kind": "feature",
+  "label": "Lexical closures",
+  "planes": [
+    "executable-expression",
+    "compile-time-transform"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

@@ -1,0 +1,8 @@
+{
+  "definition": "Software that retrieves, displays, or interacts with web resources for users.",
+  "id": "internet.web.client",
+  "kind": "application",
+  "label": "Web clients",
+  "parent": "internet.web",
+  "version": "ontology-v1"
+}

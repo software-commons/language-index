@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/software-commons/language-index/blob/main/schemas/domain/ontology-v1.schema.json",
+  "title": "Language Index ontology version 1",
+  "oneOf": [
+    {"$ref": "#/$defs/planeCatalog"},
+    {"$ref": "#/$defs/feature"},
+    {"$ref": "#/$defs/application"},
+    {"$ref": "#/$defs/industry"},
+    {"$ref": "#/$defs/metric"}
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "plane": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "definition"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "label": {"$ref": "#/$defs/text"},
+        "definition": {"$ref": "#/$defs/text"}
+      }
+    },
+    "planeCatalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "planes"],
+      "properties": {
+        "version": {"const": "ontology-v1"},
+        "planes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/plane"}
+        }
+      }
+    },
+    "feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "kind", "id", "label", "definition", "domain", "assessment_question", "planes", "scope_requirements", "exclusions"],
+      "properties": {
+        "version": {"const": "ontology-v1"},
+        "kind": {"const": "feature"},
+        "id": {"$ref": "#/$defs/id"},
+        "label": {"$ref": "#/$defs/text"},
+        "definition": {"$ref": "#/$defs/text"},
+        "domain": {
+          "enum": ["lexical", "syntax", "data", "types", "control", "evaluation", "abstraction", "state", "memory", "resource", "concurrency", "parallelism", "correctness", "safety", "interop", "staging", "query", "markup", "transform", "templating", "build", "hardware", "shader", "modeling", "formal", "industrial"]
+        },
+        "assessment_question": {"$ref": "#/$defs/text"},
+        "planes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/id"}
+        },
+        "scope_requirements": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/id"}
+        },
+        "exclusions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/text"}
+        },
+        "parent": {"$ref": "#/$defs/id"}
+      }
+    },
+    "application": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "kind", "id", "label", "definition"],
+      "properties": {
+        "version": {"const": "ontology-v1"},
+        "kind": {"const": "application"},
+        "id": {"$ref": "#/$defs/id"},
+        "label": {"$ref": "#/$defs/text"},
+        "definition": {"$ref": "#/$defs/text"},
+        "parent": {"$ref": "#/$defs/id"}
+      }
+    },
+    "industry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "kind", "id", "label", "definition"],
+      "properties": {
+        "version": {"const": "ontology-v1"},
+        "kind": {"const": "industry"},
+        "id": {"$ref": "#/$defs/id"},
+        "label": {"$ref": "#/$defs/text"},
+        "definition": {"$ref": "#/$defs/text"},
+        "parent": {"$ref": "#/$defs/id"}
+      }
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "kind", "id", "label", "definition", "family", "unit", "counted_object", "denominator", "denominator_required", "required_scope", "comparability"],
+      "properties": {
+        "version": {"const": "ontology-v1"},
+        "kind": {"const": "metric"},
+        "id": {"$ref": "#/$defs/id"},
+        "label": {"$ref": "#/$defs/text"},
+        "definition": {"$ref": "#/$defs/text"},
+        "family": {"enum": ["developers", "organizations", "products", "deployments", "repositories", "projects", "contributors", "commits", "jobs", "packages", "downloads", "cooccurrence"]},
+        "unit": {"enum": ["persons", "organizations", "products", "deployments", "repositories", "projects", "commits", "job-listings", "packages", "dependency-edges", "download-events", "pairs"]},
+        "counted_object": {"$ref": "#/$defs/text"},
+        "denominator": {"$ref": "#/$defs/text"},
+        "denominator_required": {"type": "boolean"},
+        "required_scope": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/id"}
+        },
+        "comparability": {"$ref": "#/$defs/text"}
+      }
+    }
+  }
+}

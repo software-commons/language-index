@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide pattern syntax under this definition?",
+  "definition": "The grammar includes patterns that match or decompose values or structures.",
+  "domain": "syntax",
+  "exclusions": [],
+  "id": "syntax.pattern-forms",
+  "kind": "feature",
+  "label": "Pattern syntax",
+  "planes": [
+    "textual-syntax"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "grammar-context"
+  ],
+  "version": "ontology-v1"
+}

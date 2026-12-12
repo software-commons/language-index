@@ -1,0 +1,7 @@
+{
+  "definition": "Organizations primarily building physical structures or infrastructure.",
+  "id": "construction",
+  "kind": "industry",
+  "label": "Construction",
+  "version": "ontology-v1"
+}

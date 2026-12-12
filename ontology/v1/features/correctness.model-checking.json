@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide model-checking constructs under this definition?",
+  "definition": "The language can express a state space and properties intended for systematic state exploration under defined semantics.",
+  "domain": "correctness",
+  "exclusions": [],
+  "id": "correctness.model-checking",
+  "kind": "feature",
+  "label": "Model-checking constructs",
+  "planes": [
+    "declarative-constraint",
+    "executable-expression"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

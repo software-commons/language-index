@@ -1,0 +1,8 @@
+{
+  "definition": "Software that collects and interprets operational signals from industrial equipment.",
+  "id": "industrial-automation.monitoring",
+  "kind": "application",
+  "label": "Industrial monitoring",
+  "parent": "industrial-automation",
+  "version": "ontology-v1"
+}

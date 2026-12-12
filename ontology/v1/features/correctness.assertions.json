@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide assertions under this definition?",
+  "definition": "A construct states a condition to check or establish at a specified program or model point.",
+  "domain": "correctness",
+  "exclusions": [],
+  "id": "correctness.assertions",
+  "kind": "feature",
+  "label": "Assertions",
+  "planes": [
+    "declarative-constraint",
+    "executable-expression"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

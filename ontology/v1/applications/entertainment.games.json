@@ -1,0 +1,8 @@
+{
+  "definition": "Software that implements interactive games or game content.",
+  "id": "entertainment.games",
+  "kind": "application",
+  "label": "Games",
+  "parent": "entertainment",
+  "version": "ontology-v1"
+}

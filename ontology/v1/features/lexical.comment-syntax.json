@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide comment syntax under this definition?",
+  "definition": "The lexical rules define text that is ignored as a comment while parsing the surrounding notation.",
+  "domain": "lexical",
+  "exclusions": [],
+  "id": "lexical.comment-syntax",
+  "kind": "feature",
+  "label": "Comment syntax",
+  "planes": [
+    "textual-syntax"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "lexical-context"
+  ],
+  "version": "ontology-v1"
+}

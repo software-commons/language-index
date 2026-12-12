@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide unicode identifiers under this definition?",
+  "definition": "The lexical rules permit identifier characters outside ASCII under a stated Unicode version or character-class rule.",
+  "domain": "lexical",
+  "exclusions": [],
+  "id": "lexical.unicode-identifiers",
+  "kind": "feature",
+  "label": "Unicode identifiers",
+  "planes": [
+    "textual-syntax"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "lexical-context"
+  ],
+  "version": "ontology-v1"
+}

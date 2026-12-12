@@ -1,0 +1,18 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide defined arithmetic overflow under this definition?",
+  "definition": "The language defines the result or failure behavior of arithmetic overflow for a specified numeric operation.",
+  "domain": "safety",
+  "exclusions": [],
+  "id": "safety.defined-overflow",
+  "kind": "feature",
+  "label": "Defined arithmetic overflow",
+  "planes": [
+    "runtime-computation",
+    "executable-expression"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "safe-fragment-or-configuration"
+  ],
+  "version": "ontology-v1"
+}

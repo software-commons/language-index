@@ -1,0 +1,8 @@
+{
+  "definition": "Software that lets people or organizations interact with public services.",
+  "id": "public-administration.services",
+  "kind": "application",
+  "label": "Public digital services",
+  "parent": "public-administration",
+  "version": "ontology-v1"
+}

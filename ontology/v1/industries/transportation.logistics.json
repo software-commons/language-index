@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily planning or delivering freight and supply-chain movement.",
+  "id": "transportation.logistics",
+  "kind": "industry",
+  "label": "Logistics",
+  "parent": "transportation",
+  "version": "ontology-v1"
+}

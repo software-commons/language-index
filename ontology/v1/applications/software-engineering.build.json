@@ -1,0 +1,8 @@
+{
+  "definition": "Software that transforms source and dependencies into build artifacts.",
+  "id": "software-engineering.build",
+  "kind": "application",
+  "label": "Software build",
+  "parent": "software-engineering",
+  "version": "ontology-v1"
+}

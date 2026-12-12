@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily providing clinical care to patients.",
+  "id": "healthcare.care-delivery",
+  "kind": "industry",
+  "label": "Care delivery",
+  "parent": "healthcare",
+  "version": "ontology-v1"
+}

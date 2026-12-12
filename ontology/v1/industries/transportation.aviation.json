@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily producing or operating aircraft or air transport.",
+  "id": "transportation.aviation",
+  "kind": "industry",
+  "label": "Aviation",
+  "parent": "transportation",
+  "version": "ontology-v1"
+}
