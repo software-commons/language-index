@@ -101,6 +101,26 @@ class ScopedCoverageV2(ScopedCoverage):
             if item["start_status"] == "provisional":
                 self.provisional_epochs += 1
 
+    def _check_edition_parents(self):
+        """Bind each parent's named epoch to the edition's self epoch."""
+        for subject, entity in self.index.entities.items():
+            if entity["kind"] != "edition":
+                continue
+            parents = [relation["target"]["id"] for relation in entity["relations"]
+                       if relation["type"] == "edition-of" and
+                       "index" not in relation["target"]]
+            require(len(parents) == 1 and parents[0] in self.subject_epochs,
+                    f"Edition needs one local parent for epoch review: {subject}")
+            parent = parents[0]
+            named = [epoch for epoch in self.subject_epochs[parent].values()
+                     if epoch["edition"] == subject]
+            self_epochs = [epoch for epoch in self.subject_epochs[subject].values()
+                           if epoch["edition"] == subject]
+            require(len(named) == len(self_epochs) == 1 and
+                    named[0]["start"] == self_epochs[0]["start"] and
+                    named[0]["start_status"] == self_epochs[0]["start_status"],
+                    f"Parent named edition epoch differs from child self boundary: {subject}")
+
     def _frame(self, row, path_text):
         require(row["record_type"] == "frame" and path_text == frame_path(row["id"]),
                 f"Misplaced source frame: {path_text}")
@@ -238,6 +258,13 @@ class ScopedCoverageV2(ScopedCoverage):
             else:
                 require(not cell["claims"],
                         f"Non-established cell cannot assert claims: {cell['id']}")
+            if outcome == "inapplicable":
+                require(first >= exact_date(frame["span"]["start"]) and
+                        last <= exact_date(frame["span"]["end"]) and
+                        all(last < exact_date(wave["start"]) or
+                            first > exact_date(wave["end"])
+                            for wave in frame["known_missing_waves"]),
+                        f"Inapplicable cell exceeds source frame span or crosses missing wave: {cell['id']}")
             if outcome in {"disputed-after-search", "unavailable-after-search"}:
                 require(cell["reconsider_on"],
                         f"Uncertainty needs reconsideration trigger: {cell['id']}")
@@ -276,12 +303,22 @@ class ScopedCoverageV2(ScopedCoverage):
                             for path in directory.rglob("*")
                             if path.is_file() or path.is_symlink()) if directory.exists() else []
             require(actual == listed, f"Unlisted or missing {field} files")
+        v2_root = self.root.joinpath(*BASE.parts)
+        actual_v2 = {path.relative_to(self.root).as_posix()
+                     for path in v2_root.rglob("*")
+                     if not path.is_dir() or path.is_symlink()}
+        listed_v2 = {(BASE / "inventory.json").as_posix()}
+        for field, _ in folders:
+            listed_v2.update(inventory[field])
+        require(actual_v2 == listed_v2,
+                "Unlisted or missing files under scoped coverage v2 root")
         expected_subjects = {identifier for identifier, entity in self.index.entities.items()
                              if entity["kind"] in LANGUAGE_KINDS}
         require(set(inventory["epochs"]) == {epoch_path(s) for s in expected_subjects},
                 "Subject epoch roster omits an admitted language-like entity")
         for path_text in inventory["epochs"]:
             self._epoch_roster(self._load(path_text), path_text)
+        self._check_edition_parents()
         frames = {}
         frames_by_family = defaultdict(set)
         frames_by_metric = defaultdict(set)

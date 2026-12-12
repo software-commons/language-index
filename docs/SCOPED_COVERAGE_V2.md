@@ -10,7 +10,8 @@ The v2 inventory lives at `research/coverage/v2/inventory.json`. It must list
 the exact structural census, separate discovery and research cutoffs, all
 admitted language-like subject epoch rosters, all source frames and partitions,
 all feature-frame applicability rosters, and one feature-assignment roster for
-every subject epoch. Paths are sorted and exhaustive for their directories.
+every subject epoch. Paths are sorted and exhaustive under the entire v2 root;
+unexpected files in any subdirectory are rejected.
 The schema is `schemas/domain/scoped-coverage-v2.schema.json`.
 
 An epoch is a **research assessment window**, not a claim that an edition was
@@ -20,9 +21,14 @@ windows. Each direct child has one exact named window. An edition entity has
 one self window. The source frame span must fit inside the exact subject epoch,
 and partitions tile the whole epoch through the declared cutoff. A provisional
 earliest boundary is visible in the report and prevents `complete_shape`.
-Search and later independent-review receipts, with exact local hashes, bind
-the start and source-frame decisions; the validator does not determine whether
-their date interpretation is scientifically correct.
+Search and later independent-review receipts carry exact local hashes, and
+their executions must be distinct and ordered. The validator does not
+cryptographically bind roster JSON fields or source locators to the content
+of those receipts. It also cannot determine whether a date or source locator
+is scientifically correct; an independent reviewer must inspect both.
+The `research_cutoff` is the latest **subject-matter observation date** covered
+by epoch windows, not an upper bound on when research or review can execute.
+A review may occur after that date and must state its own execution timestamp.
 
 A feature frame lists only the `(feature, plane)` pairs the exact source can
 address, with locators and a distinct reviewed decision. The corresponding
@@ -34,6 +40,12 @@ families still require source frames for every subject epoch before their shape
 could be complete. Unsupported obligation families, open cells, open feature
 assignments, missing epoch partitions, and provisional boundaries all keep
 `complete_shape` false.
+
+A terminal `inapplicable` cell must fit within its exact source frame span and
+avoid declared missing waves. The v2 contract has no separately reviewed
+search-only frame model for negative results outside that span, so such cells
+are rejected. Open, disputed, and unavailable periods retain their own
+reviewed evidence and reconsideration conditions as applicable.
 
 The code checks schema, canonical IDs and paths, exact source refs, artifact
 bytes, receipt chronology, interval tiling, known missing waves, selected

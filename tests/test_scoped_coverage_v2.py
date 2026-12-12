@@ -36,6 +36,7 @@ class ScopedCoverageV2Tests(unittest.TestCase):
         self.base.frame["schema"] = "scoped-coverage-v2"
         self.base.part["schema"] = "scoped-coverage-v2"
         self.parent_roster = self._roster(LANGUAGE, "unversioned", "1965-01-01")
+        self.rosters = {LANGUAGE: self.parent_roster}
         self.epoch = self.parent_roster["epochs"][0]["id"]
         self.base.frame["epoch"] = self.epoch
         self.base.part["scope"]["epoch"] = self.epoch
@@ -83,11 +84,7 @@ class ScopedCoverageV2Tests(unittest.TestCase):
         v2 = self.root / "research/coverage/v2"
         if v2.exists():
             shutil.rmtree(v2)
-        rosters = {LANGUAGE: self.parent_roster}
-        for (subject, epoch), row in self.assignment_rosters.items():
-            if subject != LANGUAGE:
-                rosters[subject] = self.edition_roster
-        for subject, row in rosters.items():
+        for subject, row in self.rosters.items():
             self.base._write(epoch_path(subject), row)
         self.base._write(frame_path(self.base.frame["id"]), self.base.frame)
         for frame_id, row in self.applicability.items():
@@ -105,7 +102,7 @@ class ScopedCoverageV2Tests(unittest.TestCase):
             "candidates": sorted(self.base.index.candidates),
             "expected_obligations": sorted(dict(expected_obligations(
                 self.base.index, self.base.ontology))),
-            "epochs": sorted(epoch_path(subject) for subject in rosters),
+            "epochs": sorted(epoch_path(subject) for subject in self.rosters),
             "frames": [frame_path(self.base.frame["id"])],
             "partitions": sorted(partition_path(part["id"]) for part in partitions),
             "feature_applicability": sorted(applicability_path(fid)
@@ -125,6 +122,7 @@ class ScopedCoverageV2Tests(unittest.TestCase):
             "relations": [{"type": "edition-of", "target": {"id": LANGUAGE}}]}
         edition = self._roster(EDITION_1, EDITION_1, "1980-01-01")
         self.edition_roster = edition
+        self.rosters[EDITION_1] = edition
         self.assignment_rosters[EDITION_1, edition["epochs"][0]["id"]] = \
             self._assignments(EDITION_1, edition["epochs"][0]["id"])
         named = deepcopy(edition["epochs"][0])
@@ -176,6 +174,40 @@ class ScopedCoverageV2Tests(unittest.TestCase):
         with self.assertRaisesRegex(CoverageError, "omits or duplicates"):
             self._validate()
 
+    def test_parent_named_boundary_must_match_child_self_boundary(self):
+        named = self._add_edition()
+        old_id = named["id"]
+        named["start"] = "1965-01-01"
+        named["id"] = canonical_hash({"subject": LANGUAGE, "edition": EDITION_1,
+                                      "start": named["start"], "end": named["end"]})
+        self.assignment_rosters.pop((LANGUAGE, old_id))
+        self.assignment_rosters[LANGUAGE, named["id"]] = self._assignments(
+            LANGUAGE, named["id"])
+        self._save()
+        with self.assertRaisesRegex(CoverageError, "differs from child self boundary"):
+            self._validate()
+
+    def test_edition_with_two_local_parents_is_rejected(self):
+        self._add_edition()
+        second = "7" * 32
+        self.base.index.entities[second] = {
+            "id": second, "kind": "language", "relations": []}
+        self.base.index.entities[EDITION_1]["relations"].append(
+            {"type": "edition-of", "target": {"id": second}})
+        roster = self._roster(second, "unversioned", "1965-01-01")
+        named = deepcopy(self.edition_roster["epochs"][0])
+        named["id"] = canonical_hash({"subject": second, "edition": EDITION_1,
+                                      "start": named["start"], "end": named["end"]})
+        roster["epochs"] = sorted([*roster["epochs"], named],
+                                  key=lambda row: row["edition"])
+        self.rosters[second] = roster
+        for item in roster["epochs"]:
+            self.assignment_rosters[second, item["id"]] = self._assignments(
+                second, item["id"])
+        self._save()
+        with self.assertRaisesRegex(CoverageError, "one local parent"):
+            self._validate()
+
     def test_frame_cannot_predate_its_named_epoch(self):
         self._add_edition()
         self.base.frame["epoch"] = next(item["id"] for item in self.parent_roster["epochs"]
@@ -199,6 +231,14 @@ class ScopedCoverageV2Tests(unittest.TestCase):
         result = self._validate()
         self.assertGreater(result["provisional_epoch_boundaries"], 0)
         self.assertFalse(result["complete_shape"])
+
+    def test_inapplicable_cell_outside_frame_span_is_rejected(self):
+        second = self.base.part["cells"][1]
+        second.update(outcome="inapplicable", reconsider_on=[],
+                      basis="Synthetic proposed inapplicability outside 1965 frame.")
+        self._save()
+        with self.assertRaisesRegex(CoverageError, "Inapplicable cell exceeds"):
+            self._validate()
 
     def test_feature_frame_has_exact_reciprocal_pair(self):
         self._feature_frame()
@@ -271,6 +311,12 @@ class ScopedCoverageV2Tests(unittest.TestCase):
         self.base._write("research/coverage/v2/epochs/" + "f" * 32 + ".json",
                          self.parent_roster)
         with self.assertRaisesRegex(CoverageError, "Unlisted or missing epochs files"):
+            self._validate()
+
+    def test_unexpected_file_in_unknown_v2_folder_is_rejected(self):
+        self.base._write("research/coverage/v2/hidden/unlisted.json",
+                         self.parent_roster)
+        with self.assertRaisesRegex(CoverageError, "Unlisted or missing files under"):
             self._validate()
 
     def test_partition_epoch_must_match_exact_frame(self):
