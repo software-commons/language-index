@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:919f10ac708c50ebbdb0dce47cf3196d:profile:identity",
+  "status": "established",
+  "summary": "Wirth's dated Oberon report identifies Oberon as a general-purpose language evolved from Modula-2. This establishes the selected Oberon language identity, distinct from the Oberon system and later language successors.",
+  "claims": [
+    {
+      "id": "wirth-oberon-language-identity",
+      "kind": "claim",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a20696-e192-7ce0-90d5-cb0260736d16:01a20727-4a27-7100-90d6-8620d70f2e89",
+      "date": "2026-11-23",
+      "locator": "https://people.inf.ethz.ch/~wirth/Oberon/Oberon.Report.pdf",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification archive-replay-research-wirth-oberon-language-identity-r1 directly inspected The Programming Language Oberon, revision 1 October 1990 at this locator, matching source SHA-256 03666b847a41b87ad82e309cefbab7fdd033052a662f11e3bdb43af660a3a3aa and the exact selected identity claim. The trace retains its acquisition receipt; the later SCES independent review is archive-replay-independent-review-wirth-oberon-language-identity-r1.",
+      "artifact": "sces/artifacts/archive-replay-research.jsonl",
+      "artifact_sha256": "0ede9cd9dacb0ead673cebb6fbfad1f14c4a7e7d0b913c71c050422f3fcf4ee5"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/industrial_census_review",
+    "date": "2026-12-12",
+    "assessment": "The independent December obligation-v1 review checked this exact entity:919f10ac708c50ebbdb0dce47cf3196d:profile:identity key, selected claim and frozen entity, source and two phase receipts, and the source-specific boundary recorded for Oberon. It cleared only the narrow identity mapping. The original claim's distinct SCES independent review is archive-replay-independent-review-wirth-oberon-language-identity-r1 with retained trace sces/artifacts/archive-replay-review.jsonl; this mapping review makes no new SCES acquisition or disposition claim.",
+    "artifact": "research/reviews/identity-obligation-batch3-review-2026-12-12.md",
+    "artifact_sha256": "bcdb559602bd701629751cf272317ebbf3c9722b4fd763ceddbb3d6bb29d0c41"
+  },
+  "reconsider_on": [
+    "A material correction to The Programming Language Oberon, revision 1 October 1990 changes the cited Oberon identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes this exact assessed scope."
+  ]
+}

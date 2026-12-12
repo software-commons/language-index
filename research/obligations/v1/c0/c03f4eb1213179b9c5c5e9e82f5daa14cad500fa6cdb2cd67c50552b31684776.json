@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:ef5e04e8604f4519a6879f76e5ee3eea:profile:identity",
+  "status": "established",
+  "summary": "The University of Arizona's dated Icon overview identifies Icon as a high-level programming language. This establishes the selected Icon identity at the Version 9 document scope, separately from its platform implementations and current maintenance.",
+  "claims": [
+    {
+      "id": "icon-language-identity",
+      "kind": "claim",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a20696-f359-7191-8126-8be227a898d7:01a206e5-cdeb-7970-8463-80d4e4e19046",
+      "date": "2026-11-23",
+      "locator": "https://www2.cs.arizona.edu/icon/docs/ipd266.htm",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification archival-followup-research-icon-language-identity-r1 directly inspected An Overview of the Icon Programming Language; Version 9, IPD266a at this locator, matching source SHA-256 f8d3c2651f19092cbf74a05499eaf2612eb85e8aa38e0d633d0005626153522c and the exact selected identity claim. The trace retains its acquisition receipt; the later SCES independent review is archival-followup-independent-review-icon-language-identity-r1.",
+      "artifact": "sces/artifacts/archive-followup-research.jsonl",
+      "artifact_sha256": "1d678a2a5d90516fc3bb24ef6002646b540588246ae38d8c8f03a1b5133dcdcd"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/industrial_census_review",
+    "date": "2026-12-12",
+    "assessment": "The independent December obligation-v1 review checked this exact entity:ef5e04e8604f4519a6879f76e5ee3eea:profile:identity key, selected claim and frozen entity, source and two phase receipts, and the source-specific boundary recorded for Icon. It cleared only the narrow identity mapping. The original claim's distinct SCES independent review is archival-followup-independent-review-icon-language-identity-r1 with retained trace sces/artifacts/archive-followup-review.jsonl; this mapping review makes no new SCES acquisition or disposition claim.",
+    "artifact": "research/reviews/identity-obligation-batch3-review-2026-12-12.md",
+    "artifact_sha256": "bcdb559602bd701629751cf272317ebbf3c9722b4fd763ceddbb3d6bb29d0c41"
+  },
+  "reconsider_on": [
+    "A material correction to An Overview of the Icon Programming Language; Version 9, IPD266a changes the cited Icon identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes this exact assessed scope."
+  ]
+}

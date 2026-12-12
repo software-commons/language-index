@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:c91c5dfff49342479e244b2118015aa3:profile:identity",
+  "status": "established",
+  "summary": "ECMA-262 15th edition identifies ECMAScript as a general-purpose programming language. This establishes the selected ECMAScript language identity at the 2024 edition, separately from JavaScript host APIs, engines, aliases, and later editions.",
+  "claims": [
+    {
+      "id": "ecma262-15-language-identity",
+      "kind": "claim",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a20696-f359-7191-8126-8be227a898d7:01a206d8-cbf7-7c51-aa8a-a3b06f52c1e3",
+      "date": "2026-11-23",
+      "locator": "https://ecma-international.org/wp-content/uploads/ECMA-262_15th_edition_june_2024.pdf",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification ecma2024-research-ecma262-15-language-identity-r1 directly inspected ECMAScript 2024 Language Specification, printable edition at this locator, matching source SHA-256 c7558ec49d7b6ed7fdc2b375655cbfb1fb0e0f30f64a26c2f29811401fd19853 and the exact selected identity claim. The trace retains its acquisition receipt; the later SCES independent review is ecma2024-independent-review-ecma262-15-language-identity-r1.",
+      "artifact": "sces/artifacts/ecma-refresh-research.jsonl",
+      "artifact_sha256": "e871a723152ab3cc4985cfcacef7a83477e937afa5ea39a0297907baec409fe8"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/industrial_census_review",
+    "date": "2026-12-12",
+    "assessment": "The independent December obligation-v1 review checked this exact entity:c91c5dfff49342479e244b2118015aa3:profile:identity key, selected claim and frozen entity, source and two phase receipts, and the source-specific boundary recorded for ECMAScript. It cleared only the narrow identity mapping. The original claim's distinct SCES independent review is ecma2024-independent-review-ecma262-15-language-identity-r1 with retained trace sces/artifacts/ecma-refresh-review.jsonl; this mapping review makes no new SCES acquisition or disposition claim.",
+    "artifact": "research/reviews/identity-obligation-batch3-review-2026-12-12.md",
+    "artifact_sha256": "bcdb559602bd701629751cf272317ebbf3c9722b4fd763ceddbb3d6bb29d0c41"
+  },
+  "reconsider_on": [
+    "A material correction to ECMAScript 2024 Language Specification, printable edition changes the cited ECMAScript identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes this exact assessed scope."
+  ]
+}
