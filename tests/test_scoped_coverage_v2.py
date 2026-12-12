@@ -1,0 +1,290 @@
+"""Synthetic epoch and reciprocal feature-roster challenges for v2."""
+
+from copy import deepcopy
+import json
+from pathlib import Path
+import shutil
+import sys
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from obligations import expected_obligations
+from scoped_coverage import CoverageError, canonical_hash
+from scoped_coverage_v2 import (ScopedCoverageV2, applicability_path,
+                                assignment_path, epoch_path, frame_path,
+                                partition_path)
+from tests import test_scoped_coverage as legacy
+
+LANGUAGE = legacy.LANGUAGE
+EDITION_1 = legacy.EDITION_1
+SOURCE = legacy.SOURCE
+
+
+class ScopedCoverageV2Tests(unittest.TestCase):
+    def setUp(self):
+        # Reuse the v1 synthetic source/claim/domain fixture, never its v1 records.
+        self.base = legacy.ScopedCoverageTests(
+            "test_valid_scoped_metric_keeps_later_period_unobserved")
+        self.base.setUp()
+        self.addCleanup(self.base.doCleanups)
+        self.root = self.base.root
+        shutil.copyfile(ROOT / "schemas/domain/scoped-coverage-v2.schema.json",
+                        self.root / "schemas/domain/scoped-coverage-v2.schema.json")
+        self.cutoff = "2026-12-11"
+        self.base.frame["schema"] = "scoped-coverage-v2"
+        self.base.part["schema"] = "scoped-coverage-v2"
+        self.parent_roster = self._roster(LANGUAGE, "unversioned", "1965-01-01")
+        self.epoch = self.parent_roster["epochs"][0]["id"]
+        self.base.frame["epoch"] = self.epoch
+        self.base.part["scope"]["epoch"] = self.epoch
+        self.assignment_rosters = {
+            (LANGUAGE, self.epoch): self._assignments(LANGUAGE, self.epoch)}
+        self.applicability = {}
+        self.extra_partitions = []
+        self._save()
+
+    def _roster(self, subject, edition, start):
+        epoch_id = canonical_hash({"subject": subject, "edition": edition,
+                                   "start": start, "end": self.cutoff})
+        return {"schema": "scoped-coverage-v2", "record_type": "subject-epochs",
+                "subject": subject, "research_cutoff": self.cutoff,
+                "parent_horizon": {
+                    "start": start, "start_status": "reviewed",
+                    "start_basis": "Dated synthetic authority and earlier archive search.",
+                    "search_pathways": ["Synthetic publisher archive"],
+                    "decision": self.base._pair(f"parent-{subject}")},
+                "epochs": [{"id": epoch_id, "edition": edition,
+                            "start": start, "end": self.cutoff,
+                            "start_status": "reviewed",
+                            "boundary_basis": "Dated synthetic source boundary.",
+                            "search_pathways": ["Synthetic publisher chronology"],
+                            "decision": self.base._pair(f"epoch-{subject}-{edition}")}]}
+
+    def _assignments(self, subject, epoch):
+        return {"schema": "scoped-coverage-v2", "record_type": "feature-assignments",
+                "subject": subject, "epoch": epoch, "ontology_version": "ontology-v1",
+                "assignments": [{"feature": feature, "plane": plane, "frames": [],
+                                 "state": "unperformed-source-search"}
+                                for feature, term in sorted(self.base.ontology.terms["features"].items())
+                                for plane in sorted(term["planes"])]}
+
+    def _hash_partition(self, part):
+        part["id"] = canonical_hash({"key": part["key"], "scope": part["scope"]})
+        for cell in part["cells"]:
+            cell["id"] = canonical_hash({"partition": part["id"],
+                                         "start": cell["start"], "end": cell["end"]})
+
+    def _save(self):
+        self._hash_partition(self.base.part)
+        for part in self.extra_partitions:
+            self._hash_partition(part)
+        v2 = self.root / "research/coverage/v2"
+        if v2.exists():
+            shutil.rmtree(v2)
+        rosters = {LANGUAGE: self.parent_roster}
+        for (subject, epoch), row in self.assignment_rosters.items():
+            if subject != LANGUAGE:
+                rosters[subject] = self.edition_roster
+        for subject, row in rosters.items():
+            self.base._write(epoch_path(subject), row)
+        self.base._write(frame_path(self.base.frame["id"]), self.base.frame)
+        for frame_id, row in self.applicability.items():
+            self.base._write(applicability_path(frame_id), row)
+        for (subject, epoch), row in self.assignment_rosters.items():
+            self.base._write(assignment_path(subject, epoch), row)
+        partitions = [self.base.part, *self.extra_partitions]
+        for part in partitions:
+            self.base._write(partition_path(part["id"]), part)
+        inventory = {
+            "schema": "scoped-coverage-v2", "record_type": "inventory",
+            "ontology_version": "ontology-v1", "discovery_cutoff": "2026-12-10",
+            "research_cutoff": self.cutoff,
+            "entities": sorted(self.base.index.entities),
+            "candidates": sorted(self.base.index.candidates),
+            "expected_obligations": sorted(dict(expected_obligations(
+                self.base.index, self.base.ontology))),
+            "epochs": sorted(epoch_path(subject) for subject in rosters),
+            "frames": [frame_path(self.base.frame["id"])],
+            "partitions": sorted(partition_path(part["id"]) for part in partitions),
+            "feature_applicability": sorted(applicability_path(fid)
+                                            for fid in self.applicability),
+            "feature_assignments": sorted(assignment_path(subject, epoch)
+                                          for subject, epoch in self.assignment_rosters),
+        }
+        self.base._write("research/coverage/v2/inventory.json", inventory)
+
+    def _validate(self):
+        return ScopedCoverageV2(self.root, index=self.base.index,
+                                ontology=self.base.ontology).validate()
+
+    def _add_edition(self):
+        self.base.index.entities[EDITION_1] = {
+            "id": EDITION_1, "kind": "edition",
+            "relations": [{"type": "edition-of", "target": {"id": LANGUAGE}}]}
+        edition = self._roster(EDITION_1, EDITION_1, "1980-01-01")
+        self.edition_roster = edition
+        self.assignment_rosters[EDITION_1, edition["epochs"][0]["id"]] = \
+            self._assignments(EDITION_1, edition["epochs"][0]["id"])
+        named = deepcopy(edition["epochs"][0])
+        named["id"] = canonical_hash({"subject": LANGUAGE, "edition": EDITION_1,
+                                      "start": named["start"], "end": named["end"]})
+        self.assignment_rosters[LANGUAGE, named["id"]] = self._assignments(LANGUAGE, named["id"])
+        self.parent_roster["epochs"] = sorted(
+            [*self.parent_roster["epochs"], named], key=lambda row: row["edition"])
+        return named
+
+    def _feature_frame(self):
+        first = self.base.part["cells"][0]
+        first.update(outcome="unperformed", claims=[], basis="Source search remains open.",
+                     reconsider_on=[], evidence=None)
+        self.base.frame["family"] = "feature"
+        self.base.frame["details"] = {
+            "kind": "feature", "boundary": "Synthetic exact feature source",
+            "applicability": applicability_path(self.base.frame["id"])}
+        self.base.part["key"] = f"entity:{LANGUAGE}:feature:feature.one:native"
+        self.base.part["scope"] = {"frame": self.base.frame["id"],
+                                   "epoch": self.epoch, "edition": "unversioned",
+                                   "feature": "feature.one", "plane": "native"}
+        self.applicability[self.base.frame["id"]] = {
+            "schema": "scoped-coverage-v2", "record_type": "feature-applicability",
+            "frame": self.base.frame["id"], "subject": LANGUAGE,
+            "epoch": self.epoch, "source_ref": SOURCE,
+            "pairs": [{"feature": "feature.one", "plane": "native",
+                       "locator": "Synthetic manual, section 1",
+                       "basis": "Section describes this exact feature and plane."}],
+            "decision": self.base._pair("feature-applicability")}
+        assignment = self.assignment_rosters[LANGUAGE, self.epoch]["assignments"][0]
+        assignment.update(frames=[self.base.frame["id"]], state="assigned")
+
+    def test_valid_metric_keeps_parent_epoch_and_release_closed(self):
+        result = self._validate()
+        self.assertTrue(result["valid_shape"])
+        self.assertEqual(result["schema"], "scoped-coverage-v2")
+        self.assertEqual(result["provisional_epoch_boundaries"], 0)
+        self.assertFalse(result["complete_shape"])
+        self.assertFalse(result["release_qualified"])
+
+    def test_named_child_preserves_unversioned_parent_epoch(self):
+        self._add_edition()
+        self._save()
+        self.assertTrue(self._validate()["valid_shape"])
+        self.parent_roster["epochs"] = [item for item in self.parent_roster["epochs"]
+                                         if item["edition"] != "unversioned"]
+        self._save()
+        with self.assertRaisesRegex(CoverageError, "omits or duplicates"):
+            self._validate()
+
+    def test_frame_cannot_predate_its_named_epoch(self):
+        self._add_edition()
+        self.base.frame["epoch"] = next(item["id"] for item in self.parent_roster["epochs"]
+                                        if item["edition"] == EDITION_1)
+        self.base.frame["edition"] = EDITION_1
+        self.base.part["scope"].update(epoch=self.base.frame["epoch"], edition=EDITION_1)
+        self.base.part["start"] = "1980-01-01"
+        self.base.part["cells"] = [{"id": "", "start": "1980-01-01", "end": self.cutoff,
+                                    "outcome": "unperformed", "claims": [],
+                                    "basis": "Synthetic edition search remains open.",
+                                    "reconsider_on": [], "evidence": None}]
+        self.base.frame["span"] = {"start": "1979-01-01", "end": "1980-12-31"}
+        self._save()
+        with self.assertRaisesRegex(CoverageError, "span exceeds its reviewed epoch"):
+            self._validate()
+
+    def test_provisional_parent_boundary_cannot_complete_shape(self):
+        self.parent_roster["parent_horizon"]["start_status"] = "provisional"
+        self.parent_roster["epochs"][0]["start_status"] = "provisional"
+        self._save()
+        result = self._validate()
+        self.assertGreater(result["provisional_epoch_boundaries"], 0)
+        self.assertFalse(result["complete_shape"])
+
+    def test_feature_frame_has_exact_reciprocal_pair(self):
+        self._feature_frame()
+        self._save()
+        result = self._validate()
+        self.assertTrue(result["valid_shape"])
+        self.assertEqual(result["open_feature_assignments"], 0)
+        self.assertFalse(result["release_qualified"])
+
+    def test_narrow_feature_frame_does_not_cover_other_pair(self):
+        self.base.ontology.terms["features"]["feature.one"]["planes"] = ["native", "standard-library"]
+        self.base.ontology.planes["standard-library"] = {}
+        self.assignment_rosters[LANGUAGE, self.epoch] = self._assignments(LANGUAGE, self.epoch)
+        self._feature_frame()
+        self._save()
+        result = self._validate()
+        self.assertEqual(result["open_feature_assignments"], 1)
+        self.assertGreater(result["missing_epoch_obligations"], 0)
+        self.assertFalse(result["complete_shape"])
+        second = deepcopy(self.base.part)
+        second["scope"]["plane"] = "standard-library"
+        second["key"] = f"entity:{LANGUAGE}:feature:feature.one:standard-library"
+        self.extra_partitions.append(second)
+        self._save()
+        with self.assertRaisesRegex(CoverageError, "omits or adds a declared source frame"):
+            self._validate()
+
+    def test_missing_applicability_and_assignment_are_rejected(self):
+        self._feature_frame()
+        self.applicability.clear()
+        self._save()
+        with self.assertRaisesRegex(CoverageError, "applicability roster differs"):
+            self._validate()
+        self._feature_frame()
+        self.assignment_rosters[LANGUAGE, self.epoch]["assignments"] = []
+        self._save()
+        with self.assertRaisesRegex(CoverageError, "schema rejected"):
+            self._validate()
+
+    def test_unknown_or_duplicate_feature_pair_is_rejected(self):
+        self._feature_frame()
+        pair = self.applicability[self.base.frame["id"]]["pairs"][0]
+        self.applicability[self.base.frame["id"]]["pairs"] = [pair, deepcopy(pair)]
+        self._save()
+        with self.assertRaisesRegex(CoverageError, "sorted and unique"):
+            self._validate()
+        self.applicability[self.base.frame["id"]]["pairs"] = [
+            {**pair, "plane": "unknown"}]
+        self._save()
+        with self.assertRaisesRegex(CoverageError, "invalid obligation"):
+            self._validate()
+
+    def test_assignment_must_enumerate_entire_feature_product(self):
+        self.base.ontology.terms["features"]["feature.one"]["planes"] = ["native", "standard-library"]
+        self.base.ontology.planes["standard-library"] = {}
+        self.assignment_rosters[LANGUAGE, self.epoch] = self._assignments(LANGUAGE, self.epoch)
+        self._feature_frame()
+        self.assignment_rosters[LANGUAGE, self.epoch]["assignments"].pop()
+        self._save()
+        with self.assertRaisesRegex(CoverageError, "omits or adds an ontology pair"):
+            self._validate()
+
+    def test_forged_epoch_id_and_unlisted_roster_fail(self):
+        self.parent_roster["epochs"][0]["id"] = "f" * 64
+        self._save()
+        with self.assertRaisesRegex(CoverageError, "Noncanonical epoch ID"):
+            self._validate()
+        self.parent_roster["epochs"][0]["id"] = self.epoch
+        self._save()
+        self.base._write("research/coverage/v2/epochs/" + "f" * 32 + ".json",
+                         self.parent_roster)
+        with self.assertRaisesRegex(CoverageError, "Unlisted or missing epochs files"):
+            self._validate()
+
+    def test_partition_epoch_must_match_exact_frame(self):
+        self.base.part["scope"]["epoch"] = "f" * 64
+        self._save()
+        with self.assertRaisesRegex(CoverageError, "Partition epoch differs"):
+            self._validate()
+
+    def test_tampered_epoch_receipt_is_rejected(self):
+        path = self.parent_roster["epochs"][0]["decision"]["review"]["artifact"]["path"]
+        (self.root / path).write_text("tampered", encoding="utf-8")
+        with self.assertRaisesRegex(CoverageError, "Artifact digest differs"):
+            self._validate()
+
+
+if __name__ == "__main__":
+    unittest.main()
