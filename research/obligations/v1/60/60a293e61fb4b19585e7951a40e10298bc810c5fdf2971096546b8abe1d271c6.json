@@ -18,11 +18,11 @@
     }
   ],
   "review": {
-    "execution": "codex-rollout:01a206b4-268d-7d40-af53-ef24e6b5e199:01a206bc-faff-7c63-8839-e75fc2575841",
-    "date": "2026-11-23",
-    "assessment": "SCES independent-review verification python-pilot-review-python-313-language-identity-r2--1 independently reacquired the exact introduction, matched its source digest, and checked the frozen claim bytes. It examined the introduction's Python and alternate-implementation passages and challenged whether the repository context narrowed the subject to CPython or whether active meant upstream maintenance. The reviewer supported the language identity claim with those boundaries; the current disposition python-pilot-python-313-language-identity-r2--1 records supported and independently-reviewed.",
-    "artifact": "sces/artifacts/python-corrected-review.jsonl",
-    "artifact_sha256": "44cdb4e694058752f58358e4c95c0db277b096a524cd843795ebfefbaa13a2c3"
+    "execution": "codex-collaboration-task:/root/gawk_identity_remedy",
+    "date": "2026-12-12",
+    "assessment": "An independent agent reviewed this exact obligation-v1 key and assessment at pilot commit 98a98389b5c84a653f163d74f1d057a97b4e6689, reacquired the complete pinned Python 3.13.0 reference introduction, matched its 41aa1f7bcef53ac043e336112a6bb44ec17e99aa1bb77dbb0830a946965f9295 source digest, reproduced the claim/entity/selection and phase-receipt bindings, and challenged CPython conflation, upstream support-status inference, edition generalization, and ontology overreach. Its report supports the narrow identity mapping. The separate November SCES independent-review verification python-pilot-review-python-313-language-identity-r2--1 and trace sces/artifacts/python-corrected-review.jsonl establish the original claim's factual review; this December mapping review is not a new SCES execution.",
+    "artifact": "research/reviews/python-identity-obligation-mapping-2026-12-12.md",
+    "artifact_sha256": "7c19c493bd2c64f4f7f857f43d583fe7d830d75d118d38aad7a9df667d820f6a"
   },
   "reconsider_on": [
     "A controlling correction to the pinned Python 3.13.0 reference changes the language or implementation boundary.",
