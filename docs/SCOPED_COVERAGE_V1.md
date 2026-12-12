@@ -51,6 +51,10 @@ receipt, plus a distinct later review execution, countersearch, artifact, and
 receipt. Every local artifact's SHA-256 is checked. `established` also requires
 selected, currently supported and independently reviewed SCES claim revisions
 whose subject, scoped period, edition, frame, and family fields match the cell.
+Search and review entries may retain exact SCES execution IDs, including their
+colon-separated rollout coordinates. Evidence may point to the original
+`sces/artifacts/` trace path or to a `research/` artifact; the manifest and
+partition records themselves remain under `research/coverage/v1/`.
 Metric cells resolve an actual domain observation and method, compare their
 unit, population, geography, industry, observation class and exact method
 revision to the frame, then compare the claim to
@@ -74,6 +78,9 @@ structural obligations, and outcome counts, including open cells.
 `complete_shape` is true only if every structural obligation is supported and
 represented and no cell is open. Because this slice rejects several obligation
 families, production inventories cannot currently have `complete_shape: true`.
+Feature frames currently apply to every feature and plane key for their
+subject. A reviewed feature/plane applicability roster is needed before
+source-first population to avoid unrelated frame-key pairs.
 Even all-terminal represented cells do not imply complete v1 research. Existing
 SCES claims generally lack the new frame and exact-period scope tokens, and
 cannot be reused to close broad new

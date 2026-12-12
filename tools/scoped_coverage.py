@@ -101,8 +101,9 @@ class ScopedCoverage:
         self.observations = None
         self.features = None
 
-    def _safe_path(self, path_text, *, prefix="research/"):
-        require(type(path_text) is str and "\\" not in path_text and path_text.startswith(prefix),
+    def _safe_path(self, path_text, *, prefixes=("research/",)):
+        require(type(path_text) is str and "\\" not in path_text and
+                any(path_text.startswith(prefix) for prefix in prefixes),
                 f"Invalid repository path: {path_text}")
         relative = PurePosixPath(path_text)
         require(not relative.is_absolute() and all(part not in {"", ".", ".."} for part in relative.parts)
@@ -121,7 +122,7 @@ class ScopedCoverage:
         return row
 
     def _artifact(self, ref):
-        path = self._safe_path(ref["path"])
+        path = self._safe_path(ref["path"], prefixes=("research/", "sces/artifacts/"))
         require(sha256(path.read_bytes()).hexdigest() == ref["sha256"],
                 f"Artifact digest differs: {ref['path']}")
 

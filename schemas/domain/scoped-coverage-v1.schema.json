@@ -16,6 +16,7 @@
     "timestamp": {"type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:[.][0-9]+)?Z$"},
     "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
     "path": {"type": "string", "pattern": "^research/[a-zA-Z0-9._/-]+$"},
+    "artifactPath": {"type": "string", "pattern": "^(?:research/|sces/artifacts/)[a-zA-Z0-9._/-]+$"},
     "claimRef": {
       "type": "object", "additionalProperties": false,
       "required": ["kind", "id", "revision"],
@@ -31,13 +32,13 @@
     "artifact": {
       "type": "object", "additionalProperties": false,
       "required": ["path", "sha256"],
-      "properties": {"path": {"$ref": "#/$defs/path"}, "sha256": {"$ref": "#/$defs/hex"}}
+      "properties": {"path": {"$ref": "#/$defs/artifactPath"}, "sha256": {"$ref": "#/$defs/hex"}}
     },
     "search": {
       "type": "object", "additionalProperties": false,
       "required": ["execution", "timestamp", "locator", "assessment", "artifact", "receipt"],
       "properties": {
-        "execution": {"$ref": "#/$defs/slug"}, "timestamp": {"$ref": "#/$defs/timestamp"},
+        "execution": {"$ref": "#/$defs/text"}, "timestamp": {"$ref": "#/$defs/timestamp"},
         "locator": {"$ref": "#/$defs/text"}, "assessment": {"$ref": "#/$defs/text"},
         "artifact": {"$ref": "#/$defs/artifact"}, "receipt": {"$ref": "#/$defs/artifact"}
       }
@@ -46,7 +47,7 @@
       "type": "object", "additionalProperties": false,
       "required": ["execution", "timestamp", "assessment", "countersearch", "artifact", "receipt"],
       "properties": {
-        "execution": {"$ref": "#/$defs/slug"}, "timestamp": {"$ref": "#/$defs/timestamp"},
+        "execution": {"$ref": "#/$defs/text"}, "timestamp": {"$ref": "#/$defs/timestamp"},
         "assessment": {"$ref": "#/$defs/text"}, "countersearch": {"$ref": "#/$defs/text"},
         "artifact": {"$ref": "#/$defs/artifact"}, "receipt": {"$ref": "#/$defs/artifact"}
       }

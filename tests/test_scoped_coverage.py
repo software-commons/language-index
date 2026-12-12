@@ -403,6 +403,27 @@ class ScopedCoverageTests(unittest.TestCase):
         with self.assertRaisesRegex(CoverageError, "distinct later execution"):
             self._validate()
 
+    def test_exact_sces_execution_ids_and_retained_trace_paths(self):
+        pair = self.part["cells"][0]["evidence"]
+        pair["search"]["execution"] = (
+            "codex-rollout:01a20696-f359-7191-8126-8be227a898d7:"
+            "01a206bb-7bdb-7b40-bd60-eba2a02bb9b9")
+        pair["review"]["execution"] = (
+            "codex-rollout:01a206b4-268d-7d40-af53-ef24e6b5e199:"
+            "01a206bc-faff-7c63-8839-e75fc2575841")
+        artifact = pair["search"]["artifact"]
+        original = self.root / artifact["path"]
+        retained = self.root / "sces/artifacts/retained-search.jsonl"
+        retained.parent.mkdir(parents=True, exist_ok=True)
+        retained.write_bytes(original.read_bytes())
+        artifact["path"] = "sces/artifacts/retained-search.jsonl"
+        self._save_records()
+        self.assertTrue(self._validate()["valid_shape"])
+        artifact["path"] = "sces/records/source/forged.json"
+        self._save_records()
+        with self.assertRaisesRegex(CoverageError, "schema rejected"):
+            self._validate()
+
     def test_feature_cannot_omit_admitted_later_edition(self):
         self.index.entities[EDITION_1] = {"id": EDITION_1, "kind": "edition",
                                           "relations": [{"type": "edition-of", "target": {"id": LANGUAGE}}]}
