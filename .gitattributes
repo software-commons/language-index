@@ -1,3 +1,11 @@
 sces/** -text
 registry/** text eol=lf
+schemas/domain/** text eol=lf
+ontology/v1/** text eol=lf
+tools/** text eol=lf
+research/tools/** text eol=lf
+research/methods/** text eol=lf
+research/obligations/v1/** text eol=lf
+research/coverage/v1/** text eol=lf
+research/reviews/** text eol=lf
 research/review/shared-issuer.patch -text
