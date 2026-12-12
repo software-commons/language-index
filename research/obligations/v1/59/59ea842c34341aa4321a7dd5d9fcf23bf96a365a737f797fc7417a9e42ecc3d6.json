@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:89f891b32910408b9e4baece3deaa407:profile:identity",
+  "status": "established",
+  "summary": "The Clojure project rationale identifies Clojure as a general-purpose dynamic language with Lisp lineage and the JVM as a host. This establishes the selected Clojure language identity without conflating ClojureScript, ClojureCLR, Lisp, Java, or a host implementation.",
+  "claims": [
+    {
+      "id": "clojure-language-identity",
+      "kind": "claim",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a20696-e192-7ce0-90d5-cb0260736d16:01a206d7-129d-7690-ace3-c000e83cd1c6",
+      "date": "2026-11-23",
+      "locator": "https://clojure.org/about/rationale",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification wider-clojure-research-clojure-language-identity-r1 directly inspected Clojure, Rationale at this locator, matching source SHA-256 dad978ff616731a2b82d9a126925ce06b527520f6b0b4306cc00ca85cff6a1e0 and the exact selected identity claim. Its retained trace contains the acquisition receipt; the later SCES independent review is wider-clojure-independent-review-clojure-language-identity-r1.",
+      "artifact": "sces/artifacts/wider-research.jsonl",
+      "artifact_sha256": "a17db0c2ec72ed29fe49505d1955a6ba99f99b10fb6a9509d2bb93831fe0b1f1"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/industrial_census_review",
+    "date": "2026-12-12",
+    "assessment": "The independent December obligation-v1 review checked this exact entity:89f891b32910408b9e4baece3deaa407:profile:identity key, selected claim and frozen entity, source and two phase receipts, and the source-specific boundary recorded for Clojure. It cleared only the narrow identity mapping. The original claim's distinct SCES independent review is wider-clojure-independent-review-clojure-language-identity-r1 with retained trace sces/artifacts/wider-review.jsonl; this mapping review makes no new SCES acquisition or disposition claim.",
+    "artifact": "research/reviews/identity-obligation-breadth-review-2026-12-12.md",
+    "artifact_sha256": "682a931317079fddaca2e7cbf98ce19473e9a5f5c8aece4da86ebfa2f34f8bd5"
+  },
+  "reconsider_on": [
+    "A material correction to Clojure, Rationale changes the cited Clojure identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes this exact assessed scope."
+  ]
+}
