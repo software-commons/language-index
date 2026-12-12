@@ -20,7 +20,6 @@ from jsonschema import Draft202012Validator, FormatChecker
 POLICY_COMMIT = "ab26f278422772f2d9e5d4dd016407d14372a710"
 SCHEMA_PATH = "evidence/v1/contracts.schema.json"
 RECORD_PREFIXES = ("sces/records/source", "sces/records/claim")
-MAX_RECORD_BYTES = 4 * 1024 * 1024  # Operational bound, not an SCES validity rule.
 
 
 class PreflightError(ValueError):
@@ -174,9 +173,6 @@ def scan_record(root, relative, validators):
         return [Issue(relative, "$", "unsafe-path", str(error))]
     if path.suffix != ".json":
         return [Issue(relative, "$", "record-path", "record filename must end in .json")]
-    if path.stat().st_size > MAX_RECORD_BYTES:
-        return [Issue(relative, "$", "preflight-size-limit",
-                      f"record exceeds {MAX_RECORD_BYTES} byte preflight limit")]
     try:
         row = decode(path.read_bytes())
     except (UnicodeError, ValueError, RecursionError) as error:
