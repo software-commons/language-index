@@ -1,0 +1,45 @@
+{
+  "kind": "license-index-protected-issuer-v58-route-owner-authorization",
+  "issued_on": "2026-12-11",
+  "grantor": "TheCyberLocal",
+  "repository": "software-commons/license-index",
+  "repository_id": 1468281504,
+  "ruleset_id": 27875276,
+  "authorized_action": "select-exact-installed-v58-issuer-for-ordinary-protected-App-review",
+  "issuer_installation": "/opt/software-commons-review/direct-v58-license-validation-pr128-queue",
+  "issuer_tools_manifest_sha256": "4cf86ba01b72996d875fb5964e71041cd263847cc6596c6a133dcfc859b49841",
+  "critical_modules_sha256": {
+    "tools/review_gate.py": "def88ce04683ed9e995e66fdf0e75458dfce22d0045fb8c6e0dddc61e80fdbde",
+    "tools/review_evidence.py": "99bec38604e044520ddd89bef6a1b42c4986fe4181c597913820f3b24f5f0d1a",
+    "tools/review_snapshot.py": "c7f4084f77f548487e81b564bc7413bb210e0d688377c455a3b5568117d14deb",
+    "tools/review_authorization.py": "63cf415b0126ff64c6074f89c3fa039a6985bca4534e36b6d5029df4b9c18cd5",
+    "tools/review_queue.py": "7aa5eade2e894834d6b59dcbab01f98e02fcb0b216d220f8b5eb0df8f5f5ea6a",
+    "tools/review_commission.py": "2abdc9128a5f9af2438b31f65a13a9f81d91804b3a6f3f9306c0c54a1033c898"
+  },
+  "unchanged_production_config": {
+    "path": "/etc/software-commons-review/license-production.json",
+    "sha256": "1f23a63a74d12c836c8bfad4fd0f7a5940ba09afee931f6675fd6018b646eaf9"
+  },
+  "applies_to": {
+    "pull_request": 137,
+    "candidate_scope": "The current PR137 candidate only, subject to exact head, base, test-merge, and CI checks at each protected review phase. A different PR requires a separately authorized routing decision."
+  },
+  "conditions": [
+    "The protected operator must verify this owner-authenticated GitHub web-flow commit, exact grant bytes, active status, installed issuer/tool manifest and critical file digests, and unchanged production config digest before use.",
+    "A separate fresh-context technical review must assess the exact v58 route against both installed v56 baselines, including the 5 MiB inventory, 180 MiB staged evidence, 6 MiB blob, 16 MiB history archive limit and trigger, validation grant scope, changed queue job requirements, and host resource use.",
+    "Before App issuance, run and retain a no-App rehearsal with an approving substantive verdict against the exact current PR137 head, base, and test merge; rerun if any of those refs changes.",
+    "Before App issuance, verify sufficient protected-host capacity for the 5 MiB inventory, 180 MiB staged evidence, and 6 MiB per-blob ceilings; verify the final ruleset, protected App source, reviewer isolation, repository-scoped installation token, and explicit rejection cases for wrong repository, stale head/base/test merge, wrong App source, missing CI jobs, each of the three overflow limits, nonregular or duplicate SCES paths, altered selected source bytes, and protected paths without an exact candidate-specific owner grant.",
+    "For PR137 only, perform separate exact queue-admission and live merge-group reviews under the protected issuer. Require empty protected-control paths under this route grant, and retain both audit, CI and check receipts.",
+    "Changes to protected workflow, policy, tooling, publication paths, or issuer code/config require separate exact authorization under existing procedures. This grant does not substitute for the PR-specific protected-control owner record.",
+    "Do not alter or broaden the separate signed MAX_HISTORY_BYTES authorization, approve any public release, bypass CI, weaken SCES, or accept an unreviewed issuer revision."
+  ],
+  "expiry": "completion-or-closure-of-PR137-or-change-to-pinned-issuer-code-or-production-config-or-owner-revocation",
+  "authorization_statement": "I authorize the protected operator to route the ordinary software-commons/license-index PR137 App reviews through the exact installed v58 issuer code and unchanged general production configuration identified above, subject to every listed condition. This authorizes the route only, not approval of the candidate, any later PR, protected control change, or public release.",
+  "status": "active-only-after-owner-signed-web-flow-commit-and-protected-verification",
+  "reviewed_baseline": {
+    "primary": "/opt/software-commons-review/direct-v56-license-coverage-bound",
+    "difference": "review_evidence.py, review_authorization.py, and review_queue.py differ.",
+    "alternate_production": "/opt/software-commons-review/direct-v56-production",
+    "additional_difference": "review_gate.py history archive trigger differs; v58 retains the 16 MiB archive limit."
+  }
+}
