@@ -81,6 +81,9 @@ families, production inventories cannot currently have `complete_shape: true`.
 Feature frames currently apply to every feature and plane key for their
 subject. A reviewed feature/plane applicability roster is needed before
 source-first population to avoid unrelated frame-key pairs.
+The current direct-edition roster also excludes a pre-edition unversioned
+interval when a language has any admitted edition child. A reviewed edition
+epoch roster is needed before an earliest-to-cutoff completeness declaration.
 Even all-terminal represented cells do not imply complete v1 research. Existing
 SCES claims generally lack the new frame and exact-period scope tokens, and
 cannot be reused to close broad new
