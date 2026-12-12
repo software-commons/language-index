@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:c2c391348e21405e8fedb444cdb27565:profile:identity",
+  "status": "established",
+  "summary": "The Ada 2022 Reference Manual's scope clause identifies Ada as the language of the programs it specifies. This establishes the selected Ada language identity at that manual edition. The catalog's active state does not assert compiler, operating-environment, or release-support status.",
+  "claims": [
+    {
+      "kind": "claim",
+      "id": "ada2022-language-identity",
+      "revision": 2
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a206b4-268d-7d40-af53-ef24e6b5e199:01a206e4-492a-7a50-aa8f-ee773b4dbd84",
+      "date": "2026-11-23",
+      "locator": "https://www.adaic.org/resources/add_content/standards/22rm/html/RM-1-1.html",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification correction-ada-research-ada2022-language-identity-r2--1 directly inspected the controlling Ada 2022 Reference Manual, §1.1 Scope at this locator, matching source SHA-256 e7ed3746b42223d04a01b706bc3d11804efd4de2d46c29c08a66c37261cb852c and the exact selected identity claim. The trace retains its acquisition receipt.",
+      "artifact": "sces/artifacts/corrections-research.jsonl",
+      "artifact_sha256": "49685dc78240102119fab7a21a218ae8d091f7f87cee60c9187157cde772d433"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/gawk_identity_remedy",
+    "date": "2026-12-12",
+    "assessment": "The independent December batch mapping review checked this exact obligation-v1 key, selected claim and frozen entity, source and phase-receipt chain, and challenged the Ada 2022 scope clause against compiler identity, concrete operating-environment portability, and release-support inference. It found the narrow identity mapping suitable at the cited source edition. The original claim's distinct November SCES independent-review verification is correction-ada-independent-review-ada2022-language-identity-r2--1 with retained trace sces/artifacts/corrections-review.jsonl; the December report is a separate obligation-mapping review and makes no new SCES execution claim.",
+    "artifact": "research/reviews/priority-a-identity-obligation-batch-review-2026-12-12.md",
+    "artifact_sha256": "a4f34e37b30a55dbbfd608e801e383b34a43ae1d192e4a052d45fec3af9f3f0a"
+  },
+  "reconsider_on": [
+    "A controlling correction to Ada 2022 Reference Manual, §1.1 Scope changes the cited Ada identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes the exact assessed scope."
+  ]
+}

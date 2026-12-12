@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:002e17249d79451892f420427051a56d:profile:identity",
+  "status": "established",
+  "summary": "The Lua 5.4 Reference Manual describes Lua as an embeddable scripting language and identifies lower-case lua as a standalone interpreter host. This establishes the selected language identity at that manual edition; host APIs, LuaJIT, and release support are separate subjects.",
+  "claims": [
+    {
+      "kind": "claim",
+      "id": "lua54-language-identity",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a206b4-268d-7d40-af53-ef24e6b5e199:01a206ca-256d-7c42-9a29-2b8d5e488233",
+      "date": "2026-11-23",
+      "locator": "https://www.lua.org/manual/5.4/manual.html",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification reference-lua-research-lua54-language-identity-r1--1 directly inspected the controlling Lua 5.4 Reference Manual at this locator, matching source SHA-256 139df56e1fad429aa336fff43392e929bea3aa32372ca3026c45156d5ffdae86 and the exact selected identity claim. The trace retains its acquisition receipt.",
+      "artifact": "sces/artifacts/reference-research.jsonl",
+      "artifact_sha256": "cd4f88a5a1bd27aef65b8d8c19f9b85ebe04a6519137fd930b26220ccb0e0152"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/gawk_identity_remedy",
+    "date": "2026-12-12",
+    "assessment": "The independent December batch mapping review checked this exact obligation-v1 key, selected claim and frozen entity, source and phase-receipt chain, and challenged the Lua manual's separation of the language, library, standalone host, and arbitrary embedding programs. It found the narrow identity mapping suitable at the cited source edition. The original claim's distinct November SCES independent-review verification is reference-lua-independent-review-lua54-language-identity-r1--1 with retained trace sces/artifacts/reference-review.jsonl; the December report is a separate obligation-mapping review and makes no new SCES execution claim.",
+    "artifact": "research/reviews/priority-a-identity-obligation-batch-review-2026-12-12.md",
+    "artifact_sha256": "a4f34e37b30a55dbbfd608e801e383b34a43ae1d192e4a052d45fec3af9f3f0a"
+  },
+  "reconsider_on": [
+    "A controlling correction to Lua 5.4 Reference Manual changes the cited Lua identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes the exact assessed scope."
+  ]
+}

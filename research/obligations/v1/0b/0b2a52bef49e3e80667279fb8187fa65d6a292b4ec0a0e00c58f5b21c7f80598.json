@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:1a760a9d627b4be79f68ce795485a4f8:profile:identity",
+  "status": "established",
+  "summary": "The Java SE 21 Language Specification introduction identifies Java as a programming language. This establishes the selected, SE 21-bounded Java language identity, distinct from JVM bytecode, JDK tools, platform APIs, and implementation behavior.",
+  "claims": [
+    {
+      "kind": "claim",
+      "id": "java-se21-jls-language-identity",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a2077a-0c69-7143-94e1-e69ff43fc155:01a20789-8166-7d31-b765-81fe183977fb",
+      "date": "2026-11-23",
+      "locator": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-1.html",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification java-identity-r3-proof-research-java-se21-jls-language-identity-r1--1 directly inspected the controlling Java SE 21 Language Specification, Chapter 1 opening language description at this locator, matching source SHA-256 6781977deb9c33f1eb4af0b972cc454df137c1cfcd31743fc97c00ba9159f299 and the exact selected identity claim. The trace retains its acquisition receipt.",
+      "artifact": "sces/artifacts/java-identity-r3-proof-research.jsonl",
+      "artifact_sha256": "bf15ade1bf7e7ff146161804f68c26f0299bafbb3aa49a89650aa8b4cc7c23ee"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/gawk_identity_remedy",
+    "date": "2026-12-12",
+    "assessment": "The independent December batch mapping review checked this exact obligation-v1 key, selected claim and frozen entity, source and phase-receipt chain, and challenged the Java SE 21 introduction against JVM, JDK, API, conformance, and implementation-behavior conflation. It found the narrow identity mapping suitable at the cited source edition. The original claim's distinct November SCES independent-review verification is java-identity-r3-proof-independent-review-java-se21-jls-language-identity-r1--1 with retained trace sces/artifacts/java-identity-r3-proof-review.jsonl; the December report is a separate obligation-mapping review and makes no new SCES execution claim.",
+    "artifact": "research/reviews/priority-a-identity-obligation-batch-review-2026-12-12.md",
+    "artifact_sha256": "a4f34e37b30a55dbbfd608e801e383b34a43ae1d192e4a052d45fec3af9f3f0a"
+  },
+  "reconsider_on": [
+    "A controlling correction to Java SE 21 Language Specification, Chapter 1 opening language description changes the cited Java identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes the exact assessed scope."
+  ]
+}
