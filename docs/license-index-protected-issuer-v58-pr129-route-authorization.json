@@ -1,0 +1,52 @@
+{
+  "kind": "license-index-protected-issuer-v58-route-owner-authorization",
+  "issued_on": "2026-12-12",
+  "grantor": "TheCyberLocal",
+  "repository": "software-commons/license-index",
+  "repository_id": 1468281504,
+  "ruleset_id": 27875276,
+  "authorized_action": "select-exact-installed-v58-issuer-for-ordinary-protected-App-review",
+  "issuer_installation": "/opt/software-commons-review/direct-v58-license-validation-pr128-queue",
+  "issuer_tools_manifest_sha256": "cd6e6db732affc734753f1f023734cff69eda8dd2fcc29708876e0ea1d198e4d",
+  "critical_modules_sha256": {
+    "tools/review_gate.py": "77b41946cdb9e8e7f77eb94e407b8c7a624513deacb8557ba36f017e442fa2bc",
+    "tools/review_evidence.py": "99bec38604e044520ddd89bef6a1b42c4986fe4181c597913820f3b24f5f0d1a",
+    "tools/review_snapshot.py": "c7f4084f77f548487e81b564bc7413bb210e0d688377c455a3b5568117d14deb",
+    "tools/review_authorization.py": "63cf415b0126ff64c6074f89c3fa039a6985bca4534e36b6d5029df4b9c18cd5",
+    "tools/review_queue.py": "7aa5eade2e894834d6b59dcbab01f98e02fcb0b216d220f8b5eb0df8f5f5ea6a",
+    "tools/review_commission.py": "2abdc9128a5f9af2438b31f65a13a9f81d91804b3a6f3f9306c0c54a1033c898"
+  },
+  "unchanged_production_config": {
+    "path": "/etc/software-commons-review/license-production.json",
+    "sha256": "1f23a63a74d12c836c8bfad4fd0f7a5940ba09afee931f6675fd6018b646eaf9"
+  },
+  "installed_history_limit_provenance": {
+    "owner_commit": "ae48a2d8f7970ae6590b2434f1ae2f82434ed96a",
+    "path": "docs/license-index-protected-issuer-v58-history-limit-authorization.json",
+    "sha256": "de1266eb8d83f45a014ee4e181d0864677c62aa9bc5e8ad3c2b6ecfc45bd22f7",
+    "maximum_archive_bytes": 268435456
+  },
+  "applies_to": {
+    "pull_request": 129,
+    "candidate_scope": "PR129 only. Each ordinary admission and merge-group phase must independently bind the live repository, base, head, test merge or queue merge, CI and exact candidate evidence. Any ref or selected-evidence change requires fresh phase-specific verification."
+  },
+  "conditions": [
+    "Before use, the protected operator must verify this route's owner-authenticated validly signed GitHub web-flow commit, exact grant bytes and active status, the installed issuer manifest and critical module hashes, unchanged production config, and the signed exact v58 history-limit decision and installation pre/post receipt.",
+    "A separate fresh-context independent technical review must assess this exact patched v58 route against the installed v56 baselines and the signed PR137-only old-manifest route, including the 5 MiB inventory, 180 MiB staged evidence, 6 MiB per-blob and 256 MiB complete history-archive limits, archive trigger, validation grant scope, queue job requirements and protected-host resource use.",
+    "Before any App check, independently build and verify a complete Git-object history archive and protected receipt for the exact live PR129 base and head; retain protected custody, exact repository/base/head binding, full object closure, SHA-256 and size verification. Historical archives for earlier refs are not admission evidence after any ref change.",
+    "Before any App check, run and retain an approving no-App rehearsal with the pinned unprivileged reviewer against the exact live PR129 head, base and test merge, including historical Registry/SCES replay, elapsed time, peak memory, substantive verdict and immutable audit. Rerun for changed refs or material selected evidence.",
+    "Verify the final repository ruleset, protected App source, reviewer isolation, repository-scoped installation token, exact source-bound CI jobs and explicit rejection of wrong repository, stale head/base/test merge, wrong App source, missing CI, inventory/staged-evidence/blob/history overflow, nonregular or duplicate SCES paths, altered selected source bytes and protected paths without an exact candidate-specific owner record.",
+    "PR129 changes protected controls. This route does not approve them: separately verify the signed standing grant and an active exact per-phase protected-control owner record naming the live candidate, protected paths, diff and selected-evidence hashes before any protected App admission or queue decision.",
+    "For PR129 only, perform separate exact ordinary admission, queue admission and live merge-group reviews under the pinned issuer, and retain their audit, CI and check receipts. Do not reuse a PR137 route, App check, test merge or queue verdict.",
+    "Changes to protected workflow, policy, tooling, publication paths or issuer code/config require separate exact authorization under existing procedures. This route does not alter or broaden the signed v58 history-limit decision, authorize a later PR, waive CI or merge queue, weaken SCES or approve a public release."
+  ],
+  "expiry": "completion-or-closure-of-PR129-or-change-to-pinned-issuer-code-or-production-config-or-owner-revocation",
+  "authorization_statement": "I authorize the protected operator to route ordinary software-commons/license-index PR129 App reviews through the exact installed patched v58 issuer code and unchanged general production configuration identified above, subject to every listed condition. This authorizes the route only, not approval of any candidate, protected control change, later PR or public release.",
+  "status": "active-only-after-owner-signed-web-flow-commit-and-protected-verification",
+  "reviewed_baseline": {
+    "primary": "/opt/software-commons-review/direct-v56-license-coverage-bound",
+    "difference": "The patched v58 gate raises the complete history-archive cap from 16 MiB to 256 MiB; review_evidence.py, review_authorization.py and review_queue.py also differ from this v56 baseline.",
+    "alternate_production": "/opt/software-commons-review/direct-v56-production",
+    "additional_difference": "The alternate v56 gate has a different coverage-snapshot history trigger and retains the 16 MiB archive limit."
+  }
+}
