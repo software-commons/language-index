@@ -1,3 +1,4 @@
 sces/** -text
 registry/** text eol=lf
+research/obligations/v1/** text eol=lf
 research/review/shared-issuer.patch -text

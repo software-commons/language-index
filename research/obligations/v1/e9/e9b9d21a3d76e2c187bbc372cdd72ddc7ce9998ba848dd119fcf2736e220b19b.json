@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:8b1f1030a0084595883cf70af1655bb9:profile:identity",
+  "status": "established",
+  "summary": "The frozen PostgreSQL 17 documentation describes its SQL language and feature boundary. The selected identity maps the PostgreSQL SQL dialect without identifying the database server or procedural-language extensions as the same language or asserting full SQL conformance.",
+  "claims": [
+    {
+      "kind": "claim",
+      "id": "postgresql-language-identity",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a20696-e192-7ce0-90d5-cb0260736d16:01a206e4-6165-7ee2-87bc-3a9e1cf72def",
+      "date": "2026-11-23",
+      "locator": "https://raw.githubusercontent.com/postgres/postgres/d7ec59a63d745ba74fba0e280bbf85dc6d1caa3e/doc/src/sgml/features.sgml",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification dialect-postgresql-research-postgresql-language-identity-r1--1 directly inspected PostgreSQL 17.0, SQL Conformance at this locator, matching source SHA-256 bc0e63730a59dca197de396616a36138f5756e9ed3c24cb2f10391137e36c9a1 and the exact selected identity claim. The trace retains its acquisition receipt.",
+      "artifact": "sces/artifacts/sql-research.jsonl",
+      "artifact_sha256": "34c57a340f7c1f509dabc1c9789d7b4f5d2ad8efc19799b0b140460404a88f87"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/scope_roster_design",
+    "date": "2026-12-12",
+    "assessment": "The independent December mapping review checked this exact obligation-v1 key, selected claim and frozen entity, source and phase-receipt chain, and challenged the PostgreSQL feature/conformance source against server-product, PL/pgSQL, and ISO SQL identity or conformance conflation. It found the narrow identity mapping suitable at the cited source revision or revisions. The original claim's distinct November SCES independent-review verification is dialect-postgresql-independent-review-postgresql-language-identity-r1--1 with retained trace sces/artifacts/sql-review.jsonl; the December report is a separate obligation-mapping review and makes no new SCES execution claim.",
+    "artifact": "research/reviews/identity-obligation-vb-sql-review-2026-12-12.md",
+    "artifact_sha256": "692cafe08b38a6c12d088d07dc655b8046c233d6a4973183a93c74b822f8938a"
+  },
+  "reconsider_on": [
+    "A controlling correction to any cited source (PostgreSQL 17.0, SQL Conformance) changes the cited PostgreSQL SQL dialect identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes the exact assessed scope."
+  ]
+}

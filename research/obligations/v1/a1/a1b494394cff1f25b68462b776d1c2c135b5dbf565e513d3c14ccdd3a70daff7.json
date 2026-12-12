@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:2a9d5e1dacef4abf95e6bef1feca168c:profile:identity",
+  "status": "established",
+  "summary": "The frozen DuckDB 1.0.0 documentation identifies its SQL language surface. This selected identity maps to that version-bounded SQL dialect, with the engine, client APIs, extensions, later manuals, and standard conformance outside the exact identity question.",
+  "claims": [
+    {
+      "kind": "claim",
+      "id": "duckdb-100-sql-dialect-identity",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a20756-03b6-7b73-9615-6b2fa1bb47b7:01a20756-0762-7a13-ad25-9b2fdef7fc9a",
+      "date": "2026-11-23",
+      "locator": "https://blobs.duckdb.org/docs/duckdb-docs-1.0.0.pdf",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification sql-dialect-goal-research-duckdb-100-sql-dialect-identity-r1--1 directly inspected DuckDB Documentation, DuckDB version 1.0.0 at this locator, matching source SHA-256 8c588aebf7a55e221f8e1e00fb2ba292e4c462a69d1f9b01069d60443ff52ab4 and the exact selected identity claim. The trace retains its acquisition receipt.",
+      "artifact": "sces/artifacts/sql-dialect-goal-research.jsonl",
+      "artifact_sha256": "891c3fa8b361bd5f36c7a7f3c0a4ab79423271592caf02d245d8d9271dfc80af"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/scope_roster_design",
+    "date": "2026-12-12",
+    "assessment": "The independent December mapping review checked this exact obligation-v1 key, selected claim and frozen entity, source and phase-receipt chain, and challenged the 1.0.0 language manual against the database engine, client API, extension, later-version, and SQL standard identities. It found the narrow identity mapping suitable at the cited source revision or revisions. The original claim's distinct November SCES independent-review verification is sql-dialect-goal-independent-review-duckdb-100-sql-dialect-identity-r1--1 with retained trace sces/artifacts/sql-dialect-goal-review.jsonl; the December report is a separate obligation-mapping review and makes no new SCES execution claim.",
+    "artifact": "research/reviews/identity-obligation-vb-sql-review-2026-12-12.md",
+    "artifact_sha256": "692cafe08b38a6c12d088d07dc655b8046c233d6a4973183a93c74b822f8938a"
+  },
+  "reconsider_on": [
+    "A controlling correction to any cited source (DuckDB Documentation, DuckDB version 1.0.0) changes the cited DuckDB SQL dialect identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes the exact assessed scope."
+  ]
+}
