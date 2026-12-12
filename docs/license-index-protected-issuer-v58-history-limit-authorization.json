@@ -1,0 +1,35 @@
+{
+  "kind": "license-index-protected-issuer-v58-history-limit-owner-authorization",
+  "issued_on": "2026-12-12",
+  "grantor": "TheCyberLocal",
+  "repository": "software-commons/license-index",
+  "ruleset_id": 27875276,
+  "issuer_installation": "/opt/software-commons-review/direct-v58-license-validation-pr128-queue",
+  "module": "tools/review_gate.py",
+  "authorized_change": {
+    "old_line": "MAX_HISTORY_BYTES = 16 * 1024 * 1024",
+    "new_line": "MAX_HISTORY_BYTES = 256 * 1024 * 1024",
+    "old_module_sha256": "def88ce04683ed9e995e66fdf0e75458dfce22d0045fb8c6e0dddc61e80fdbde",
+    "new_module_sha256": "77b41946cdb9e8e7f77eb94e407b8c7a624513deacb8557ba36f017e442fa2bc",
+    "old_tools_manifest_sha256": "4cf86ba01b72996d875fb5964e71041cd263847cc6596c6a133dcfc859b49841",
+    "new_tools_manifest_sha256": "cd6e6db732affc734753f1f023734cff69eda8dd2fcc29708876e0ea1d198e4d",
+    "maximum_archive_bytes": 268435456,
+    "other_code_or_configuration_changes_authorized": false
+  },
+  "unchanged_production_config": {
+    "path": "/etc/software-commons-review/license-production.json",
+    "sha256_at_proposal": "1f23a63a74d12c836c8bfad4fd0f7a5940ba09afee931f6675fd6018b646eaf9"
+  },
+  "reason": "The protected License Index reviewer requires complete exact Git-object history for changes under registry/coverage/snapshots. Independently checked prior full-closure archives of 184795117 and 201658645 bytes exceed 16 MiB and fit 256 MiB. These prior base/head pairs are not current admission candidates and must be rebuilt after any ref change.",
+  "conditions": [
+    "A fresh independent Codex execution must assess the exact installed v58 bytes, in-memory one-line patch, 24-file manifest change, unchanged config, complete archive evidence, resource impact, and adversarial failure cases before installation.",
+    "The protected operator must verify an owner-authenticated GitHub web-flow commit containing these exact authorization bytes and active status under the approved protected-control procedure before changing the installation.",
+    "Before any App check is issued through the changed installation, rehearse a complete 180-202 MB-class archive with the pinned unprivileged reviewer and historical Registry/SCES replay on the protected host; retain elapsed time, peak memory, substantive verdict, and immutable audit evidence.",
+    "Immediately before the one-line change, verify the old module and full tools-manifest SHA-256 values. Immediately afterward, verify the new module and manifest SHA-256 values. Do not change any other code or production configuration under this decision.",
+    "Keep exact repository/base/head receipt shape, archive SHA-256 and size checks, protected custody, Git object closure, source-bound CI, independent App admission and final merge-group review, and merge queue controls unchanged.",
+    "Rebuild and independently verify the complete archive and receipt for every live candidate whose base or head differs from the historical measurements. Require separately authorized exact candidate control records and any separately required issuer routing decision.",
+    "This decision does not authorize a public release or any change to the previously signed v56 history-limit decision."
+  ],
+  "expiry": "completion-or-owner-revocation-or-change-to-pinned-v58-prepatch-bytes",
+  "authorization_statement": "I authorize only the exact one-line 16-to-256 MiB history archive limit change at the specified v58 License Index issuer installation, subject to all listed conditions."
+}
