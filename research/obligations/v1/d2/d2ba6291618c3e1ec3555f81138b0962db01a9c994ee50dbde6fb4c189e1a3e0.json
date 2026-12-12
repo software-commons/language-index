@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:c766a7fe39b449659f2d7b25d89402d5:profile:identity",
+  "status": "established",
+  "summary": "The NYU SETL User Manual identifies a LITTLE implementation of SETL and distinguishes LITTLE as its implementation language. This establishes the selected supporting implementation identity, not a LITTLE-language identity or complete SETL conformance.",
+  "claims": [
+    {
+      "id": "shields-v30-nyu-little-setl-implementation-identity",
+      "kind": "claim",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a2075c-0c2e-7de0-b348-b7decb5fca51:01a2075c-0d6d-7bd3-a93f-e6b97534acfe",
+      "date": "2026-11-23",
+      "locator": "https://softwarepreservation.computerhistory.org/SETL/setl/doc/user.pdf",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification historical-setl-goal-research-shields-v30-nyu-little-setl-implementation-identity-r1 directly inspected SETL User Manual at this locator, matching source SHA-256 912de25a8b9643df20e9fdbe11145d612684348f13326ae2cde2d67155d67f37 and the exact selected identity claim. The trace retains its acquisition receipt; the later SCES independent review is historical-setl-goal-independent-review-shields-v30-nyu-little-setl-implementation-identity-r1.",
+      "artifact": "sces/artifacts/historical-setl-goal-research.jsonl",
+      "artifact_sha256": "df478c440c96852dba3e6d3cb965edad68d00dcecce158112bf3e68029ee0c78"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/industrial_census_review",
+    "date": "2026-12-12",
+    "assessment": "The independent December obligation-v1 review checked this exact entity:c766a7fe39b449659f2d7b25d89402d5:profile:identity key, selected claim and frozen entity, source and two phase receipts, and the source-specific boundary recorded for LITTLE-based SETL. It cleared only the narrow identity mapping. The original claim's distinct SCES independent review is historical-setl-goal-independent-review-shields-v30-nyu-little-setl-implementation-identity-r1 with retained trace sces/artifacts/historical-setl-goal-review.jsonl; this mapping review makes no new SCES acquisition or disposition claim.",
+    "artifact": "research/reviews/identity-obligation-remainder-review-2026-12-12.md",
+    "artifact_sha256": "4d8a262af8647bb7c01182cc03d9e3fcefb53c40314b92ae3e30f072bb855a3e"
+  },
+  "reconsider_on": [
+    "A material correction to SETL User Manual changes the cited LITTLE-based SETL identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes this exact assessed scope."
+  ]
+}

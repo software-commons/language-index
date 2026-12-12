@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:c46eb05a99444d81a272b6b131064aec:profile:identity",
+  "status": "established",
+  "summary": "The pinned MicrosoftDocs reference identifies Transact-SQL as Microsoft's SQL Server command language and treats editors and tools as consumers. This establishes the selected vendor dialect identity, not all SQL Server versions, conformance, or another vendor's variant.",
+  "claims": [
+    {
+      "id": "microsoft-tsql-dialect-identity",
+      "kind": "claim",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a20756-03b6-7b73-9615-6b2fa1bb47b7:01a20756-0762-7a13-ad25-9b2fdef7fc9a",
+      "date": "2026-11-23",
+      "locator": "https://raw.githubusercontent.com/MicrosoftDocs/sql-docs/5f220f578385645cd005eed84f5b6881817b1c81/docs/t-sql/language-reference.md",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification sql-dialect-goal-research-microsoft-tsql-dialect-identity-r1 directly inspected Transact-SQL Reference (Database Engine) at this locator, matching source SHA-256 788db980778b2fa3521fbfaefe9d689e446283a40a39d594fe38ff6adc20d964 and the exact selected identity claim. The trace retains its acquisition receipt; the later SCES independent review is sql-dialect-goal-independent-review-microsoft-tsql-dialect-identity-r1.",
+      "artifact": "sces/artifacts/sql-dialect-goal-research.jsonl",
+      "artifact_sha256": "891c3fa8b361bd5f36c7a7f3c0a4ab79423271592caf02d245d8d9271dfc80af"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/industrial_census_review",
+    "date": "2026-12-12",
+    "assessment": "The independent December obligation-v1 review checked this exact entity:c46eb05a99444d81a272b6b131064aec:profile:identity key, selected claim and frozen entity, source and two phase receipts, and the source-specific boundary recorded for Transact-SQL (Microsoft). It cleared only the narrow identity mapping. The original claim's distinct SCES independent review is sql-dialect-goal-independent-review-microsoft-tsql-dialect-identity-r1 with retained trace sces/artifacts/sql-dialect-goal-review.jsonl; this mapping review makes no new SCES acquisition or disposition claim.",
+    "artifact": "research/reviews/identity-obligation-remainder-review-2026-12-12.md",
+    "artifact_sha256": "4d8a262af8647bb7c01182cc03d9e3fcefb53c40314b92ae3e30f072bb855a3e"
+  },
+  "reconsider_on": [
+    "A material correction to Transact-SQL Reference (Database Engine) changes the cited Transact-SQL (Microsoft) identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes this exact assessed scope."
+  ]
+}

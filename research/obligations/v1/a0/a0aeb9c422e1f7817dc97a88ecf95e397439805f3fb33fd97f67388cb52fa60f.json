@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:adba285f093355408731c6b026ad74c6:profile:identity",
+  "status": "established",
+  "summary": "Cowlishaw's original design paper describes REXX as a programming language and its CMS interpreter separately. This establishes the selected historical core REXX language identity, distinct from later derivatives, implementations, and host systems.",
+  "claims": [
+    {
+      "id": "classic-rexx-language-identity",
+      "kind": "claim",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a2070f-a299-7cb2-b606-d2ee85e3e25b:01a2071a-3baf-7362-bfc3-ed48304a6f09",
+      "date": "2026-11-23",
+      "locator": "https://speleotrove.com/mfc/files/cowlishaw1984-design-of-REXX.pdf",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification rexx-retained-research-classic-rexx-language-identity-r1 directly inspected The design of the REXX language, authorized 1987 reprint at this locator, matching source SHA-256 c73657ea91fc2d37ca5e37651adf7b1f1f0406aa8872b4d84f08d8afa817cd6a and the exact selected identity claim. The trace retains its acquisition receipt; the later SCES independent review is rexx-retained-independent-review-classic-rexx-language-identity-r1.",
+      "artifact": "sces/artifacts/rexx-retained-research.jsonl",
+      "artifact_sha256": "08583f83b80280b4c023be5e8815a44e04625785bfc1d1fd946b775c52e07b20"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/industrial_census_review",
+    "date": "2026-12-12",
+    "assessment": "The independent December obligation-v1 review checked this exact entity:adba285f093355408731c6b026ad74c6:profile:identity key, selected claim and frozen entity, source and two phase receipts, and the source-specific boundary recorded for REXX. It cleared only the narrow identity mapping. The original claim's distinct SCES independent review is rexx-retained-independent-review-classic-rexx-language-identity-r1 with retained trace sces/artifacts/rexx-retained-review.jsonl; this mapping review makes no new SCES acquisition or disposition claim.",
+    "artifact": "research/reviews/identity-obligation-remainder-review-2026-12-12.md",
+    "artifact_sha256": "4d8a262af8647bb7c01182cc03d9e3fcefb53c40314b92ae3e30f072bb855a3e"
+  },
+  "reconsider_on": [
+    "A material correction to The design of the REXX language, authorized 1987 reprint changes the cited REXX identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes this exact assessed scope."
+  ]
+}
