@@ -101,8 +101,12 @@ class SCESPreflightTest(unittest.TestCase):
         before_files = {path: (self.root / path).read_bytes()
                         for path in (self.source_path, self.claim_path, untracked_path)}
         commit = b"0" * 40 + b"\n"
+        policy_files = (self.policy / "evidence/v1/policy.json",
+                        self.policy / "evidence/v1/contracts.schema.json")
         with patch("sces_preflight.git", side_effect=(
-                POLICY_COMMIT.encode() + b"\n", commit, self.claim_path.encode() + b"\0",
+                POLICY_COMMIT.encode() + b"\n",
+                policy_files[0].read_bytes(), policy_files[1].read_bytes(),
+                commit, self.claim_path.encode() + b"\0",
                 untracked_path.encode() + b"\0")) as mocked_git:
             count, issues = scan(self.root, self.policy, changed=True)
         self.assertEqual(count, 2)
@@ -111,7 +115,7 @@ class SCESPreflightTest(unittest.TestCase):
         self.assertEqual({path: (self.root / path).read_bytes() for path in before_files},
                          before_files)
         self.assertEqual([call.args[1] for call in mocked_git.call_args_list],
-                         ["rev-parse", "rev-parse", "diff", "ls-files"])
+                         ["rev-parse", "show", "show", "rev-parse", "diff", "ls-files"])
 
     def test_reports_malformed_json_and_record_path(self):
         (self.root / self.claim_path).write_text("{broken", encoding="utf-8")
@@ -128,6 +132,44 @@ class SCESPreflightTest(unittest.TestCase):
         with patch("sces_preflight.git", return_value=b"0" * 40):
             with self.assertRaisesRegex(PreflightError, "wrong SCES policy commit"):
                 load_policy(self.root, self.policy)
+
+    def test_rejects_dirty_policy_manifest_or_schema(self):
+        policy = self.root / "copied-policy"
+        for relative in ("evidence/v1/policy.json", "evidence/v1/contracts.schema.json"):
+            destination = policy / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(self.policy / relative, destination)
+        committed = {relative: (self.policy / relative).read_bytes()
+                     for relative in ("evidence/v1/policy.json",
+                                      "evidence/v1/contracts.schema.json")}
+
+        def pinned_git(root, *args):
+            if args[0] == "rev-parse":
+                return (POLICY_COMMIT + "\n").encode()
+            self.assertEqual(args[0], "show")
+            return committed[args[1].split(":", 1)[1]]
+
+        with patch("sces_preflight.git", side_effect=pinned_git):
+            for relative in committed:
+                with self.subTest(path=relative):
+                    path = policy / relative
+                    original = path.read_bytes()
+                    try:
+                        path.write_bytes(original + b"\n")
+                        with self.assertRaisesRegex(PreflightError,
+                                                    "differs from pinned commit"):
+                            load_policy(self.root, policy)
+                    finally:
+                        path.write_bytes(original)
+
+    def test_unreadable_record_directory_fails_closed(self):
+        def unreadable(directory, *, followlinks, onerror):
+            self.assertFalse(followlinks)
+            onerror(PermissionError("fixture directory is unreadable"))
+
+        with patch("sces_preflight.os.walk", side_effect=unreadable):
+            with self.assertRaisesRegex(PreflightError, "cannot traverse"):
+                scan(self.root, self.policy)
 
 
 if __name__ == "__main__":

@@ -73,13 +73,21 @@ def checked_file(root, relative):
     return path
 
 
+def pinned_policy_file(policy_root, relative):
+    data = checked_file(policy_root, relative).read_bytes()
+    committed = git(policy_root, "show", f"{POLICY_COMMIT}:{relative}")
+    if data != committed:
+        raise PreflightError(f"SCES policy file differs from pinned commit: {relative}")
+    return data
+
+
 def load_policy(root, policy_root):
     policy_root = Path(policy_root).resolve()
     head = git(policy_root, "rev-parse", "--verify", "HEAD").decode("ascii").strip()
     if head != POLICY_COMMIT:
         raise PreflightError(f"wrong SCES policy commit: {head}")
     adoption = decode(checked_file(root, "sces/adoption.json").read_bytes())
-    manifest = decode(checked_file(policy_root, "evidence/v1/policy.json").read_bytes())
+    manifest = decode(pinned_policy_file(policy_root, "evidence/v1/policy.json"))
     if (not isinstance(adoption, dict) or not isinstance(manifest, dict) or
             manifest.get("policy") != "SCES-1.0" or
             not isinstance(manifest.get("files"), dict)):
@@ -90,7 +98,7 @@ def load_policy(root, policy_root):
     bundle = sha256(canonical).hexdigest()
     if manifest.get("sha256") != bundle or adoption.get("policy_sha256") != bundle:
         raise PreflightError("SCES policy bundle does not match adoption pin")
-    schema_data = checked_file(policy_root, SCHEMA_PATH).read_bytes()
+    schema_data = pinned_policy_file(policy_root, SCHEMA_PATH)
     if sha256(schema_data).hexdigest() != files.get(SCHEMA_PATH):
         raise PreflightError("pinned SCES schema bytes do not match policy manifest")
     schema = decode(schema_data)
@@ -116,10 +124,14 @@ def all_paths(root):
         directory = root.joinpath(*PurePosixPath(prefix).parts)
         if not directory.is_dir() or directory.resolve() != directory:
             raise PreflightError(f"missing or linked directory: {prefix}")
-        for current, dirs, files in os.walk(directory, followlinks=False):
+        def traversal_error(error):
+            raise PreflightError(f"cannot traverse {prefix}: {error}") from error
+
+        for current, dirs, files in os.walk(directory, followlinks=False,
+                                            onerror=traversal_error):
             for name in dirs[:]:
                 child = Path(current) / name
-                if child.is_symlink():
+                if child.resolve() != child:
                     paths.append(child.relative_to(root).as_posix())
                     dirs.remove(name)
             paths.extend((Path(current) / name).relative_to(root).as_posix()
