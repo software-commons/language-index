@@ -1,0 +1,41 @@
+{
+  "kind": "license-index-protected-issuer-runtime-change-authorization",
+  "issued_on": "2026-12-11",
+  "repository": "software-commons/license-index",
+  "issuer_installation": "/opt/software-commons-review/direct-v56-license-coverage-bound",
+  "module": "tools/review_gate.py",
+  "authorized_change": {
+    "old_line": "MAX_HISTORY_BYTES = 16 * 1024 * 1024",
+    "new_line": "MAX_HISTORY_BYTES = 256 * 1024 * 1024",
+    "old_module_sha256": "def88ce04683ed9e995e66fdf0e75458dfce22d0045fb8c6e0dddc61e80fdbde",
+    "new_module_sha256": "77b41946cdb9e8e7f77eb94e407b8c7a624513deacb8557ba36f017e442fa2bc",
+    "maximum_archive_bytes": 268435456,
+    "other_code_or_configuration_changes_authorized": false
+  },
+  "reason": "The protected reviewer requires complete Git-object histories for License Index coverage snapshot changes. The current 16 MiB bound rejects the measured, self-contained histories for the exact live candidates.",
+  "measured_complete_archives": [
+    {
+      "pull_request": 129,
+      "base": "711db30f98553afb9246aaaa818e7a07aa75531d",
+      "head": "41ed853bf27362e2568e2d62691ef656464ec114",
+      "bytes": 184795117,
+      "sha256": "90fd79fd88f0791c7e6f7d5b3f6ebccfe2c444af90b89b69844737ad584343d6"
+    },
+    {
+      "pull_request": 135,
+      "base": "4b2264a9ab68a08084b4a442865d3c7ee2d73cbd",
+      "head": "4fd7b2e087a17c7b7056dafc94218465592df5a5",
+      "bytes": 201658645,
+      "sha256": "38ee7571374ecaefe991c13f4986f428c77db4820ef2f7ff44357908cba3a5f9"
+    }
+  ],
+  "conditions": [
+    "A fresh independent Codex execution must review the exact proposed module bytes, archive construction and reconstruction evidence, resource impact, and adversarial tests before installation.",
+    "The protected operator must verify this authorization's owner-authenticated GitHub commit, exact file bytes, and active status using the separate protected-control procedure.",
+    "The protected operator must verify the installed old module SHA-256 before applying the single line change and the new SHA-256 afterward.",
+    "Keep receipt shape, exact base/head binding, archive SHA-256 check, protected file custody, Git object verification, independent technical review, CI, and merge queue controls unchanged.",
+    "Rebuild and independently verify each exact candidate archive if any base or head changes before App admission.",
+    "Public release remains separately authorized."
+  ],
+  "authorization_statement": "I authorize only the specified protected License Index issuer archive-size limit change, subject to the conditions above."
+}
