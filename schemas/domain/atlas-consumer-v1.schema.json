@@ -13,14 +13,15 @@
     "artifacts": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["registry", "features", "observations", "relationships", "coverage", "evidence"],
+      "required": ["registry", "features", "observations", "relationships", "coverage", "evidence", "definitions"],
       "properties": {
         "registry": {"$ref": "#/$defs/asset"},
         "features": {"$ref": "#/$defs/asset"},
         "observations": {"$ref": "#/$defs/asset"},
         "relationships": {"$ref": "#/$defs/asset"},
         "coverage": {"$ref": "#/$defs/asset"},
-        "evidence": {"$ref": "#/$defs/asset"}
+        "evidence": {"$ref": "#/$defs/asset"},
+        "definitions": {"$ref": "#/$defs/asset"}
       }
     }
   },

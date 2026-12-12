@@ -16,7 +16,8 @@ from jsonschema import Draft202012Validator
 
 
 SCHEMA = "atlas-consumer-v1"
-ASSETS = ("registry", "features", "observations", "relationships", "coverage", "evidence")
+ASSETS = ("registry", "features", "observations", "relationships", "coverage", "evidence",
+          "definitions")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 RECORD_KINDS = {"source", "claim", "dependency", "verification", "disposition", "conflict"}
 
@@ -164,20 +165,63 @@ class Package:
                                 if part != "claim"}).decode("utf-8").removesuffix("\n")
                 require(claim.get("predicate") == predicate and claim.get("value") == value,
                         f"{name} record differs from its selected claim")
+            if name == "relationships":
+                require(all(row.get("target", {}).get("status") != "provisional"
+                            for row in asset["selected_relationships"]) and
+                        all(row.get("target", {}).get("status") == "provisional"
+                            for row in asset["selected_with_provisional_targets"]),
+                        "Provisional relationship target entered the wrong partition")
         require(self.assets["features"].get("status") == "selected-claims-projected",
                 "Provisional feature payload cannot enter the Atlas package")
+        feature_asset = self.assets["features"]
+        feature_terms = {row["id"] for row in feature_asset["feature_terms"]}
+        planes = {row["id"] for row in feature_asset["planes"]}
+        require(len(feature_terms) == len(feature_asset["feature_terms"]) and
+                len(planes) == len(feature_asset["planes"]) and
+                all("parent" not in row or row["parent"] in feature_terms
+                    for row in feature_asset["feature_terms"]) and
+                all(row["feature"] in feature_terms and row["plane"] in planes
+                    for row in feature_asset["selected_feature_findings"]),
+                "Selected feature lacks an offline definition or assessment plane")
+        self.feature_definitions = {row["id"]: row for row in feature_asset["feature_terms"]}
+        self.plane_definitions = {row["id"]: row for row in feature_asset["planes"]}
         coverage = self.assets["coverage"]
+        require(type(coverage) is dict, "Research coverage is not an object")
+        statuses = coverage.get("statuses", {})
+        expected = coverage.get("denominators", {}).get("expected_obligations")
+        explicit = coverage.get("explicit_assessments")
+        selected_assessments = coverage.get("explicit_assessments_with_all_claims_in_active_selection")
+        allowed_states = {"unperformed", "legacy-work", "investigating", "established",
+                          "inapplicable", "disputed", "unavailable"}
         require(type(coverage) is dict and coverage.get("version") == "obligation-v1" and
                 "selection membership is not SCES validation" in coverage.get("scope", "") and
-                type(coverage.get("statuses")) is dict and
-                sum(coverage["statuses"].values()) == coverage["denominators"]["expected_obligations"],
+                type(statuses) is dict and set(statuses) <= allowed_states and
+                all(type(value) is int and value >= 0 for value in statuses.values()) and
+                all(type(value) is int and value >= 0 for value in
+                    (expected, explicit, selected_assessments)) and
+                explicit <= expected and selected_assessments <= explicit and
+                sum(statuses.values()) == expected,
                 "Research coverage totals are invalid or mislabeled")
-        if self.manifest["dataset_version"] == "1.0.0":
+        families = coverage.get("by_family")
+        require(type(families) is dict, "Research coverage lacks family totals")
+        aggregated = {}
+        for counts in families.values():
+            require(type(counts) is dict and set(counts) <= allowed_states and
+                    all(type(value) is int and value >= 0 for value in counts.values()),
+                    "Research family coverage counts are invalid")
+            for status, value in counts.items():
+                aggregated[status] = aggregated.get(status, 0) + value
+        require({name: count for name, count in aggregated.items() if count} ==
+                {name: count for name, count in statuses.items() if count},
+                "Research family coverage differs from status totals")
+        version = self.manifest["dataset_version"]
+        if version.startswith("1.") and "-" not in version:
             require(all(coverage["statuses"].get(state, 0) == 0 for state in
                         ("unperformed", "legacy-work", "investigating")) and
-                    coverage["explicit_assessments"] ==
-                    coverage["denominators"]["expected_obligations"],
-                    "A v1.0.0 package cannot contain open research obligations")
+                    explicit == expected and
+                    selected_assessments ==
+                    statuses.get("established", 0) + statuses.get("inapplicable", 0),
+                    "A final v1 package cannot contain open research obligations")
         evidence = self.assets["evidence"]
         require(type(evidence) is dict and evidence.get("schema") == "sces-evidence-catalog-v1" and
                 evidence.get("release") == release and evidence.get("source_commit") == commit and
@@ -195,12 +239,29 @@ class Package:
                 claim = ref_key(row["claim"])
                 self.dependencies.setdefault(claim, []).append(row)
         for row in self.claims.values():
-            require(self.evidence.get(selected_key(row)) == row["claim"],
+            claim_key = selected_key(row)
+            require(self.evidence.get(claim_key) == row["claim"],
                     "Selected claim differs from frozen evidence catalog")
+            require(sorted(encode(edge) for edge in self.dependencies.get(claim_key, [])) ==
+                    sorted(encode(edge) for edge in row["dependencies"]),
+                    "Selected claim bundle omits or changes a frozen dependency")
             for edge in row["dependencies"]:
                 require(self.evidence.get(record_key(edge)) == edge and
                         ref_key(edge["basis"]) in self.evidence,
                         "Selected claim lacks frozen dependency provenance")
+        observations = {row["id"]: row for row in
+                        self.assets["observations"]["selected_observations"]}
+        require(len(observations) == len(self.assets["observations"]["selected_observations"]),
+                "Duplicate selected observation ID")
+        for row in observations.values():
+            selected = self.claims[ref_key(row["claim"])]
+            premises = {ref_key(edge["basis"]) for edge in selected["dependencies"]
+                        if edge.get("relation") == "premise" and
+                        edge["basis"]["kind"] == "claim"}
+            for input_id in row.get("input_observations", []):
+                require(input_id in observations and
+                        ref_key(observations[input_id]["claim"]) in premises,
+                        "Derived input lacks a selected direct premise")
         for key, row in self.evidence.items():
             if key[0] == "source":
                 for ref in row["upstream"]:
@@ -214,6 +275,48 @@ class Package:
                 target = row["claim"] if key[0] == "verification" else row["target"]
                 require(ref_key(target) in self.evidence,
                         "Evidence catalog has an incomplete review target")
+        definitions = self.assets["definitions"]
+        definition_schema = decode((Path(__file__).resolve().parents[1] /
+                                    "schemas/domain/atlas-definitions-v1.schema.json").read_bytes())
+        Draft202012Validator.check_schema(definition_schema)
+        definition_errors = sorted(Draft202012Validator(definition_schema).iter_errors(definitions),
+                                   key=lambda error: str(error.json_path))
+        require(not definition_errors,
+                f"Invalid definitions asset: {definition_errors[0].message}"
+                if definition_errors else "")
+        require(definitions["release"] == release and definitions["source_commit"] == commit,
+                "Definitions asset differs from selected release")
+        terms = {}
+        for collection, kind in (("metrics", "metric"), ("applications", "application"),
+                                 ("industries", "industry")):
+            rows = definitions[collection]
+            mapped = {row["id"]: row for row in rows}
+            require(len(mapped) == len(rows) and
+                    all(row["kind"] == kind and
+                        ("parent" not in row or row["parent"] in mapped)
+                        for row in rows),
+                    f"Incomplete or duplicate {collection} definitions")
+            terms[collection] = mapped
+        methods = {(row["id"], row["revision"]): row for row in definitions["methods"]}
+        require(len(methods) == len(definitions["methods"]) and
+                all(ref["kind"] == "source" and ref_key(ref) in self.evidence
+                    for row in methods.values()
+                    for ref in row["source_refs"]),
+                "Incomplete or duplicate method definitions")
+        self.term_definitions = terms
+        self.method_definitions = methods
+        for row in self.assets["observations"]["selected_observations"]:
+            method = row["method"]
+            require(row["metric"] in terms["metrics"] and
+                    (method["id"], method["revision"]) in methods and
+                    ("industry" not in row or row["industry"] in terms["industries"]),
+                    "Selected observation lacks an offline method, metric, or industry definition")
+        for row in (self.assets["relationships"]["selected_relationships"] +
+                    self.assets["relationships"]["selected_with_provisional_targets"]):
+            require(("application" not in row or
+                     row["application"] in terms["applications"]) and
+                    ("industry" not in row or row["industry"] in terms["industries"]),
+                    "Selected relationship lacks an offline application or industry definition")
 
     def summary(self):
         return {"schema": SCHEMA, "release": self.manifest["release"],
@@ -266,6 +369,23 @@ class Package:
                 and (plane is None or row["plane"] == plane)
                 and (edition is None or row["edition"] == edition)]
         return sorted(rows, key=lambda row: row["id"])
+
+    def definition(self, kind, identifier, revision=None):
+        if kind == "feature":
+            row = self.feature_definitions.get(identifier)
+        elif kind == "plane":
+            row = self.plane_definitions.get(identifier)
+        elif kind == "method":
+            require(type(revision) is int and revision > 0,
+                    "Method definition requires an exact positive revision")
+            row = self.method_definitions.get((identifier, revision))
+        else:
+            collection = {"metric": "metrics", "application": "applications",
+                          "industry": "industries"}.get(kind)
+            require(collection is not None, "Unknown definition kind")
+            row = self.term_definitions[collection].get(identifier)
+        require(row is not None, "Definition is absent from this selected package")
+        return row
 
     def observations(self, identifier, *, metric=None, start=None, end=None):
         require(identifier in self.entities, "Unknown Language Index identity")
@@ -338,6 +458,11 @@ def main():
     commands.add_parser("lookup").add_argument("query")
     commands.add_parser("entity").add_argument("id")
     commands.add_parser("history").add_argument("id")
+    definition = commands.add_parser("definition")
+    definition.add_argument("kind", choices=("feature", "plane", "metric", "application",
+                                             "industry", "method"))
+    definition.add_argument("id")
+    definition.add_argument("--revision", type=int)
     features = commands.add_parser("features")
     features.add_argument("id")
     features.add_argument("--feature")
@@ -365,6 +490,8 @@ def main():
             result = package.lookup(args.query)
         elif args.command == "history":
             result = package.history(args.id)
+        elif args.command == "definition":
+            result = package.definition(args.kind, args.id, args.revision)
         elif args.command == "features":
             result = package.features(args.id, feature=args.feature, plane=args.plane,
                                       edition=args.edition)
