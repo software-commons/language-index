@@ -248,6 +248,12 @@ class ObservationRegistry:
     def selected(self, report, claims):
         selected_by_id = {identifier: row for identifier, row in self.observations.items()
                           if key(row["claim"]) in claims}
+        selected_claim_refs = [key(row["claim"]) for row in selected_by_id.values()]
+        empirical_claim_refs = {identity for identity, item in claims.items()
+                                if item["claim"]["predicate"] == "empirical-observation"}
+        require(len(selected_claim_refs) == len(set(selected_claim_refs)) and
+                set(selected_claim_refs) == empirical_claim_refs,
+                "Selected empirical-observation claims need exactly one domain observation")
         if not selected_by_id:
             return []
         frozen_schemas = git_blobs(self.root, report["source_commit"], "schemas/domain")
@@ -269,7 +275,7 @@ class ObservationRegistry:
                     f"Selected observation claim mismatch: {identifier}")
             method = self.methods[key(row["method"])]
             expected_scope = self.observation_scope(row, method)
-            require(all(claim["scope"].get(name) == value for name, value in expected_scope.items()),
+            require(claim["scope"] == expected_scope,
                     f"Selected observation scope mismatch: {identifier}")
             method_name = f"research/methods/{method['id']}--{method['revision']}.json"
             require(frozen_methods.get(method_name) == git_blob_id((self.root / method_name).read_bytes()),
@@ -291,7 +297,8 @@ class ObservationRegistry:
                             f"Selected industry definition differs from frozen source: {identifier}")
                     industry = self.ontology.terms["industries"][industry].get("parent")
             source_keys = {key(dep["basis"]) for dep in item["dependencies"]
-                           if dep["basis"]["kind"] == "source"}
+                           if dep["basis"]["kind"] == "source" and
+                           dep["relation"] in {"support", "corroboration"}}
             require({key(ref) for ref in row["source_refs"]} <= source_keys,
                     f"Selected observation omits exact source dependency: {identifier}")
             require({key(ref) for ref in method["source_refs"]} <= source_keys,
@@ -308,6 +315,13 @@ class ObservationRegistry:
                     f"Selected observation differs from frozen source: {identifier}")
             selected.append(row)
         return selected
+
+    def validate_active_selection(self, policy):
+        """Check selected empirical claims without writing a publication asset."""
+        if self.index is None:
+            self.index = Index(self.root)
+        report, claims = self.index.qualified(policy)
+        return len(self.selected(report, claims))
 
     def export(self, policy):
         if self.index is None:
@@ -336,6 +350,8 @@ def main():
         if args.command == "validate":
             output = {"valid": True, "methods": len(registry.methods),
                       "observations": len(registry.observations)}
+            if args.policy is not None:
+                output["selected_observations"] = registry.validate_active_selection(args.policy)
         else:
             require(args.policy is not None, "A qualified export requires --policy")
             target = args.output.resolve()
