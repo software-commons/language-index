@@ -1,0 +1,7 @@
+{
+  "definition": "Organizations primarily providing banking, insurance, investment, or payment services.",
+  "id": "financial-services",
+  "kind": "industry",
+  "label": "Financial services",
+  "version": "ontology-v1"
+}

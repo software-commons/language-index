@@ -1,0 +1,8 @@
+{
+  "definition": "Software that selects or manages paths for network traffic.",
+  "id": "networking.routing",
+  "kind": "application",
+  "label": "Network routing",
+  "parent": "networking",
+  "version": "ontology-v1"
+}

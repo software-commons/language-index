@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide transformation rule priority under this definition?",
+  "definition": "The language defines how competing transformation rules are ordered or selected.",
+  "domain": "transform",
+  "exclusions": [],
+  "id": "transform.rule-priority",
+  "kind": "feature",
+  "label": "Transformation rule priority",
+  "planes": [
+    "compile-time-transform",
+    "structured-data"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

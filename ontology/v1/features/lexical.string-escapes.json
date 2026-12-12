@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide string escape syntax under this definition?",
+  "definition": "The lexical rules define escape sequences inside string-like literals or delimited text.",
+  "domain": "lexical",
+  "exclusions": [],
+  "id": "lexical.string-escapes",
+  "kind": "feature",
+  "label": "String escape syntax",
+  "planes": [
+    "textual-syntax"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "lexical-context"
+  ],
+  "version": "ontology-v1"
+}

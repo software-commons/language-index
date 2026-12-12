@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide stream processing under this definition?",
+  "definition": "Transformations can process input incrementally under explicit streaming constraints.",
+  "domain": "transform",
+  "exclusions": [],
+  "id": "transform.stream-processing",
+  "kind": "feature",
+  "label": "Stream processing",
+  "planes": [
+    "compile-time-transform",
+    "structured-data"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

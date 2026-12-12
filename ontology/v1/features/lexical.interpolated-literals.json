@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide interpolated literals under this definition?",
+  "definition": "Literal syntax contains embedded expressions or replacements whose evaluation contributes to the resulting value or text.",
+  "domain": "lexical",
+  "exclusions": [],
+  "id": "lexical.interpolated-literals",
+  "kind": "feature",
+  "label": "Interpolated literals",
+  "planes": [
+    "textual-syntax"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "lexical-context"
+  ],
+  "version": "ontology-v1"
+}

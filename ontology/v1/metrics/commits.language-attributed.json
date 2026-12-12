@@ -1,0 +1,19 @@
+{
+  "comparability": "Compare only observations with independently reviewed compatible source frames, methods, classifiers, units, and periods; never infer worldwide prevalence from a bounded corpus.",
+  "counted_object": "Distinct commits attributed to the language by a stated file or content rule.",
+  "definition": "Distinct commits attributed to the language by a stated file or content rule.",
+  "denominator": "Commits eligible for inspection in the named corpus and period.",
+  "denominator_required": true,
+  "family": "commits",
+  "id": "commits.language-attributed",
+  "kind": "metric",
+  "label": "Language-attributed commits",
+  "required_scope": [
+    "period",
+    "corpus-revision",
+    "classifier-revision",
+    "attribution-rule"
+  ],
+  "unit": "commits",
+  "version": "ontology-v1"
+}

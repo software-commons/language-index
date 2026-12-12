@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide mutable bindings under this definition?",
+  "definition": "A binding can be reassigned to refer to a different value during its lifetime.",
+  "domain": "state",
+  "exclusions": [],
+  "id": "state.mutable-bindings",
+  "kind": "feature",
+  "label": "Mutable bindings",
+  "planes": [
+    "state-transition",
+    "runtime-computation"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

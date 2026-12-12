@@ -1,0 +1,8 @@
+{
+  "definition": "Software that provisions, schedules, or coordinates cloud compute resources.",
+  "id": "computing.infrastructure.cloud-orchestration",
+  "kind": "application",
+  "label": "Cloud orchestration",
+  "parent": "computing.infrastructure",
+  "version": "ontology-v1"
+}

@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide mutable aggregate contents under this definition?",
+  "definition": "Components of an aggregate can be changed while the aggregate remains the same governed object or location.",
+  "domain": "state",
+  "exclusions": [],
+  "id": "state.mutable-aggregate",
+  "kind": "feature",
+  "label": "Mutable aggregate contents",
+  "planes": [
+    "state-transition",
+    "runtime-computation"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

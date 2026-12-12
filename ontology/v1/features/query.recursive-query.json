@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide recursive query under this definition?",
+  "definition": "A query can define results in terms of earlier results under a specified recursive evaluation rule.",
+  "domain": "query",
+  "exclusions": [],
+  "id": "query.recursive-query",
+  "kind": "feature",
+  "label": "Recursive query",
+  "planes": [
+    "declarative-constraint",
+    "structured-data"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

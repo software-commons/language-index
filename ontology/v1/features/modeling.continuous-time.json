@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide continuous-time behavior under this definition?",
+  "definition": "The language expresses change over continuous time under a stated mathematical model.",
+  "domain": "modeling",
+  "exclusions": [],
+  "id": "modeling.continuous-time",
+  "kind": "feature",
+  "label": "Continuous-time behavior",
+  "planes": [
+    "declarative-constraint",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

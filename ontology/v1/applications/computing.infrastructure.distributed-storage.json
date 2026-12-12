@@ -1,0 +1,8 @@
+{
+  "definition": "Software that stores or retrieves data across multiple networked nodes.",
+  "id": "computing.infrastructure.distributed-storage",
+  "kind": "application",
+  "label": "Distributed storage",
+  "parent": "computing.infrastructure",
+  "version": "ontology-v1"
+}

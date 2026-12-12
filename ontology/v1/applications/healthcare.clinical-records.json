@@ -1,0 +1,8 @@
+{
+  "definition": "Software that creates, stores, or exchanges patient-care records.",
+  "id": "healthcare.clinical-records",
+  "kind": "application",
+  "label": "Clinical records",
+  "parent": "healthcare",
+  "version": "ontology-v1"
+}

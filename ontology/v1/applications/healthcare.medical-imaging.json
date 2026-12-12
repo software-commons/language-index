@@ -1,0 +1,8 @@
+{
+  "definition": "Software that acquires, processes, stores, or displays medical images.",
+  "id": "healthcare.medical-imaging",
+  "kind": "application",
+  "label": "Medical imaging",
+  "parent": "healthcare",
+  "version": "ontology-v1"
+}

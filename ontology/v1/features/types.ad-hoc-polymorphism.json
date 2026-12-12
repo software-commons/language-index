@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide ad hoc polymorphism under this definition?",
+  "definition": "A shared operation name can select behavior according to distinct type-specific definitions under stated resolution rules.",
+  "domain": "types",
+  "exclusions": [],
+  "id": "types.ad-hoc-polymorphism",
+  "kind": "feature",
+  "label": "Ad hoc polymorphism",
+  "planes": [
+    "executable-expression",
+    "declarative-constraint"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

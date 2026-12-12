@@ -1,0 +1,8 @@
+{
+  "definition": "Software that moves or transforms data between sources and destinations.",
+  "id": "data.processing.integration",
+  "kind": "application",
+  "label": "Data integration",
+  "parent": "data.processing",
+  "version": "ontology-v1"
+}

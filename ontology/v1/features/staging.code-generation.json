@@ -1,0 +1,16 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide code generation under this definition?",
+  "definition": "A language construct generates source, syntax, or executable representation under stated staging rules.",
+  "domain": "staging",
+  "exclusions": [],
+  "id": "staging.code-generation",
+  "kind": "feature",
+  "label": "Code generation",
+  "planes": [
+    "compile-time-transform"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

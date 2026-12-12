@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide equation system under this definition?",
+  "definition": "The language expresses relationships among variables as equations to be solved or simulated.",
+  "domain": "modeling",
+  "exclusions": [],
+  "id": "modeling.equation-system",
+  "kind": "feature",
+  "label": "Equation system",
+  "planes": [
+    "declarative-constraint",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

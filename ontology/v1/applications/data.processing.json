@@ -1,0 +1,7 @@
+{
+  "definition": "Software that acquires, transforms, stores, queries, or analyzes data.",
+  "id": "data.processing",
+  "kind": "application",
+  "label": "Data processing",
+  "version": "ontology-v1"
+}

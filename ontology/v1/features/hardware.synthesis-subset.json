@@ -1,0 +1,19 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide synthesis subset under this definition?",
+  "definition": "A specified subset of language constructs is designated for translation into hardware structure.",
+  "domain": "hardware",
+  "exclusions": [
+    "A synthesis tool's undocumented acceptance is not a governed synthesis subset."
+  ],
+  "id": "hardware.synthesis-subset",
+  "kind": "feature",
+  "label": "Synthesis subset",
+  "planes": [
+    "hardware-signal"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "synthesis-or-simulation-context"
+  ],
+  "version": "ontology-v1"
+}

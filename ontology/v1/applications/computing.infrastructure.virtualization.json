@@ -1,0 +1,8 @@
+{
+  "definition": "Software that creates or manages virtual compute environments.",
+  "id": "computing.infrastructure.virtualization",
+  "kind": "application",
+  "label": "Virtualization",
+  "parent": "computing.infrastructure",
+  "version": "ontology-v1"
+}

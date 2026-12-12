@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide data update under this definition?",
+  "definition": "The language defines operations that alter a persistent or external data collection rather than only reading it.",
+  "domain": "query",
+  "exclusions": [],
+  "id": "query.update",
+  "kind": "feature",
+  "label": "Data update",
+  "planes": [
+    "declarative-constraint",
+    "structured-data"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

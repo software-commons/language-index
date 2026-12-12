@@ -1,0 +1,8 @@
+{
+  "definition": "Software that exercises or checks other software against stated expectations.",
+  "id": "software-engineering.testing",
+  "kind": "application",
+  "label": "Software testing",
+  "parent": "software-engineering",
+  "version": "ontology-v1"
+}

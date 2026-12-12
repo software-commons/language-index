@@ -1,0 +1,20 @@
+{
+  "comparability": "Compare only observations with independently reviewed compatible source frames, methods, classifiers, units, and periods; never infer worldwide prevalence from a bounded corpus.",
+  "counted_object": "Distinct repositories in which both specified languages meet the same detection threshold.",
+  "definition": "Distinct repositories in which both specified languages meet the same detection threshold.",
+  "denominator": "Repositories eligible for both language detections in the named corpus.",
+  "denominator_required": true,
+  "family": "cooccurrence",
+  "id": "cooccurrence.repositories",
+  "kind": "metric",
+  "label": "Repositories with paired languages",
+  "required_scope": [
+    "period",
+    "corpus-revision",
+    "classifier-revision",
+    "language-pair",
+    "detection-threshold"
+  ],
+  "unit": "repositories",
+  "version": "ontology-v1"
+}

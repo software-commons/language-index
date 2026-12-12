@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily providing deposit, credit, or related banking services.",
+  "id": "financial-services.banking",
+  "kind": "industry",
+  "label": "Banking",
+  "parent": "financial-services",
+  "version": "ontology-v1"
+}

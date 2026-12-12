@@ -1,0 +1,8 @@
+{
+  "definition": "Software that configures, observes, or controls network devices and services.",
+  "id": "networking.management",
+  "kind": "application",
+  "label": "Network management",
+  "parent": "networking",
+  "version": "ontology-v1"
+}

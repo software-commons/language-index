@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide namespaces under this definition?",
+  "definition": "The language groups names into separately addressable scopes with defined resolution rules.",
+  "domain": "abstraction",
+  "exclusions": [],
+  "id": "abstraction.namespaces",
+  "kind": "feature",
+  "label": "Namespaces",
+  "planes": [
+    "executable-expression",
+    "compile-time-transform"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

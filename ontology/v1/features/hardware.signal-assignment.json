@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide signal assignment under this definition?",
+  "definition": "The language assigns or constrains a hardware signal under timing or event semantics.",
+  "domain": "hardware",
+  "exclusions": [],
+  "id": "hardware.signal-assignment",
+  "kind": "feature",
+  "label": "Signal assignment",
+  "planes": [
+    "hardware-signal"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "synthesis-or-simulation-context"
+  ],
+  "version": "ontology-v1"
+}

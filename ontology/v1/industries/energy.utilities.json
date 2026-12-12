@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily delivering electricity, gas, water, or related utility services.",
+  "id": "energy.utilities",
+  "kind": "industry",
+  "label": "Utilities",
+  "parent": "energy",
+  "version": "ontology-v1"
+}

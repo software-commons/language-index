@@ -1,0 +1,20 @@
+{
+  "comparability": "Compare only observations with independently reviewed compatible source frames, methods, classifiers, units, and periods; never infer worldwide prevalence from a bounded corpus.",
+  "counted_object": "Distinct repositories meeting a stated activity threshold and language-detection rule in a named corpus.",
+  "definition": "Distinct repositories meeting a stated activity threshold and language-detection rule in a named corpus.",
+  "denominator": "All eligible repositories in that corpus and period.",
+  "denominator_required": true,
+  "family": "repositories",
+  "id": "repositories.active",
+  "kind": "metric",
+  "label": "Active repositories",
+  "required_scope": [
+    "period",
+    "corpus-revision",
+    "classifier-revision",
+    "activity-threshold",
+    "population"
+  ],
+  "unit": "repositories",
+  "version": "ontology-v1"
+}

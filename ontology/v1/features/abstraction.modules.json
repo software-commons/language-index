@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide modules under this definition?",
+  "definition": "The language groups definitions into units with a specified import, export, or visibility boundary.",
+  "domain": "abstraction",
+  "exclusions": [],
+  "id": "abstraction.modules",
+  "kind": "feature",
+  "label": "Modules",
+  "planes": [
+    "executable-expression",
+    "compile-time-transform"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

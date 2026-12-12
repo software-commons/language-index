@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide template expansion under this definition?",
+  "definition": "A template combines fixed text or structure with substitutions to produce an output representation.",
+  "domain": "templating",
+  "exclusions": [],
+  "id": "templating.expansion",
+  "kind": "feature",
+  "label": "Template expansion",
+  "planes": [
+    "compile-time-transform",
+    "structured-data"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

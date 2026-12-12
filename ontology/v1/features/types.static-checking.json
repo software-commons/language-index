@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide static type checking under this definition?",
+  "definition": "Type constraints are checked before the governed execution phase for a defined set of constructs.",
+  "domain": "types",
+  "exclusions": [],
+  "id": "types.static-checking",
+  "kind": "feature",
+  "label": "Static type checking",
+  "planes": [
+    "executable-expression",
+    "declarative-constraint"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

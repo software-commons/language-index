@@ -25,6 +25,17 @@ For a repository with an active publication, add `--policy /path/to/pinned/.gith
 
 Git for Windows may report `Filename too long` when validating exact evidence paths from a deeply nested checkout. Use a shorter checkout path or enable `core.longpaths` in the affected local Git repository.
 
+The proposed v1 extension has separate read-only tools. Run
+`python -B tools/ontology.py validate` for term definitions,
+`python -B tools/obligations.py coverage` for the explicit research-question
+denominator, `python -B tools/features.py validate` for feature findings,
+`python -B tools/observations.py validate` for measurement records, and
+`python -B tools/relationships.py validate` for commercial and application
+relationships. See [ontology](ONTOLOGY.md), [obligations](OBLIGATIONS.md),
+[features](FEATURES.md), [observations](OBSERVATIONS.md), and
+[relationships](RELATIONSHIPS.md). These structural checks do not change the
+active `registry-v1` selection or qualify new factual assertions.
+
 ## Storage
 
 - `registry/entities/<first-two-id-characters>/<id>.json` stores one accepted identity per file. IDs are 32 lowercase hexadecimal characters generated independently of the entity's metadata. Kind and display name live inside the record. Changing either preserves the path.

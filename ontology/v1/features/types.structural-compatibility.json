@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide structural type compatibility under this definition?",
+  "definition": "Type compatibility or equality can be established from component structure under defined rules.",
+  "domain": "types",
+  "exclusions": [],
+  "id": "types.structural-compatibility",
+  "kind": "feature",
+  "label": "Structural type compatibility",
+  "planes": [
+    "executable-expression",
+    "declarative-constraint"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

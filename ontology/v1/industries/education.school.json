@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily providing primary or secondary education.",
+  "id": "education.school",
+  "kind": "industry",
+  "label": "School education",
+  "parent": "education",
+  "version": "ontology-v1"
+}

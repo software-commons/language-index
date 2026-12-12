@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/software-commons/language-index/blob/main/schemas/domain/obligation-v1.schema.json",
+  "title": "Language Index research obligation assessment v1",
+  "description": "An investigation record, not an SCES qualification or publication decision. A missing record is an unperformed ledger obligation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "key", "status", "summary", "claims", "search", "review", "reconsider_on"],
+  "properties": {
+    "version": {"const": "obligation-v1"},
+    "key": {
+      "type": "string",
+      "pattern": "^(?:candidate:[0-9a-f]{32}:adjudication|entity:[0-9a-f]{32}:(?:profile:[a-z][a-z0-9-]*|feature:[a-z][a-z0-9.-]*:[a-z][a-z0-9.-]*|application:[a-z][a-z0-9.-]*|industry:[a-z][a-z0-9.-]*|metric:[a-z][a-z0-9.-]*))$"
+    },
+    "status": {
+      "enum": ["investigating", "established", "inapplicable", "disputed", "unavailable"]
+    },
+    "summary": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "claims": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/claimRef"}
+    },
+    "search": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/searchEvent"}
+    },
+    "review": {
+      "oneOf": [{"type": "null"}, {"$ref": "#/$defs/review"}]
+    },
+    "reconsider_on": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1, "pattern": "\\S"}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"enum": ["established", "inapplicable"]}}},
+      "then": {"properties": {"claims": {"minItems": 1}}}
+    },
+    {
+      "if": {"properties": {"status": {"enum": ["established", "inapplicable", "disputed", "unavailable"]}}},
+      "then": {
+        "properties": {
+          "search": {"minItems": 1},
+          "review": {"$ref": "#/$defs/review"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"status": {"enum": ["disputed", "unavailable"]}}},
+      "then": {"properties": {"reconsider_on": {"minItems": 1}}}
+    }
+  ],
+  "$defs": {
+    "claimRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "revision"],
+      "properties": {
+        "kind": {"const": "claim"},
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"},
+        "revision": {"type": "integer", "minimum": 1}
+      }
+    },
+    "searchEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["execution", "date", "locator", "outcome", "note", "artifact", "artifact_sha256"],
+      "properties": {
+        "execution": {"type": "string", "minLength": 1, "pattern": "\\S"},
+        "date": {"type": "string", "format": "date"},
+        "locator": {"type": "string", "minLength": 1, "pattern": "\\S"},
+        "outcome": {"enum": ["inspected", "inaccessible", "no-relevant-evidence", "contrary-evidence"]},
+        "note": {"type": "string", "minLength": 1, "pattern": "\\S"},
+        "artifact": {"type": "string", "pattern": "^(?:research|sces)/[^\\\\]*$"},
+        "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["execution", "date", "assessment", "artifact", "artifact_sha256"],
+      "properties": {
+        "execution": {"type": "string", "minLength": 1, "pattern": "\\S"},
+        "date": {"type": "string", "format": "date"},
+        "assessment": {"type": "string", "minLength": 1, "pattern": "\\S"},
+        "artifact": {"type": "string", "pattern": "^(?:research|sces)/[^\\\\]*$"},
+        "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide scalar values under this definition?",
+  "definition": "The data model defines atomic values whose components are not separately addressed through that model.",
+  "domain": "data",
+  "exclusions": [],
+  "id": "data.scalar-values",
+  "kind": "feature",
+  "label": "Scalar values",
+  "planes": [
+    "structured-data",
+    "executable-expression"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

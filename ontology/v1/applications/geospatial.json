@@ -1,0 +1,7 @@
+{
+  "definition": "Software that represents, analyzes, or displays location-referenced data.",
+  "id": "geospatial",
+  "kind": "application",
+  "label": "Geospatial systems",
+  "version": "ontology-v1"
+}

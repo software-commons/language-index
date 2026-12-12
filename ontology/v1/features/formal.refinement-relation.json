@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide refinement relation under this definition?",
+  "definition": "The notation expresses a relationship between an abstract and a more concrete specification under defined preservation rules.",
+  "domain": "formal",
+  "exclusions": [],
+  "id": "formal.refinement-relation",
+  "kind": "feature",
+  "label": "Refinement relation",
+  "planes": [
+    "declarative-constraint",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

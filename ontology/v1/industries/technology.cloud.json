@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily providing hosted compute, storage, or platform services.",
+  "id": "technology.cloud",
+  "kind": "industry",
+  "label": "Cloud services",
+  "parent": "technology",
+  "version": "ontology-v1"
+}

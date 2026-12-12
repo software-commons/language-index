@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide symbolic evaluation under this definition?",
+  "definition": "Evaluation operates on symbolic terms or expressions while preserving variables or conditions.",
+  "domain": "evaluation",
+  "exclusions": [],
+  "id": "evaluation.symbolic",
+  "kind": "feature",
+  "label": "Symbolic evaluation",
+  "planes": [
+    "executable-expression",
+    "runtime-computation"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

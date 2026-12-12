@@ -1,0 +1,7 @@
+{
+  "definition": "Software that performs functions within dedicated devices or appliances.",
+  "id": "embedded-devices",
+  "kind": "application",
+  "label": "Embedded devices",
+  "version": "ontology-v1"
+}

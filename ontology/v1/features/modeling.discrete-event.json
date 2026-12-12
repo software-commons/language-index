@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide discrete-event behavior under this definition?",
+  "definition": "The language expresses state changes caused by events at distinguishable times.",
+  "domain": "modeling",
+  "exclusions": [],
+  "id": "modeling.discrete-event",
+  "kind": "feature",
+  "label": "Discrete-event behavior",
+  "planes": [
+    "declarative-constraint",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

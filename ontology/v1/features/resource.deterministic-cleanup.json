@@ -1,0 +1,16 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide deterministic cleanup under this definition?",
+  "definition": "The language defines when cleanup actions run relative to scope exit or a specified control event.",
+  "domain": "resource",
+  "exclusions": [],
+  "id": "resource.deterministic-cleanup",
+  "kind": "feature",
+  "label": "Deterministic cleanup",
+  "planes": [
+    "runtime-computation"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

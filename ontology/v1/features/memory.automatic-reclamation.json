@@ -1,0 +1,19 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide automatic memory reclamation under this definition?",
+  "definition": "The execution model reclaims storage without a required explicit release for each object.",
+  "domain": "memory",
+  "exclusions": [
+    "A library allocator alone does not establish language-governed automatic reclamation."
+  ],
+  "id": "memory.automatic-reclamation",
+  "kind": "feature",
+  "label": "Automatic memory reclamation",
+  "planes": [
+    "runtime-computation"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "implementation-or-profile"
+  ],
+  "version": "ontology-v1"
+}

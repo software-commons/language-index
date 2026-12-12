@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide build dependencies under this definition?",
+  "definition": "A construct declares that one build target or action depends on another artifact or action.",
+  "domain": "build",
+  "exclusions": [],
+  "id": "build.dependency-declaration",
+  "kind": "feature",
+  "label": "Build dependencies",
+  "planes": [
+    "declarative-constraint",
+    "compile-time-transform"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

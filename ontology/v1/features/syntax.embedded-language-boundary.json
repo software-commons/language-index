@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide embedded-language boundary under this definition?",
+  "definition": "The grammar identifies a bounded region interpreted by another named language or processor.",
+  "domain": "syntax",
+  "exclusions": [],
+  "id": "syntax.embedded-language-boundary",
+  "kind": "feature",
+  "label": "Embedded-language boundary",
+  "planes": [
+    "textual-syntax"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "grammar-context"
+  ],
+  "version": "ontology-v1"
+}

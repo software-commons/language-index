@@ -1,0 +1,8 @@
+{
+  "definition": "Software that uses location or sensor data to guide agricultural operations.",
+  "id": "agriculture.precision",
+  "kind": "application",
+  "label": "Precision agriculture",
+  "parent": "agriculture",
+  "version": "ontology-v1"
+}

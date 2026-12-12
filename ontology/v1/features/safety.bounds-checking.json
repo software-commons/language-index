@@ -1,0 +1,18 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide bounds checking under this definition?",
+  "definition": "An access outside a defined index or range is detected or constrained under stated conditions.",
+  "domain": "safety",
+  "exclusions": [],
+  "id": "safety.bounds-checking",
+  "kind": "feature",
+  "label": "Bounds checking",
+  "planes": [
+    "runtime-computation",
+    "executable-expression"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "safe-fragment-or-configuration"
+  ],
+  "version": "ontology-v1"
+}

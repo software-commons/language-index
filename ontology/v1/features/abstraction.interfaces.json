@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide interfaces or signatures under this definition?",
+  "definition": "A construct specifies required members or operations separately from at least one realization.",
+  "domain": "abstraction",
+  "exclusions": [],
+  "id": "abstraction.interfaces",
+  "kind": "feature",
+  "label": "Interfaces or signatures",
+  "planes": [
+    "executable-expression",
+    "compile-time-transform"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

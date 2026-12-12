@@ -1,0 +1,19 @@
+{
+  "comparability": "Compare only observations with independently reviewed compatible source frames, methods, classifiers, units, and periods; never infer worldwide prevalence from a bounded corpus.",
+  "counted_object": "Distinct projects first observed in the period that meet a stated language-attribution rule.",
+  "definition": "Distinct projects first observed in the period that meet a stated language-attribution rule.",
+  "denominator": "All projects eligible for discovery in the named corpus.",
+  "denominator_required": true,
+  "family": "projects",
+  "id": "projects.new",
+  "kind": "metric",
+  "label": "New projects",
+  "required_scope": [
+    "period",
+    "corpus-revision",
+    "classifier-revision",
+    "population"
+  ],
+  "unit": "projects",
+  "version": "ontology-v1"
+}

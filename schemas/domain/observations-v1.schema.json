@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/software-commons/language-index/blob/main/schemas/domain/observations-v1.schema.json",
+  "title": "Language Index empirical observation contract v1",
+  "oneOf": [
+    {"$ref": "#/$defs/method"},
+    {"$ref": "#/$defs/observation"}
+  ],
+  "$defs": {
+    "slug": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:[.][a-z0-9]+)*$"},
+    "id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "date": {"type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "decimal": {"type": "string", "pattern": "^(?:0|[1-9][0-9]*)(?:[.][0-9]+)?$"},
+    "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "texts": {"type": "array", "items": {"$ref": "#/$defs/text"}, "uniqueItems": true},
+    "scope": {"type": "object", "propertyNames": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"},
+              "additionalProperties": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._+:-]*$"}},
+    "sourceRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "id", "revision"],
+      "properties": {
+        "kind": {"const": "source"},
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"},
+        "revision": {"type": "integer", "minimum": 1}
+      }
+    },
+    "claimRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "id", "revision"],
+      "properties": {
+        "kind": {"const": "claim"},
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"},
+        "revision": {"type": "integer", "minimum": 1}
+      }
+    },
+    "methodRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "revision"],
+      "properties": {"id": {"$ref": "#/$defs/slug"}, "revision": {"type": "integer", "minimum": 1}}
+    },
+    "period": {
+      "type": "object", "additionalProperties": false,
+      "required": ["precision", "start", "end"],
+      "properties": {
+        "precision": {"enum": ["year", "month", "day"]},
+        "start": {"$ref": "#/$defs/date"}, "end": {"$ref": "#/$defs/date"}
+      }
+    },
+    "uncertainty": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["kind"],
+         "properties": {"kind": {"const": "not-reported"}}},
+        {"type": "object", "additionalProperties": false,
+         "required": ["kind", "lower", "upper", "level"],
+         "properties": {"kind": {"const": "interval"}, "lower": {"$ref": "#/$defs/decimal"},
+                        "upper": {"$ref": "#/$defs/decimal"}, "level": {"$ref": "#/$defs/text"}}}
+      ]
+    },
+    "method": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "record_type", "id", "revision", "kind", "title", "corpus",
+                   "population", "unit", "denominator", "classifier", "filters", "algorithm",
+                   "source_refs", "scope", "limitations"],
+      "properties": {
+        "schema": {"const": "observations-v1"}, "record_type": {"const": "method"},
+        "id": {"$ref": "#/$defs/slug"}, "revision": {"type": "integer", "minimum": 1},
+        "kind": {"enum": ["source-reported", "direct-observation", "derived"]},
+        "title": {"$ref": "#/$defs/text"}, "corpus": {"$ref": "#/$defs/text"},
+        "population": {"$ref": "#/$defs/slug"}, "unit": {"$ref": "#/$defs/text"},
+        "denominator": {"$ref": "#/$defs/text"}, "classifier": {"$ref": "#/$defs/text"},
+        "filters": {"$ref": "#/$defs/texts"}, "algorithm": {"$ref": "#/$defs/text"},
+        "source_refs": {"type": "array", "items": {"$ref": "#/$defs/sourceRef"}, "minItems": 1, "uniqueItems": true},
+        "scope": {"$ref": "#/$defs/scope"},
+        "limitations": {"$ref": "#/$defs/texts"},
+        "code_revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "code_path": {"type": "string", "pattern": "^(?:research|tools)/[a-z0-9][a-z0-9._-]*(?:/[a-z0-9][a-z0-9._-]*)*$"},
+        "code_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      },
+      "allOf": [{
+        "if": {"properties": {"kind": {"const": "derived"}}},
+        "then": {"required": ["code_revision", "code_path", "code_sha256"]},
+        "else": {"not": {"anyOf": [
+          {"required": ["code_revision"]},
+          {"required": ["code_path"]},
+          {"required": ["code_sha256"]}
+        ]}}
+      }]
+    },
+    "observation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "record_type", "id", "subject", "metric", "method", "period",
+                   "geography", "population", "value", "unit", "uncertainty", "observation_class",
+                   "source_refs", "input_observations", "scope", "claim", "limitations"],
+      "properties": {
+        "schema": {"const": "observations-v1"}, "record_type": {"const": "observation"},
+        "id": {"$ref": "#/$defs/id"}, "subject": {"$ref": "#/$defs/id"},
+        "co_subject": {"$ref": "#/$defs/id"},
+        "edition": {"$ref": "#/$defs/id"}, "metric": {"$ref": "#/$defs/slug"},
+        "method": {"$ref": "#/$defs/methodRef"}, "period": {"$ref": "#/$defs/period"},
+        "geography": {"$ref": "#/$defs/slug"}, "population": {"$ref": "#/$defs/slug"},
+        "industry": {"$ref": "#/$defs/slug"}, "value": {"$ref": "#/$defs/decimal"},
+        "unit": {"$ref": "#/$defs/text"}, "denominator": {"$ref": "#/$defs/decimal"},
+        "sample_size": {"type": "integer", "minimum": 1},
+        "uncertainty": {"$ref": "#/$defs/uncertainty"},
+        "observation_class": {"enum": ["observed", "source-reported-observation", "source-reported-estimate", "derived-estimate"]},
+        "source_refs": {"type": "array", "items": {"$ref": "#/$defs/sourceRef"}, "minItems": 1, "uniqueItems": true},
+        "input_observations": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+        "scope": {"$ref": "#/$defs/scope"},
+        "claim": {"$ref": "#/$defs/claimRef"}, "limitations": {"$ref": "#/$defs/texts"},
+        "comparability_group": {"$ref": "#/$defs/slug"}
+      }
+    }
+  }
+}

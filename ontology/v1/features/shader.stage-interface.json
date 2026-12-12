@@ -1,0 +1,18 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide shader stage interface under this definition?",
+  "definition": "The language defines inputs or outputs at a named graphics or compute pipeline stage boundary.",
+  "domain": "shader",
+  "exclusions": [],
+  "id": "shader.stage-interface",
+  "kind": "feature",
+  "label": "Shader stage interface",
+  "planes": [
+    "hardware-signal",
+    "executable-expression"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "pipeline-stage"
+  ],
+  "version": "ontology-v1"
+}

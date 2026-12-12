@@ -1,0 +1,20 @@
+{
+  "comparability": "Compare only observations with independently reviewed compatible source frames, methods, classifiers, units, and periods; never infer worldwide prevalence from a bounded corpus.",
+  "counted_object": "Distinct employer identities with at least one qualifying listing mentioning the language.",
+  "definition": "Distinct employer identities with at least one qualifying listing mentioning the language.",
+  "denominator": "Employer identities represented in the named employment corpus and period.",
+  "denominator_required": true,
+  "family": "jobs",
+  "id": "jobs.employers-mentioning",
+  "kind": "metric",
+  "label": "Employers with language listings",
+  "required_scope": [
+    "period",
+    "geography",
+    "job-corpus-revision",
+    "query-revision",
+    "identity-rule"
+  ],
+  "unit": "organizations",
+  "version": "ontology-v1"
+}

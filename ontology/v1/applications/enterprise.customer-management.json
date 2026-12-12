@@ -1,0 +1,8 @@
+{
+  "definition": "Software that manages customer interactions and related organizational records.",
+  "id": "enterprise.customer-management",
+  "kind": "application",
+  "label": "Customer management",
+  "parent": "enterprise",
+  "version": "ontology-v1"
+}

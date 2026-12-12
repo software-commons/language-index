@@ -1,0 +1,8 @@
+{
+  "definition": "Software that approximates or solves mathematical problems numerically.",
+  "id": "scientific-computing.numerical-analysis",
+  "kind": "application",
+  "label": "Numerical analysis",
+  "parent": "scientific-computing",
+  "version": "ontology-v1"
+}

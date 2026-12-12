@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide significant layout under this definition?",
+  "definition": "Whitespace or line placement contributes to grammatical structure beyond separating tokens.",
+  "domain": "lexical",
+  "exclusions": [],
+  "id": "lexical.layout-significance",
+  "kind": "feature",
+  "label": "Significant layout",
+  "planes": [
+    "textual-syntax"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "lexical-context"
+  ],
+  "version": "ontology-v1"
+}

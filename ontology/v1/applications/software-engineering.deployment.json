@@ -1,0 +1,8 @@
+{
+  "definition": "Software that distributes or activates software in target environments.",
+  "id": "software-engineering.deployment",
+  "kind": "application",
+  "label": "Software deployment",
+  "parent": "software-engineering",
+  "version": "ontology-v1"
+}

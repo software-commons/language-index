@@ -1,0 +1,8 @@
+{
+  "definition": "Software that edits or produces audio, video, visual, or interactive media.",
+  "id": "entertainment.media-production",
+  "kind": "application",
+  "label": "Media production",
+  "parent": "entertainment",
+  "version": "ontology-v1"
+}

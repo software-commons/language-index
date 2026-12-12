@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide invariant under this definition?",
+  "definition": "The notation expresses a property required to hold across a defined set of states or transitions.",
+  "domain": "formal",
+  "exclusions": [],
+  "id": "formal.invariant",
+  "kind": "feature",
+  "label": "Invariant",
+  "planes": [
+    "declarative-constraint",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

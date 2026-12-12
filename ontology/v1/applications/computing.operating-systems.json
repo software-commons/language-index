@@ -1,0 +1,7 @@
+{
+  "definition": "Software that manages hardware resources and provides core execution services to other software.",
+  "id": "computing.operating-systems",
+  "kind": "application",
+  "label": "Operating systems",
+  "version": "ontology-v1"
+}

@@ -1,0 +1,20 @@
+{
+  "comparability": "Compare only observations with independently reviewed compatible source frames, methods, classifiers, units, and periods; never infer worldwide prevalence from a bounded corpus.",
+  "counted_object": "Distinct survey respondents who report using the language during the survey's defined active-use period.",
+  "definition": "Distinct survey respondents who report using the language during the survey's defined active-use period.",
+  "denominator": "All respondents who answered the same active-use question in the same survey wave.",
+  "denominator_required": true,
+  "family": "developers",
+  "id": "developers.active-survey-respondents",
+  "kind": "metric",
+  "label": "Active developer survey respondents",
+  "required_scope": [
+    "period",
+    "geography",
+    "survey-revision",
+    "question",
+    "population"
+  ],
+  "unit": "persons",
+  "version": "ontology-v1"
+}

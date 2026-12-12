@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily transmitting audio or video programming.",
+  "id": "media.broadcasting",
+  "kind": "industry",
+  "label": "Broadcasting",
+  "parent": "media",
+  "version": "ontology-v1"
+}

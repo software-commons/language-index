@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide borrowing discipline under this definition?",
+  "definition": "The language permits temporary access to a value or resource under borrowing constraints distinct from ownership transfer.",
+  "domain": "memory",
+  "exclusions": [],
+  "id": "memory.borrowing",
+  "kind": "feature",
+  "label": "Borrowing discipline",
+  "planes": [
+    "runtime-computation"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "implementation-or-profile"
+  ],
+  "version": "ontology-v1"
+}

@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/software-commons/language-index/blob/main/schemas/domain/features-v1.schema.json",
+  "title": "Language Index scoped feature finding v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "subject", "edition", "authority", "feature", "plane", "support", "conditions", "source_refs", "scope", "claim", "limitations"],
+  "properties": {
+    "schema": {"const": "features-v1"},
+    "id": {"$ref": "#/$defs/localId"},
+    "subject": {"$ref": "#/$defs/localId"},
+    "edition": {
+      "oneOf": [{"$ref": "#/$defs/localId"}, {"const": "unversioned"}]
+    },
+    "authority": {"$ref": "#/$defs/authority"},
+    "feature": {"$ref": "#/$defs/term"},
+    "plane": {"$ref": "#/$defs/term"},
+    "support": {"enum": ["native", "conditional", "implementation-extension", "standard-library", "external-ecosystem", "unsupported"]},
+    "conditions": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+    "provider": {"$ref": "#/$defs/provider"},
+    "negative_basis": {"enum": ["explicit-authority", "controlled-observation"]},
+    "continuity": {"$ref": "#/$defs/continuity"},
+    "source_refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/sourceRef"}},
+    "scope": {"$ref": "#/$defs/scope"},
+    "claim": {"$ref": "#/$defs/claimRef"},
+    "limitations": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}}
+  },
+  "allOf": [
+    {"if": {"properties": {"support": {"const": "conditional"}}},
+     "then": {"properties": {"conditions": {"minItems": 1}}}},
+    {"if": {"properties": {"support": {"const": "implementation-extension"}}},
+     "then": {"required": ["provider"], "properties": {"provider": {"$ref": "#/$defs/implementationProvider"}}}},
+    {"if": {"properties": {"support": {"const": "standard-library"}}},
+     "then": {"required": ["provider"], "properties": {"provider": {"$ref": "#/$defs/libraryProvider"}}}},
+    {"if": {"properties": {"support": {"const": "external-ecosystem"}}},
+     "then": {"required": ["provider"], "properties": {"provider": {"$ref": "#/$defs/externalProvider"}}}},
+    {"if": {"properties": {"support": {"const": "unsupported"}}},
+     "then": {"required": ["negative_basis"], "not": {"required": ["provider"]}}},
+    {"if": {"properties": {"support": {"enum": ["native", "conditional"]}}},
+     "then": {"not": {"anyOf": [{"required": ["provider"]}, {"required": ["negative_basis"]}]}}},
+    {"if": {"properties": {"support": {"enum": ["implementation-extension", "standard-library", "external-ecosystem"]}}},
+     "then": {"not": {"required": ["negative_basis"]}}}
+  ],
+  "$defs": {
+    "localId": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "term": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"},
+    "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "sourceRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "id", "revision"],
+      "properties": {
+        "kind": {"const": "source"},
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"},
+        "revision": {"type": "integer", "minimum": 1}
+      }
+    },
+    "claimRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "id", "revision"],
+      "properties": {
+        "kind": {"const": "claim"},
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"},
+        "revision": {"type": "integer", "minimum": 1}
+      }
+    },
+    "authority": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_ref", "document_revision"],
+      "properties": {
+        "source_ref": {"$ref": "#/$defs/sourceRef"},
+        "document_revision": {"$ref": "#/$defs/text"}
+      }
+    },
+    "scope": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"},
+      "additionalProperties": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._+:-]*$"}
+    },
+    "implementationProvider": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "id", "version"],
+      "properties": {
+        "kind": {"const": "implementation"},
+        "id": {"$ref": "#/$defs/localId"},
+        "version": {"$ref": "#/$defs/text"}
+      }
+    },
+    "libraryProvider": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "label", "revision"],
+      "properties": {
+        "kind": {"const": "standard-library"},
+        "label": {"$ref": "#/$defs/text"},
+        "revision": {"$ref": "#/$defs/text"}
+      }
+    },
+    "externalProvider": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "label", "revision", "locator"],
+      "properties": {
+        "kind": {"const": "external-ecosystem"},
+        "label": {"$ref": "#/$defs/text"},
+        "revision": {"$ref": "#/$defs/text"},
+        "locator": {"type": "string", "format": "uri", "pattern": "^https://"}
+      }
+    },
+    "provider": {
+      "oneOf": [
+        {"$ref": "#/$defs/implementationProvider"},
+        {"$ref": "#/$defs/libraryProvider"},
+        {"$ref": "#/$defs/externalProvider"}
+      ]
+    },
+    "continuity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["from", "basis_claim"],
+      "properties": {
+        "from": {"$ref": "#/$defs/localId"},
+        "basis_claim": {"$ref": "#/$defs/claimRef"}
+      }
+    }
+  }
+}

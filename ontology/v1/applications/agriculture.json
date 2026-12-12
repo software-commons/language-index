@@ -1,0 +1,7 @@
+{
+  "definition": "Software that supports crop, livestock, or agricultural resource operations.",
+  "id": "agriculture",
+  "kind": "application",
+  "label": "Agriculture",
+  "version": "ontology-v1"
+}

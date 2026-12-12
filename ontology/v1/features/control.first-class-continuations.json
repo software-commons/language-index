@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide first-class continuations under this definition?",
+  "definition": "Continuation state can be captured or manipulated as a value under language-defined control rules.",
+  "domain": "control",
+  "exclusions": [],
+  "id": "control.first-class-continuations",
+  "kind": "feature",
+  "label": "First-class continuations",
+  "planes": [
+    "executable-expression",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

@@ -1,0 +1,8 @@
+{
+  "definition": "Software that computes summaries, analyses, or visualizations from data.",
+  "id": "data.processing.analytics",
+  "kind": "application",
+  "label": "Data analytics",
+  "parent": "data.processing",
+  "version": "ontology-v1"
+}

@@ -1,0 +1,18 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide workgroup memory under this definition?",
+  "definition": "The language defines memory shared among invocations in a specified execution group.",
+  "domain": "shader",
+  "exclusions": [],
+  "id": "shader.workgroup-memory",
+  "kind": "feature",
+  "label": "Workgroup memory",
+  "planes": [
+    "hardware-signal",
+    "executable-expression"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "pipeline-stage"
+  ],
+  "version": "ontology-v1"
+}

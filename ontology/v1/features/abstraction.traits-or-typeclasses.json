@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide traits or type classes under this definition?",
+  "definition": "A construct groups required operations or laws for types under a defined implementation or resolution rule.",
+  "domain": "abstraction",
+  "exclusions": [],
+  "id": "abstraction.traits-or-typeclasses",
+  "kind": "feature",
+  "label": "Traits or type classes",
+  "planes": [
+    "executable-expression",
+    "compile-time-transform"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

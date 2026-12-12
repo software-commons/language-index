@@ -1,0 +1,18 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide external data schema binding under this definition?",
+  "definition": "The language defines a mapping between its values and an independently specified data schema or representation.",
+  "domain": "interop",
+  "exclusions": [],
+  "id": "interop.external-data-schema",
+  "kind": "feature",
+  "label": "External data schema binding",
+  "planes": [
+    "host-embedded",
+    "runtime-computation"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "target-or-host"
+  ],
+  "version": "ontology-v1"
+}

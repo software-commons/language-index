@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide contracts under this definition?",
+  "definition": "The language defines preconditions, postconditions, or invariants associated with a unit of behavior.",
+  "domain": "correctness",
+  "exclusions": [],
+  "id": "correctness.contracts",
+  "kind": "feature",
+  "label": "Contracts",
+  "planes": [
+    "declarative-constraint",
+    "executable-expression"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

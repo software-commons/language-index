@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide timing constraint under this definition?",
+  "definition": "The notation constrains timing relationships among events, signals, or hardware paths.",
+  "domain": "hardware",
+  "exclusions": [],
+  "id": "hardware.timing-constraint",
+  "kind": "feature",
+  "label": "Timing constraint",
+  "planes": [
+    "hardware-signal"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "synthesis-or-simulation-context"
+  ],
+  "version": "ontology-v1"
+}

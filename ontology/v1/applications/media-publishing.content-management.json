@@ -1,0 +1,8 @@
+{
+  "definition": "Software that stores, organizes, or publishes managed content.",
+  "id": "media-publishing.content-management",
+  "kind": "application",
+  "label": "Content management",
+  "parent": "media-publishing",
+  "version": "ontology-v1"
+}

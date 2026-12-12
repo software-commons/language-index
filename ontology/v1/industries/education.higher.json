@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily providing tertiary education.",
+  "id": "education.higher",
+  "kind": "industry",
+  "label": "Higher education",
+  "parent": "education",
+  "version": "ontology-v1"
+}

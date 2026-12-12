@@ -1,0 +1,19 @@
+{
+  "comparability": "Compare only observations with independently reviewed compatible source frames, methods, classifiers, units, and periods; never infer worldwide prevalence from a bounded corpus.",
+  "counted_object": "Download events reported by a named registry for a defined package set and interval.",
+  "definition": "Download events reported by a named registry for a defined package set and interval.",
+  "denominator": "Registry event coverage for the same package set and interval, when the registry reports it.",
+  "denominator_required": false,
+  "family": "downloads",
+  "id": "downloads.registry-reported",
+  "kind": "metric",
+  "label": "Registry-reported downloads",
+  "required_scope": [
+    "period",
+    "registry-revision",
+    "package-set",
+    "event-rule"
+  ],
+  "unit": "download-events",
+  "version": "ontology-v1"
+}

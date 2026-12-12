@@ -1,0 +1,16 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide structured resource lifetime under this definition?",
+  "definition": "Resource acquisition and release are associated with a delimited construct or lexical scope.",
+  "domain": "resource",
+  "exclusions": [],
+  "id": "resource.structured-lifetime",
+  "kind": "feature",
+  "label": "Structured resource lifetime",
+  "planes": [
+    "runtime-computation"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

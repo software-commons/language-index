@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/software-commons/language-index/blob/main/schemas/domain/relationships-v1.schema.json",
+  "title": "Language Index scoped relationship contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "subject", "kind", "role", "period", "source_refs", "claim", "limitations"],
+  "properties": {
+    "schema": {"const": "relationships-v1"},
+    "id": {"$ref": "#/$defs/localId"},
+    "subject": {"$ref": "#/$defs/localId"},
+    "edition": {"$ref": "#/$defs/localId"},
+    "kind": {"enum": ["commercial-implementation", "commercial-utilization", "documented-application", "ecosystem-support"]},
+    "role": {"$ref": "#/$defs/term"},
+    "period": {"$ref": "#/$defs/period"},
+    "target": {"$ref": "#/$defs/target"},
+    "implementation": {"$ref": "#/$defs/localId"},
+    "application": {"$ref": "#/$defs/term"},
+    "industry": {"$ref": "#/$defs/term"},
+    "commercial_context": {"$ref": "#/$defs/text"},
+    "artifact_version": {"$ref": "#/$defs/text"},
+    "source_refs": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/sourceRef"}
+    },
+    "claim": {"$ref": "#/$defs/claimRef"},
+    "limitations": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"kind": {"const": "commercial-implementation"}}},
+      "then": {
+        "required": ["target", "commercial_context"],
+        "properties": {"role": {"const": "implements-language"}},
+        "not": {"anyOf": [{"required": ["application"]}, {"required": ["industry"]}]}
+      }
+    },
+    {
+      "if": {"properties": {"kind": {"const": "commercial-utilization"}}},
+      "then": {
+        "required": ["target", "commercial_context"],
+        "properties": {
+          "role": {"enum": ["develops-system", "operates-system", "configures-system", "queries-system", "embeds-language", "builds-product", "maintains-system"]}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"kind": {"const": "documented-application"}}},
+      "then": {"required": ["application"], "properties": {"role": {"const": "used-for"}}}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "ecosystem-support"}}},
+      "then": {
+        "required": ["target", "artifact_version"],
+        "properties": {
+          "role": {"enum": ["compiler", "interpreter", "runtime", "library", "framework", "package", "developer-tool", "binding", "platform", "host"]}
+        },
+        "not": {"anyOf": [{"required": ["application"]}, {"required": ["industry"]}]}
+      }
+    }
+  ],
+  "$defs": {
+    "localId": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "term": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"},
+    "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "externalIndex": {"type": "string", "pattern": "^software-commons/[a-z0-9-]+-index$"},
+    "externalId": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"},
+    "period": {
+      "type": "object", "additionalProperties": false,
+      "required": ["start", "end", "precision", "basis"],
+      "properties": {
+        "start": {"type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "end": {"type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "precision": {"enum": ["day", "month", "year"]},
+        "basis": {"enum": ["documented-interval", "documented-point", "source-snapshot"]}
+      },
+      "allOf": [{
+        "if": {"properties": {"basis": {"const": "source-snapshot"}}},
+        "then": {"properties": {"precision": {"const": "day"}}}
+      }]
+    },
+    "sourceRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "id", "revision"],
+      "properties": {
+        "kind": {"const": "source"},
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"},
+        "revision": {"type": "integer", "minimum": 1}
+      }
+    },
+    "claimRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "id", "revision"],
+      "properties": {
+        "kind": {"const": "claim"},
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"},
+        "revision": {"type": "integer", "minimum": 1}
+      }
+    },
+    "qualification": {
+      "type": "object", "additionalProperties": false,
+      "required": ["release", "report_sha256", "source_ref"],
+      "properties": {
+        "release": {"$ref": "#/$defs/text"},
+        "report_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "source_ref": {"$ref": "#/$defs/sourceRef"}
+      }
+    },
+    "provisionalTarget": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "kind", "index", "locator", "label"],
+      "properties": {
+        "status": {"const": "provisional"},
+        "kind": {"enum": ["organization", "product", "system", "artifact", "implementation"]},
+        "index": {"$ref": "#/$defs/externalIndex"},
+        "locator": {"type": "string", "format": "uri", "pattern": "^https://"},
+        "label": {"$ref": "#/$defs/text"}
+      }
+    },
+    "qualifiedTarget": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "kind", "index", "id", "revision", "qualification", "cross_index_claim"],
+      "properties": {
+        "status": {"const": "qualified"},
+        "kind": {"enum": ["organization", "product", "system", "artifact", "implementation"]},
+        "index": {"$ref": "#/$defs/externalIndex"},
+        "id": {"$ref": "#/$defs/externalId"},
+        "revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "qualification": {"$ref": "#/$defs/qualification"},
+        "cross_index_claim": {"$ref": "#/$defs/claimRef"}
+      }
+    },
+    "localTarget": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "kind", "id"],
+      "properties": {
+        "status": {"const": "local"}, "kind": {"const": "implementation"},
+        "id": {"$ref": "#/$defs/localId"}
+      }
+    },
+    "target": {
+      "oneOf": [
+        {"$ref": "#/$defs/provisionalTarget"},
+        {"$ref": "#/$defs/qualifiedTarget"},
+        {"$ref": "#/$defs/localTarget"}
+      ]
+    }
+  }
+}

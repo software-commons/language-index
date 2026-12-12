@@ -1,0 +1,8 @@
+{
+  "definition": "Software that estimates or monitors financial exposures under defined models.",
+  "id": "finance.risk",
+  "kind": "application",
+  "label": "Financial risk analysis",
+  "parent": "finance",
+  "version": "ontology-v1"
+}

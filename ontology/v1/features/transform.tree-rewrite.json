@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide tree rewrite under this definition?",
+  "definition": "A rule replaces or constructs tree nodes based on patterns or transformations over an input tree.",
+  "domain": "transform",
+  "exclusions": [],
+  "id": "transform.tree-rewrite",
+  "kind": "feature",
+  "label": "Tree rewrite",
+  "planes": [
+    "compile-time-transform",
+    "structured-data"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide user-defined operators under this definition?",
+  "definition": "The language permits users to introduce operator tokens or alter their binding behavior within stated limits.",
+  "domain": "syntax",
+  "exclusions": [],
+  "id": "syntax.operator-extensibility",
+  "kind": "feature",
+  "label": "User-defined operators",
+  "planes": [
+    "textual-syntax"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "grammar-context"
+  ],
+  "version": "ontology-v1"
+}

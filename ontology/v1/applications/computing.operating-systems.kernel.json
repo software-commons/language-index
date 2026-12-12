@@ -1,0 +1,8 @@
+{
+  "definition": "Software that implements core operating-system resource and process management.",
+  "id": "computing.operating-systems.kernel",
+  "kind": "application",
+  "label": "System kernels",
+  "parent": "computing.operating-systems",
+  "version": "ontology-v1"
+}

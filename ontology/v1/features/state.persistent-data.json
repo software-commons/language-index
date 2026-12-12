@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide persistent state under this definition?",
+  "definition": "The language defines state that survives a single evaluation, transaction, or process boundary under stated semantics.",
+  "domain": "state",
+  "exclusions": [],
+  "id": "state.persistent-data",
+  "kind": "feature",
+  "label": "Persistent state",
+  "planes": [
+    "state-transition",
+    "runtime-computation"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

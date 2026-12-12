@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide error propagation under this definition?",
+  "definition": "A construct transfers or propagates an exceptional or error result according to defined control rules.",
+  "domain": "control",
+  "exclusions": [],
+  "id": "control.exception-or-error-propagation",
+  "kind": "feature",
+  "label": "Error propagation",
+  "planes": [
+    "executable-expression",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

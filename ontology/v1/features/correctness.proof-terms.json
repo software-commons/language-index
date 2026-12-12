@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide proof terms under this definition?",
+  "definition": "The language represents proofs or derivations as terms checked against propositions or types.",
+  "domain": "correctness",
+  "exclusions": [],
+  "id": "correctness.proof-terms",
+  "kind": "feature",
+  "label": "Proof terms",
+  "planes": [
+    "declarative-constraint",
+    "executable-expression"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

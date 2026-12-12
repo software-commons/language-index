@@ -1,0 +1,18 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide shared memory concurrency under this definition?",
+  "definition": "Concurrent components can access the same mutable memory under stated visibility or synchronization rules.",
+  "domain": "concurrency",
+  "exclusions": [],
+  "id": "concurrency.shared-memory",
+  "kind": "feature",
+  "label": "Shared memory concurrency",
+  "planes": [
+    "runtime-computation",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "execution-profile"
+  ],
+  "version": "ontology-v1"
+}

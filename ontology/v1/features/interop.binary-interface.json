@@ -1,0 +1,18 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide binary interface under this definition?",
+  "definition": "The language or its specified implementation defines binary calling or layout compatibility at a named boundary.",
+  "domain": "interop",
+  "exclusions": [],
+  "id": "interop.binary-interface",
+  "kind": "feature",
+  "label": "Binary interface",
+  "planes": [
+    "host-embedded",
+    "runtime-computation"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "target-or-host"
+  ],
+  "version": "ontology-v1"
+}

@@ -1,0 +1,18 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide vector operations under this definition?",
+  "definition": "The language defines operations over fixed-width vectors as language-level values or expressions.",
+  "domain": "shader",
+  "exclusions": [],
+  "id": "shader.vector-operations",
+  "kind": "feature",
+  "label": "Vector operations",
+  "planes": [
+    "hardware-signal",
+    "executable-expression"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "pipeline-stage"
+  ],
+  "version": "ontology-v1"
+}

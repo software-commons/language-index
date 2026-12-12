@@ -1,0 +1,18 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide capability-based isolation under this definition?",
+  "definition": "Access to a resource is governed by possession of an explicit capability under stated rules.",
+  "domain": "safety",
+  "exclusions": [],
+  "id": "safety.capability-isolation",
+  "kind": "feature",
+  "label": "Capability-based isolation",
+  "planes": [
+    "runtime-computation",
+    "executable-expression"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "safe-fragment-or-configuration"
+  ],
+  "version": "ontology-v1"
+}

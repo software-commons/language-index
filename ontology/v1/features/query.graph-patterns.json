@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide graph patterns under this definition?",
+  "definition": "A query can match node-and-edge structures under a defined graph model.",
+  "domain": "query",
+  "exclusions": [],
+  "id": "query.graph-patterns",
+  "kind": "feature",
+  "label": "Graph patterns",
+  "planes": [
+    "declarative-constraint",
+    "structured-data"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

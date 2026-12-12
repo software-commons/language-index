@@ -1,0 +1,8 @@
+{
+  "definition": "Software that parses, transforms, formats, or renders documents.",
+  "id": "media-publishing.document-processing",
+  "kind": "application",
+  "label": "Document processing",
+  "parent": "media-publishing",
+  "version": "ontology-v1"
+}

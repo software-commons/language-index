@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily researching, producing, or distributing medicines.",
+  "id": "healthcare.pharmaceuticals",
+  "kind": "industry",
+  "label": "Pharmaceuticals",
+  "parent": "healthcare",
+  "version": "ontology-v1"
+}

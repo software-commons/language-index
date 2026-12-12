@@ -1,0 +1,7 @@
+{
+  "definition": "Software that provides foundational compute, storage, virtualization, or runtime services.",
+  "id": "computing.infrastructure",
+  "kind": "application",
+  "label": "Computing infrastructure",
+  "version": "ontology-v1"
+}

@@ -1,0 +1,8 @@
+{
+  "definition": "Software that administers or scores educational evaluations.",
+  "id": "education.assessment",
+  "kind": "application",
+  "label": "Educational assessment",
+  "parent": "education",
+  "version": "ontology-v1"
+}

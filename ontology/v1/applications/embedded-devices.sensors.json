@@ -1,0 +1,8 @@
+{
+  "definition": "Software that reads, processes, or reports measurements from sensors.",
+  "id": "embedded-devices.sensors",
+  "kind": "application",
+  "label": "Sensor systems",
+  "parent": "embedded-devices",
+  "version": "ontology-v1"
+}

@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide inline annotation under this definition?",
+  "definition": "The notation marks a span of text with structural or semantic annotation.",
+  "domain": "markup",
+  "exclusions": [],
+  "id": "markup.inline-annotation",
+  "kind": "feature",
+  "label": "Inline annotation",
+  "planes": [
+    "structured-data",
+    "textual-syntax"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

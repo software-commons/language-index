@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide conditional branch under this definition?",
+  "definition": "A construct selects among alternatives according to a condition or guard.",
+  "domain": "control",
+  "exclusions": [],
+  "id": "control.conditional",
+  "kind": "feature",
+  "label": "Conditional branch",
+  "planes": [
+    "executable-expression",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide exhaustiveness checking under this definition?",
+  "definition": "The language or specified analysis checks that a set of cases covers all values in a stated domain.",
+  "domain": "correctness",
+  "exclusions": [],
+  "id": "correctness.exhaustiveness-checking",
+  "kind": "feature",
+  "label": "Exhaustiveness checking",
+  "planes": [
+    "declarative-constraint",
+    "executable-expression"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

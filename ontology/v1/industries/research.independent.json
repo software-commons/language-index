@@ -1,0 +1,8 @@
+{
+  "definition": "Research organizations not classified as academic institutions.",
+  "id": "research.independent",
+  "kind": "industry",
+  "label": "Independent research",
+  "parent": "research",
+  "version": "ontology-v1"
+}

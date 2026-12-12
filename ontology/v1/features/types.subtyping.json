@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide subtyping under this definition?",
+  "definition": "The type relation permits a value of one type where another type is required under a defined substitution rule.",
+  "domain": "types",
+  "exclusions": [],
+  "id": "types.subtyping",
+  "kind": "feature",
+  "label": "Subtyping",
+  "planes": [
+    "executable-expression",
+    "declarative-constraint"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

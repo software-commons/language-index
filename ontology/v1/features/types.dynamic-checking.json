@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide dynamic type checking under this definition?",
+  "definition": "Type constraints are checked during the governed execution phase for a defined set of operations.",
+  "domain": "types",
+  "exclusions": [],
+  "id": "types.dynamic-checking",
+  "kind": "feature",
+  "label": "Dynamic type checking",
+  "planes": [
+    "executable-expression",
+    "declarative-constraint"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

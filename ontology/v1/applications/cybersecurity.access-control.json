@@ -1,0 +1,8 @@
+{
+  "definition": "Software that decides or enforces whether an actor may use a resource.",
+  "id": "cybersecurity.access-control",
+  "kind": "application",
+  "label": "Access control",
+  "parent": "cybersecurity",
+  "version": "ontology-v1"
+}

@@ -1,0 +1,8 @@
+{
+  "definition": "Software that computes relationships among geographic locations or shapes.",
+  "id": "geospatial.spatial-analysis",
+  "kind": "application",
+  "label": "Spatial analysis",
+  "parent": "geospatial",
+  "version": "ontology-v1"
+}

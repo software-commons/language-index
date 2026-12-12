@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide nominal type identity under this definition?",
+  "definition": "Type compatibility or equality depends on a declared name or identity rather than only structural shape.",
+  "domain": "types",
+  "exclusions": [],
+  "id": "types.nominal-identity",
+  "kind": "feature",
+  "label": "Nominal type identity",
+  "planes": [
+    "executable-expression",
+    "declarative-constraint"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

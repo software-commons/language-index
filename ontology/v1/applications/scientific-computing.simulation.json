@@ -1,0 +1,8 @@
+{
+  "definition": "Software that computes behavior of a scientific model over specified conditions.",
+  "id": "scientific-computing.simulation",
+  "kind": "application",
+  "label": "Scientific simulation",
+  "parent": "scientific-computing",
+  "version": "ontology-v1"
+}

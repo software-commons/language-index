@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide gradual typing boundary under this definition?",
+  "definition": "The type system defines interactions between statically checked and dynamically checked regions or values.",
+  "domain": "types",
+  "exclusions": [],
+  "id": "types.gradual-typing",
+  "kind": "feature",
+  "label": "Gradual typing boundary",
+  "planes": [
+    "executable-expression",
+    "declarative-constraint"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

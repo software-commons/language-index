@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide keyed maps under this definition?",
+  "definition": "The data model associates values with keys under a defined lookup rule.",
+  "domain": "data",
+  "exclusions": [],
+  "id": "data.maps",
+  "kind": "feature",
+  "label": "Keyed maps",
+  "planes": [
+    "structured-data",
+    "executable-expression"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

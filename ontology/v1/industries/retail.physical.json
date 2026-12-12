@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily selling through physical stores.",
+  "id": "retail.physical",
+  "kind": "industry",
+  "label": "Physical retail",
+  "parent": "retail",
+  "version": "ontology-v1"
+}

@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide classes or objects under this definition?",
+  "definition": "The language defines objects with identity, members, or behavior through a class or object model.",
+  "domain": "abstraction",
+  "exclusions": [],
+  "id": "abstraction.classes-or-objects",
+  "kind": "feature",
+  "label": "Classes or objects",
+  "planes": [
+    "executable-expression",
+    "compile-time-transform"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

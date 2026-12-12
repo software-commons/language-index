@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide state machine under this definition?",
+  "definition": "The notation defines states and transitions with a governed transition relation.",
+  "domain": "formal",
+  "exclusions": [],
+  "id": "formal.state-machine",
+  "kind": "feature",
+  "label": "State machine",
+  "planes": [
+    "declarative-constraint",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

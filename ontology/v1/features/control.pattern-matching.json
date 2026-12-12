@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide pattern-directed branch under this definition?",
+  "definition": "A construct selects a branch by matching a value or structure against patterns.",
+  "domain": "control",
+  "exclusions": [],
+  "id": "control.pattern-matching",
+  "kind": "feature",
+  "label": "Pattern-directed branch",
+  "planes": [
+    "executable-expression",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

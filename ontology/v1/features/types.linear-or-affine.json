@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide linear or affine use under this definition?",
+  "definition": "The type or resource rules limit the permitted number of uses of a bound value.",
+  "domain": "types",
+  "exclusions": [],
+  "id": "types.linear-or-affine",
+  "kind": "feature",
+  "label": "Linear or affine use",
+  "planes": [
+    "executable-expression",
+    "declarative-constraint"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide temporal logic under this definition?",
+  "definition": "The notation expresses properties over ordered states or time using defined temporal operators.",
+  "domain": "formal",
+  "exclusions": [],
+  "id": "formal.temporal-logic",
+  "kind": "feature",
+  "label": "Temporal logic",
+  "planes": [
+    "declarative-constraint",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

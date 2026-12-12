@@ -1,0 +1,19 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide macros under this definition?",
+  "definition": "A language-level facility transforms source or syntax representations according to user-defined rules.",
+  "domain": "abstraction",
+  "exclusions": [
+    "A separate external code generator alone does not establish a language-level macro facility."
+  ],
+  "id": "abstraction.macros",
+  "kind": "feature",
+  "label": "Macros",
+  "planes": [
+    "executable-expression",
+    "compile-time-transform"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

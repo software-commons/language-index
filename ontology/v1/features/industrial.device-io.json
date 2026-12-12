@@ -1,0 +1,18 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide device input and output under this definition?",
+  "definition": "The language defines access to named sensors, actuators, or controller input and output points.",
+  "domain": "industrial",
+  "exclusions": [],
+  "id": "industrial.device-io",
+  "kind": "feature",
+  "label": "Device input and output",
+  "planes": [
+    "state-transition",
+    "hardware-signal"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "controller-profile"
+  ],
+  "version": "ontology-v1"
+}

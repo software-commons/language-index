@@ -1,0 +1,8 @@
+{
+  "definition": "Public authorities primarily delivering civilian public functions.",
+  "id": "government.civil",
+  "kind": "industry",
+  "label": "Civil government",
+  "parent": "government",
+  "version": "ontology-v1"
+}

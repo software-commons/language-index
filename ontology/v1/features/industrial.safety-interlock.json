@@ -1,0 +1,18 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide safety interlock under this definition?",
+  "definition": "The language defines conditions that inhibit or permit an industrial action under a stated control model.",
+  "domain": "industrial",
+  "exclusions": [],
+  "id": "industrial.safety-interlock",
+  "kind": "feature",
+  "label": "Safety interlock",
+  "planes": [
+    "state-transition",
+    "hardware-signal"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "controller-profile"
+  ],
+  "version": "ontology-v1"
+}

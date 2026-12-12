@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily designing or managing construction projects.",
+  "id": "construction.engineering",
+  "kind": "industry",
+  "label": "Construction engineering",
+  "parent": "construction",
+  "version": "ontology-v1"
+}

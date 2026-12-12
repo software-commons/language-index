@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide user-defined grammar under this definition?",
+  "definition": "The language permits a program or schema to extend or parameterize parsing rules for its own input.",
+  "domain": "syntax",
+  "exclusions": [],
+  "id": "syntax.user-defined-grammar",
+  "kind": "feature",
+  "label": "User-defined grammar",
+  "planes": [
+    "textual-syntax"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "grammar-context"
+  ],
+  "version": "ontology-v1"
+}

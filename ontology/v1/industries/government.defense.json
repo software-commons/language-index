@@ -1,0 +1,8 @@
+{
+  "definition": "Public authorities primarily responsible for defense operations.",
+  "id": "government.defense",
+  "kind": "industry",
+  "label": "Defense",
+  "parent": "government",
+  "version": "ontology-v1"
+}

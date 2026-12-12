@@ -1,0 +1,8 @@
+{
+  "definition": "Software that identifies potentially harmful activity or artifacts.",
+  "id": "cybersecurity.threat-detection",
+  "kind": "application",
+  "label": "Threat detection",
+  "parent": "cybersecurity",
+  "version": "ontology-v1"
+}

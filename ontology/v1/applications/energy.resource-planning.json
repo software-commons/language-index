@@ -1,0 +1,8 @@
+{
+  "definition": "Software that plans energy generation, storage, or consumption.",
+  "id": "energy.resource-planning",
+  "kind": "application",
+  "label": "Energy resource planning",
+  "parent": "energy",
+  "version": "ontology-v1"
+}

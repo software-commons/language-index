@@ -1,0 +1,8 @@
+{
+  "definition": "Organizations primarily producing or operating road vehicles or related systems.",
+  "id": "transportation.automotive",
+  "kind": "industry",
+  "label": "Automotive",
+  "parent": "transportation",
+  "version": "ontology-v1"
+}

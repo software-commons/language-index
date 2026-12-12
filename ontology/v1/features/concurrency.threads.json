@@ -1,0 +1,18 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide threads under this definition?",
+  "definition": "The execution model provides multiple independently scheduled instruction streams within a defined shared context.",
+  "domain": "concurrency",
+  "exclusions": [],
+  "id": "concurrency.threads",
+  "kind": "feature",
+  "label": "Threads",
+  "planes": [
+    "runtime-computation",
+    "state-transition"
+  ],
+  "scope_requirements": [
+    "subject-revision",
+    "execution-profile"
+  ],
+  "version": "ontology-v1"
+}

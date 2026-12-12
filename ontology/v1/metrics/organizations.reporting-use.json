@@ -1,0 +1,19 @@
+{
+  "comparability": "Compare only observations with independently reviewed compatible source frames, methods, classifiers, units, and periods; never infer worldwide prevalence from a bounded corpus.",
+  "counted_object": "Distinct organizations that report using the language under a stated question or study definition.",
+  "definition": "Distinct organizations that report using the language under a stated question or study definition.",
+  "denominator": "Organizations eligible for the same study question or source frame.",
+  "denominator_required": true,
+  "family": "organizations",
+  "id": "organizations.reporting-use",
+  "kind": "metric",
+  "label": "Organizations reporting use",
+  "required_scope": [
+    "period",
+    "geography",
+    "study-revision",
+    "population"
+  ],
+  "unit": "organizations",
+  "version": "ontology-v1"
+}

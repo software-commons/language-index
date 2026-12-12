@@ -1,0 +1,7 @@
+{
+  "definition": "Organizations primarily cultivating crops, raising livestock, or providing related farm production.",
+  "id": "agriculture",
+  "kind": "industry",
+  "label": "Agriculture",
+  "version": "ontology-v1"
+}

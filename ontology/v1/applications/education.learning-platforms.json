@@ -1,0 +1,8 @@
+{
+  "definition": "Software that delivers or tracks learning activities.",
+  "id": "education.learning-platforms",
+  "kind": "application",
+  "label": "Learning platforms",
+  "parent": "education",
+  "version": "ontology-v1"
+}

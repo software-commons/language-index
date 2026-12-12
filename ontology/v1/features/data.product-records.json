@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide product or record values under this definition?",
+  "definition": "The data model combines named or positional component values into one composite value.",
+  "domain": "data",
+  "exclusions": [],
+  "id": "data.product-records",
+  "kind": "feature",
+  "label": "Product or record values",
+  "planes": [
+    "structured-data",
+    "executable-expression"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}

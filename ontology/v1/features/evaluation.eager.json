@@ -1,0 +1,17 @@
+{
+  "assessment_question": "Does the exact scoped language or edition provide eager evaluation under this definition?",
+  "definition": "A defined class of expressions is evaluated before a containing operation proceeds.",
+  "domain": "evaluation",
+  "exclusions": [],
+  "id": "evaluation.eager",
+  "kind": "feature",
+  "label": "Eager evaluation",
+  "planes": [
+    "executable-expression",
+    "runtime-computation"
+  ],
+  "scope_requirements": [
+    "subject-revision"
+  ],
+  "version": "ontology-v1"
+}
