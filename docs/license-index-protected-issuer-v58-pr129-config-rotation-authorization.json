@@ -1,0 +1,51 @@
+{
+  "kind": "license-index-protected-issuer-v58-pr129-config-rotation-owner-authorization",
+  "issued_on": "2026-12-12",
+  "grantor": "TheCyberLocal",
+  "repository": "software-commons/license-index",
+  "repository_id": 1468281504,
+  "ruleset_id": 27875276,
+  "applies_to": {
+    "pull_request": 129,
+    "phases": ["queue-admission", "queue-merge"],
+    "expiry": "completion-or-closure-of-pr129-or-owner-revocation"
+  },
+  "pinned_route": {
+    "path": "docs/license-index-protected-issuer-v58-pr129-route-authorization.json",
+    "sha256": "0708ca2a7933e06f0455b0a3db38b156be5583e56ce43468355b9a81d978f345",
+    "issuer_installation": "/opt/software-commons-review/direct-v58-license-validation-pr128-queue",
+    "issuer_tools_manifest_sha256": "cd6e6db732affc734753f1f023734cff69eda8dd2fcc29708876e0ea1d198e4d"
+  },
+  "narrow_route_amendment": "For PR129 only, replace the pinned route's fixed-config invocation restriction with the deterministic candidate-specific derivation below. All other conditions, protected controls, code and manifest pins, and no-public-release boundary in the signed route remain in force. This amendment expires on completion or closure of PR129, owner revocation, or any change to the pinned issuer code, tools manifest, or baseline production-config bytes.",
+  "baseline_config": {
+    "path": "/etc/software-commons-review/license-production.json",
+    "sha256": "1f23a63a74d12c836c8bfad4fd0f7a5940ba09afee931f6675fd6018b646eaf9"
+  },
+  "authorized_derivation": {
+    "purpose": "Use the exact installed v58 issuer for PR129 protected App reviews while preserving the pinned general production configuration.",
+    "candidate_config_path_pattern": "/etc/software-commons-review/license-pr129-v58-{phase}-{merge}.json",
+    "candidate_record_path_pattern": "/var/lib/software-commons-review/audit/license/pr129-v58-owner-records/{phase}-{merge}.json",
+    "phase_and_merge_format": "Substitute phase only with queue-admission or queue-merge and merge only with the lowercase 40-hex SHA of the authenticated phase candidate. Reject path aliases, symlinks and overwrite; an occupied exact path is usable only under the verified retry rule below.",
+    "allowed_value_changes_from_baseline": ["authorized_control_merge", "authorized_control_record"],
+    "required_values": {
+      "authorized_control_merge": "The exact GitHub-authenticated test-merge SHA for queue-admission or live merge-group SHA for queue-merge.",
+      "authorized_control_record": "An absolute private issuer-controlled record path whose content binds the same exact candidate identity and the active verified standing owner grant.",
+      "owner_grant_state": "/etc/software-commons-review/authenticated-owner-grant.json"
+    },
+    "all_other_config_values": "Verify the baseline owner_grant_state already equals the fixed path above. Decode with the installed protected records decoder, reject duplicate or unknown keys, preserve every other key and decoded value exactly, and encode the derived object with the installed protected records.encode canonical JSON serializer.",
+    "creation_and_retry": "Create both candidate config and owner record exclusively with O_EXCL and O_NOFOLLOW as regular issuer-owned mode-0600 files under issuer-owned private directories; fsync their bytes and parent directories. Never replace or relink either path. If a retry finds an occupied path for the same phase and merge, reuse it read-only only after independently verifying its exact bytes and SHA-256 against the previously retained immutable pre-use receipt and unchanged live candidate; otherwise stop.",
+    "pre_use_binding": "Before each run, record both derived file paths, exact SHA-256 values, candidate identity, and baseline digest in a private append-only receipt. Independently compare all decoded config values and canonical bytes with the baseline plus only the two authorized substitutions and compare the owner record with candidate_identity(binding). Recheck both files' identity, owner, mode and exact bytes/hashes immediately before issuer invocation and after it returns; protect them from mutation throughout issuer consumption.",
+    "baseline_file": "Must remain byte-identical and must not be replaced."
+  },
+  "conditions": [
+    "Verify this exact decision as an owner-authenticated, validly signed GitHub web-flow commit and verify the pinned PR129 route, installed issuer manifest, and baseline config bytes before any candidate config is used.",
+    "For queue-admission, invoke --queue-admission with the authenticated exact test merge. For queue-merge, invoke --queue-run RUN_ID with the authenticated live merge-group commit. This amendment confers no new authority for pull-inspection; any separate ordinary admission or inspection obligation in the prior route remains in force under its existing authorization.",
+    "For each phase, independently capture the live repository, PR number, base, head, exact test merge or merge-group commit, protected paths, diff SHA-256, selected-evidence SHA-256, required CI, and current ruleset. Reject a stale or changed candidate, and recheck after any live ref change.",
+    "Derive a separate private protected candidate config with only the two listed substitutions, retain its exact bytes and SHA-256 in a private pre-use operator receipt, and independently review its byte and decoded-value diff against the baseline and this authorization. Keep the general production config unchanged.",
+    "Construct a private exact candidate owner record under the standing grant. Require equality with review_authorization.candidate_identity(binding), including repository, repository ID, PR, phase, head, base, merge, diff SHA-256, selected-evidence SHA-256, and sorted protected paths. Verify the active owner grant's web-flow signature and bytes, and require the v58 issuer's built-in authorization validator to accept that exact record and grant state.",
+    "Before each protected App check, complete an approving no-App rehearsal on the exact phase candidate with the pinned unprivileged reviewer and retain its immutable audit, complete exact-head history archive, receipt, elapsed time, and resource measurements.",
+    "Stream only a repository-scoped short-lived GitHub App token from the installed credential helper directly to the issuer. Do not expose it to the reviewer or save it in candidate records.",
+    "Apply this authorization to PR129 ordinary admission and live merge-group review only. It does not approve the PR, alter issuer code, authorize another pull request, weaken SCES or SCIRS, or authorize a public release."
+  ],
+  "authorization_statement": "I authorize the protected operator to derive and use candidate-specific v58 issuer configurations for software-commons/license-index PR129 only, under the exact two-field rotation and all verification conditions above, while preserving the pinned general production configuration."
+}
