@@ -83,10 +83,12 @@ jobs:
           python -I -B tools/index.py --policy "$SCES_POLICY_ROOT" validate "${args[@]}"
       - name: Validate v1 ontology and research contracts
         working-directory: index
+        env:
+          SCES_POLICY_ROOT: ${{ github.workspace }}/policy
         run: |
           set -eu
           python -I -B tools/ontology.py validate
           python -I -B tools/obligations.py validate
           python -I -B tools/features.py validate
-          python -I -B tools/observations.py validate
+          python -I -B tools/observations.py --policy "$SCES_POLICY_ROOT" validate
           python -I -B tools/relationships.py validate
