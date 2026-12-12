@@ -20,7 +20,7 @@ PUBLICATION_SHA256 = "afd3972d353739c1372e71528f611d05afc4e395cda6d64671f2b361f3
 WOLFRAM_KEY = "entity:2fc7c71b65225a768105274ff37d5933:profile:identity"
 # Frozen at the qualification's source commit, 7b067f2c5b20c9e2c9a7b9bda686b3e1de6656e3.
 # Each manifest hashes sorted [relative path, full-file SHA-256] pairs.
-SOURCE_RECORDS_SHA256 = "76463f2ecd9a7c7d15de5664cc6f9b94c71d39d33c12961708696adfbdf6bfa2"
+SOURCE_RECORDS_SHA256 = "30179a5d4c028fb4361a98d3a7810aa7929249be7b0d34f41ec0e3f2d9ad418d"
 ENTITY_RECORDS_SHA256 = "5157f5630a0ac94d43826e9df389f20ccb34b6ad3f036e66ffd7864fdd793e05"
 CHECKS = {"applicability", "authenticity", "contradiction", "integrity", "interpretation", "relevance"}
 APPROVED_REVIEWS = {
@@ -32,6 +32,7 @@ APPROVED_REVIEWS = {
     "research/reviews/identity-obligation-batch2-review-2026-12-12.md": ("ad840f019e32dcf049dc4e7936a0e408ec8b00f433b5da1522d54382165fb3f9", "codex-collaboration-task:/root/industrial_census_review"),
     "research/reviews/identity-obligation-batch3-review-2026-12-12.md": ("bcdb559602bd701629751cf272317ebbf3c9722b4fd763ceddbb3d6bb29d0c41", "codex-collaboration-task:/root/industrial_census_review"),
     "research/reviews/identity-obligation-remainder-review-2026-12-12.md": ("4d8a262af8647bb7c01182cc03d9e3fcefb53c40314b92ae3e30f072bb855a3e", "codex-collaboration-task:/root/industrial_census_review"),
+    "research/reviews/wolfram-v143-reacquisition-review-2026-12-12.md": ("d4094392a1496bab1b0e8829102a1b018d1c2613f837c1287d0784ae58cb6b68", "codex-collaboration-task:/root/industrial_census_review"),
 }
 
 
@@ -200,6 +201,10 @@ for path in sorted((ROOT / "research/obligations/v1").glob("*/*.json")):
     review_text = review_bytes.decode("utf-8")
     require(entity_id in review_text and ref["id"] in review_text and
             "profile:identity" in review_text and "2026-12-12" in review_text, key)
+    if key == WOLFRAM_KEY:
+        require(mapping_review["artifact"] ==
+                "research/reviews/wolfram-v143-reacquisition-review-2026-12-12.md" and
+                "Verdict: CLEAR the narrow" in review_text, key)
     checked.append(key)
 
 expected = {}
@@ -215,11 +220,11 @@ for path in sorted((ROOT / "registry/entities").glob("*/*.json")):
 identity_refs = [(ref["id"], ref["revision"]) for ref in expected.values()]
 require(len(expected) == 53 and len(identity_refs) == len(set(identity_refs)), "identity population")
 open_keys = set(expected) - set(checked)
-require(open_keys == {WOLFRAM_KEY} and set(checked) == set(expected) - {WOLFRAM_KEY},
+require(not open_keys and set(checked) == set(expected),
         "frozen identity cohort membership")
 require(len(entity_records) == 53 and manifest_sha256(entity_records) == ENTITY_RECORDS_SHA256,
         "entity records differ from frozen source commit")
-require(len(source_records) == 50 and manifest_sha256(source_records) == SOURCE_RECORDS_SHA256,
+require(len(source_records) == 51 and manifest_sha256(source_records) == SOURCE_RECORDS_SHA256,
         "selected source records differ from frozen source commit")
 print(json.dumps({"validated_identity_obligations": len(checked),
                   "open_identity_keys": sorted(open_keys),
