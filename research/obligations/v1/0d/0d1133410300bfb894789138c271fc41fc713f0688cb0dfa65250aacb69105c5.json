@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:bec8f9b6142642689d6d1d4f426f2328:profile:identity",
+  "status": "established",
+  "summary": "The St Andrews Napier88 Reference Manual distinguishes its language from the persistent environment and machine. This establishes the selected Napier88 language identity at the 2.2.1 manual release, without absorbing the system components or current lifecycle.",
+  "claims": [
+    {
+      "id": "napier88-language-identity",
+      "kind": "claim",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a20696-f359-7191-8126-8be227a898d7:01a206e5-cdeb-7970-8463-80d4e4e19046",
+      "date": "2026-11-23",
+      "locator": "https://archive.cs.st-andrews.ac.uk/papers/download/MBC%2B96b.pdf",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification archival-followup-research-napier88-language-identity-r1 directly inspected Napier88 Reference Manual, Release 2.2.1 at this locator, matching source SHA-256 778631b095108de6eed7f2e0aaa3aebe45f309978e3483acf96b98db7536f407 and the exact selected identity claim. The trace retains its acquisition receipt; the later SCES independent review is archival-followup-independent-review-napier88-language-identity-r1.",
+      "artifact": "sces/artifacts/archive-followup-research.jsonl",
+      "artifact_sha256": "1d678a2a5d90516fc3bb24ef6002646b540588246ae38d8c8f03a1b5133dcdcd"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/industrial_census_review",
+    "date": "2026-12-12",
+    "assessment": "The independent December obligation-v1 review checked this exact entity:bec8f9b6142642689d6d1d4f426f2328:profile:identity key, selected claim and frozen entity, source and two phase receipts, and the source-specific boundary recorded for Napier88. It cleared only the narrow identity mapping. The original claim's distinct SCES independent review is archival-followup-independent-review-napier88-language-identity-r1 with retained trace sces/artifacts/archive-followup-review.jsonl; this mapping review makes no new SCES acquisition or disposition claim.",
+    "artifact": "research/reviews/identity-obligation-batch2-review-2026-12-12.md",
+    "artifact_sha256": "ad840f019e32dcf049dc4e7936a0e408ec8b00f433b5da1522d54382165fb3f9"
+  },
+  "reconsider_on": [
+    "A material correction to Napier88 Reference Manual, Release 2.2.1 changes the cited Napier88 identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes this exact assessed scope."
+  ]
+}

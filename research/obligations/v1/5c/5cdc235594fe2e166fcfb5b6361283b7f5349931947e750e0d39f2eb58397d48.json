@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:3f8ce68fb2a8483f85da6c18a0b40526:profile:identity",
+  "status": "established",
+  "summary": "The IBM V6R1 ILE RPG Reference identifies RPG IV as a programming language in the ILE RPG compiler context. This establishes the selected RPG IV language identity at that documentation edition, without equating it with a compiler, RPG III, or current platform support.",
+  "claims": [
+    {
+      "id": "rpg-iv-language-identity",
+      "kind": "claim",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a20696-f359-7191-8126-8be227a898d7:01a206e5-cdeb-7970-8463-80d4e4e19046",
+      "date": "2026-11-23",
+      "locator": "https://public.dhe.ibm.com/systems/power/docs/systemi/v6r1/en_US/sc092508.pdf",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification archival-followup-research-rpg-iv-language-identity-r1 directly inspected WebSphere Development Studio: ILE RPG Language Reference, SC09-2508-07 at this locator, matching source SHA-256 dbaa18400cff7bedf2f772d6ac30f5f56413d7b42fa82e593acc882b8ab65912 and the exact selected identity claim. The trace retains its acquisition receipt; the later SCES independent review is archival-followup-independent-review-rpg-iv-language-identity-r1.",
+      "artifact": "sces/artifacts/archive-followup-research.jsonl",
+      "artifact_sha256": "1d678a2a5d90516fc3bb24ef6002646b540588246ae38d8c8f03a1b5133dcdcd"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/industrial_census_review",
+    "date": "2026-12-12",
+    "assessment": "The independent December obligation-v1 review checked this exact entity:3f8ce68fb2a8483f85da6c18a0b40526:profile:identity key, selected claim and frozen entity, source and two phase receipts, and the source-specific boundary recorded for RPG IV. It cleared only the narrow identity mapping. The original claim's distinct SCES independent review is archival-followup-independent-review-rpg-iv-language-identity-r1 with retained trace sces/artifacts/archive-followup-review.jsonl; this mapping review makes no new SCES acquisition or disposition claim.",
+    "artifact": "research/reviews/identity-obligation-batch2-review-2026-12-12.md",
+    "artifact_sha256": "ad840f019e32dcf049dc4e7936a0e408ec8b00f433b5da1522d54382165fb3f9"
+  },
+  "reconsider_on": [
+    "A material correction to WebSphere Development Studio: ILE RPG Language Reference, SC09-2508-07 changes the cited RPG IV identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes this exact assessed scope."
+  ]
+}

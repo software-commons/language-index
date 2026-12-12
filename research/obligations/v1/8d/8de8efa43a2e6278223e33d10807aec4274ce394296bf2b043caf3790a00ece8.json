@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:7e188c65bd0d4714be545f1028dae473:profile:identity",
+  "status": "established",
+  "summary": "Snyder's 1990 technical report explicitly identifies SETL2 as a programming language evolved from SETL. This establishes the selected SETL2 language identity, separately from the report artifact, C implementations, and unassessed compatibility.",
+  "claims": [
+    {
+      "id": "snyder-tr490-setl2-language-identity",
+      "kind": "claim",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a2075c-0c2e-7de0-b348-b7decb5fca51:01a2075c-0d6d-7bd3-a93f-e6b97534acfe",
+      "date": "2026-11-23",
+      "locator": "https://softwarepreservation.computerhistory.org/SETL/setl2/Snyder-SETL2_Programming_Language-1990.pdf",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification historical-setl-goal-research-snyder-tr490-setl2-language-identity-r1 directly inspected The SETL2 Programming Language at this locator, matching source SHA-256 94abc989ed6667c2684648ec15048bcf368ae8d9bbffd8948167424afc288372 and the exact selected identity claim. The trace retains its acquisition receipt; the later SCES independent review is historical-setl-goal-independent-review-snyder-tr490-setl2-language-identity-r1.",
+      "artifact": "sces/artifacts/historical-setl-goal-research.jsonl",
+      "artifact_sha256": "df478c440c96852dba3e6d3cb965edad68d00dcecce158112bf3e68029ee0c78"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/industrial_census_review",
+    "date": "2026-12-12",
+    "assessment": "The independent December obligation-v1 review checked this exact entity:7e188c65bd0d4714be545f1028dae473:profile:identity key, selected claim and frozen entity, source and two phase receipts, and the source-specific boundary recorded for SETL2. It cleared only the narrow identity mapping. The original claim's distinct SCES independent review is historical-setl-goal-independent-review-snyder-tr490-setl2-language-identity-r1 with retained trace sces/artifacts/historical-setl-goal-review.jsonl; this mapping review makes no new SCES acquisition or disposition claim.",
+    "artifact": "research/reviews/identity-obligation-batch2-review-2026-12-12.md",
+    "artifact_sha256": "ad840f019e32dcf049dc4e7936a0e408ec8b00f433b5da1522d54382165fb3f9"
+  },
+  "reconsider_on": [
+    "A material correction to The SETL2 Programming Language changes the cited SETL2 identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes this exact assessed scope."
+  ]
+}

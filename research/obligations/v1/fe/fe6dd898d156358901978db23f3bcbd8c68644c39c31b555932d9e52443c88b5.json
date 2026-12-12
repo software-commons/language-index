@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:17bcd658dd4749d0bf8713d895ce9164:profile:identity",
+  "status": "established",
+  "summary": "The York YCS 257 authors' abstract names ISETL an imperative language and distinguishes the ISETL-LINDA extension. This establishes the selected ISETL language identity, separately from an interactive implementation and any SETL ancestry claim.",
+  "claims": [
+    {
+      "id": "york-ycs257-isetl-language-identity",
+      "kind": "claim",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a2075c-0c2e-7de0-b348-b7decb5fca51:01a2075c-0d6d-7bd3-a93f-e6b97534acfe",
+      "date": "2026-11-23",
+      "locator": "https://www.cs.york.ac.uk/linda/pubs.html",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification historical-setl-goal-research-york-ycs257-isetl-language-identity-r1 directly inspected The York Linda Team Publications, YCS 257 authors' abstract at this locator, matching source SHA-256 584828d61a9744a571c12df1467e1fb72e2987b63ef60fe01d95911c908a9c81 and the exact selected identity claim. The trace retains its acquisition receipt; the later SCES independent review is historical-setl-goal-independent-review-york-ycs257-isetl-language-identity-r1.",
+      "artifact": "sces/artifacts/historical-setl-goal-research.jsonl",
+      "artifact_sha256": "df478c440c96852dba3e6d3cb965edad68d00dcecce158112bf3e68029ee0c78"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/industrial_census_review",
+    "date": "2026-12-12",
+    "assessment": "The independent December obligation-v1 review checked this exact entity:17bcd658dd4749d0bf8713d895ce9164:profile:identity key, selected claim and frozen entity, source and two phase receipts, and the source-specific boundary recorded for ISETL. It cleared only the narrow identity mapping. The original claim's distinct SCES independent review is historical-setl-goal-independent-review-york-ycs257-isetl-language-identity-r1 with retained trace sces/artifacts/historical-setl-goal-review.jsonl; this mapping review makes no new SCES acquisition or disposition claim.",
+    "artifact": "research/reviews/identity-obligation-batch2-review-2026-12-12.md",
+    "artifact_sha256": "ad840f019e32dcf049dc4e7936a0e408ec8b00f433b5da1522d54382165fb3f9"
+  },
+  "reconsider_on": [
+    "A material correction to The York Linda Team Publications, YCS 257 authors' abstract changes the cited ISETL identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes this exact assessed scope."
+  ]
+}
