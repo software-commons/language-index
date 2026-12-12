@@ -210,6 +210,41 @@ class ObligationTests(unittest.TestCase):
         with self.assertRaisesRegex(ObligationError, "maps to obligation"):
             self.ledger().validate_assessment(row)
 
+    def test_profile_predicate_must_match_question(self):
+        history = f"entity:{LANGUAGE_ID}:profile:history"
+        self.claim(predicate="documented-application",
+                   scope={"dimension": "history", "application": "finance"})
+        with self.assertRaisesRegex(ObligationError, "maps to obligation"):
+            self.ledger().validate_assessment(self.assessment(key=history))
+        self.claim(predicate="language-history", scope={"dimension": "history"})
+        self.assertTrue(self.ledger().validate_assessment(self.assessment(key=history)))
+
+        commercial = f"entity:{LANGUAGE_ID}:profile:commercial-implementation"
+        scope = {"dimension": "commercial_implementation"}
+        self.claim(predicate="commercial-utilization", scope=scope)
+        with self.assertRaisesRegex(ObligationError, "maps to obligation"):
+            self.ledger().validate_assessment(self.assessment(key=commercial))
+        self.claim(predicate="commercial-implementation", scope=scope)
+        self.assertTrue(self.ledger().validate_assessment(self.assessment(key=commercial)))
+
+    def test_profile_rejects_broad_predicates_without_typed_target(self):
+        cases = (
+            ("implementations", "identity-boundary", "implementation-behavior"),
+            ("lineage", "identity-boundary", "language-history"),
+            ("licensing", "cross-index-relationship", "language-history"),
+            ("governance", "identity-boundary", "language-history"),
+            ("adoption", "language-history", "empirical-observation"),
+        )
+        for dimension, unrelated, relevant in cases:
+            with self.subTest(dimension=dimension):
+                key = f"entity:{LANGUAGE_ID}:profile:{dimension}"
+                scope = {"dimension": scope_token(dimension)}
+                self.claim(predicate=unrelated, scope=scope)
+                with self.assertRaisesRegex(ObligationError, "maps to obligation"):
+                    self.ledger().validate_assessment(self.assessment(key=key))
+                self.claim(predicate=relevant, scope=scope)
+                self.assertTrue(self.ledger().validate_assessment(self.assessment(key=key)))
+
     def test_hyphenated_ids_use_reversible_sces_scope_tokens(self):
         self.ontology.terms["features"]["feature-two"] = {
             "planes": ["implementation-extension"]}

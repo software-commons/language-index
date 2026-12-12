@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://software-commons.github.io/language-index/schemas/domain/atlas-definitions-v1.schema.json",
+  "title": "Selected Atlas interpretation definitions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "release", "source_commit", "ontology_version", "metrics", "applications", "industries", "methods"],
+  "properties": {
+    "schema": {"const": "atlas-definitions-v1"},
+    "release": {"type": "string", "minLength": 1},
+    "source_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "ontology_version": {"const": "ontology-v1"},
+    "metrics": {"type": "array", "items": {"$ref": "#/$defs/term"}},
+    "applications": {"type": "array", "items": {"$ref": "#/$defs/term"}},
+    "industries": {"type": "array", "items": {"$ref": "#/$defs/term"}},
+    "methods": {"type": "array", "items": {"$ref": "#/$defs/method"}}
+  },
+  "$defs": {
+    "term": {
+      "type": "object",
+      "required": ["id", "kind", "version", "definition"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["metric", "application", "industry"]},
+        "version": {"const": "ontology-v1"},
+        "definition": {"type": "string", "minLength": 1},
+        "parent": {"type": "string", "minLength": 1}
+      }
+    },
+    "method": {
+      "type": "object",
+      "required": ["id", "revision", "algorithm", "population", "source_refs"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "revision": {"type": "integer", "minimum": 1},
+        "algorithm": {"type": "string", "minLength": 1},
+        "population": {"type": "string", "minLength": 1},
+        "source_refs": {"type": "array"}
+      }
+    }
+  }
+}

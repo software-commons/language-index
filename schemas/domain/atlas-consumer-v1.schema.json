@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://software-commons.github.io/language-index/schemas/domain/atlas-consumer-v1.schema.json",
+  "title": "Offline Software Atlas consumer manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "release", "dataset_version", "source_commit", "artifacts"],
+  "properties": {
+    "schema": {"const": "atlas-consumer-v1"},
+    "release": {"type": "string", "minLength": 1},
+    "dataset_version": {"type": "string", "pattern": "^(?:0|[1-9][0-9]*)[.](?:0|[1-9][0-9]*)[.](?:0|[1-9][0-9]*)(?:-[0-9a-z-]+(?:[.][0-9a-z-]+)*)?$"},
+    "source_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["registry", "features", "observations", "relationships", "coverage", "evidence", "definitions"],
+      "properties": {
+        "registry": {"$ref": "#/$defs/asset"},
+        "features": {"$ref": "#/$defs/asset"},
+        "observations": {"$ref": "#/$defs/asset"},
+        "relationships": {"$ref": "#/$defs/asset"},
+        "coverage": {"$ref": "#/$defs/asset"},
+        "evidence": {"$ref": "#/$defs/asset"},
+        "definitions": {"$ref": "#/$defs/asset"}
+      }
+    }
+  },
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*[.]json$"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}
