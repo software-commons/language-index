@@ -55,6 +55,37 @@ PROFILE_BY_KIND = {
     "family": FAMILY_PROFILES,
     "implementation": IMPLEMENTATION_PROFILES,
 }
+# A profile is a question about a specific kind of fact, not a free-form
+# `scope.dimension` label that any otherwise supported claim can borrow.
+# This structural table does not establish the fact or replace SCES review.
+PROFILE_PREDICATES = {
+    "identity": {"identity-boundary"},
+    "classification": {"identity-boundary"},
+    "origin": {"language-history"},
+    "creators": {"language-history"},
+    "originating-organizations": {"language-history"},
+    "historical-motivation": {"language-history", "language-design"},
+    "history": {"language-history"},
+    "edition-evolution": {"language-history"},
+    "design-philosophy": {"language-design"},
+    "semantics": {"normative-semantics", "implementation-behavior"},
+    "paradigms": {"language-design"},
+    "computational-model": {"language-design", "normative-semantics"},
+    "implementations": {"implementation-behavior", "commercial-implementation"},
+    "platforms": {"implementation-behavior"},
+    "practical-use": {"documented-application", "commercial-utilization"},
+    "commercial-implementation": {"commercial-implementation"},
+    "commercial-utilization": {"commercial-utilization"},
+    "adoption": {"empirical-observation"},
+    "ecosystem": {"ecosystem-support"},
+    "interoperability": {"compatibility", "cross-index-relationship"},
+    "governance": {"language-history"},
+    "licensing": {"language-history"},
+    "lifecycle": {"language-history", "implementation-behavior"},
+    "lineage": {"language-history"},
+}
+if set(PROFILE_PREDICATES) != set().union(*PROFILE_BY_KIND.values()):
+    raise RuntimeError("Every profile needs an explicit predicate contract")
 LEGACY_PREDICATE_HINTS = {
     "language-history": "history",
     "language-design": "design-philosophy",
@@ -253,7 +284,8 @@ class Ledger:
         if family == "profile":
             if parts[3] == "identity":
                 return predicate == "identity-boundary"
-            return scope.get("dimension") == scope_token(parts[3])
+            return (predicate in PROFILE_PREDICATES[parts[3]] and
+                    scope.get("dimension") == scope_token(parts[3]))
         return True
 
     def validate_assessment(self, row, path=None):

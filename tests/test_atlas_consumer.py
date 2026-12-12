@@ -347,6 +347,37 @@ class AtlasConsumerTests(unittest.TestCase):
             with self.assertRaisesRegex(ConsumerError, "open research obligations"):
                 Package(path, digest)
 
+    def test_final_v1_stays_closed_without_temporal_research_contract(self):
+        for version in ("1.0.0", "1.0.1"):
+            for spoofed in (False, True):
+                with self.subTest(version=version, spoofed=spoofed), TemporaryDirectory() as folder:
+                    assets = fixtures()
+                    assets["registry"]["release"]["dataset_version"] = version
+                    assets["coverage"]["statuses"] = {"established": 3}
+                    assets["coverage"]["by_family"] = {"candidate": {"established": 3}}
+                    assets["coverage"]["explicit_assessments"] = 3
+                    assets["coverage"]["explicit_assessments_with_all_claims_in_active_selection"] = 3
+                    if spoofed:
+                        assets["coverage"]["temporal_research_window"] = {
+                            "status": "independently-reviewed"}
+                    path, digest = write_package(Path(folder), assets, dataset_version=version)
+                    with self.assertRaisesRegex(ConsumerError, "temporal research-window"):
+                        Package(path, digest)
+
+    def test_noncanonical_dataset_versions_cannot_bypass_final_guard(self):
+        for version in ("01.0.0", "1.00.0", "1.0.00", "1.0.0-01"):
+            with self.subTest(version=version), TemporaryDirectory() as folder:
+                assets = fixtures()
+                assets["registry"]["release"]["dataset_version"] = version
+                assets["coverage"]["statuses"] = {"established": 3}
+                assets["coverage"]["by_family"] = {"candidate": {"established": 3}}
+                assets["coverage"]["explicit_assessments"] = 3
+                assets["coverage"]["explicit_assessments_with_all_claims_in_active_selection"] = 3
+                path, digest = write_package(Path(folder), assets, dataset_version=version)
+                with self.assertRaisesRegex(ConsumerError,
+                                            "Invalid manifest|Invalid canonical dataset version"):
+                    Package(path, digest)
+
     def test_negative_coverage_count_is_invalid(self):
         with TemporaryDirectory() as folder:
             assets = fixtures()

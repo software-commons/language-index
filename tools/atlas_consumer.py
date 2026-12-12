@@ -19,6 +19,9 @@ SCHEMA = "atlas-consumer-v1"
 ASSETS = ("registry", "features", "observations", "relationships", "coverage", "evidence",
           "definitions")
 SHA256 = re.compile(r"[0-9a-f]{64}")
+DATASET_VERSION = re.compile(
+    r"(?P<major>0|[1-9][0-9]*)[.](?:0|[1-9][0-9]*)[.]"
+    r"(?:0|[1-9][0-9]*)(?:-(?P<prerelease>[0-9a-z-]+(?:[.][0-9a-z-]+)*))?")
 RECORD_KINDS = {"source", "claim", "dependency", "verification", "disposition", "conflict"}
 
 
@@ -75,6 +78,16 @@ def _date(value):
     return date.fromisoformat(value)
 
 
+def parse_dataset_version(value):
+    match = DATASET_VERSION.fullmatch(value)
+    require(match is not None, "Invalid canonical dataset version")
+    prerelease = match.group("prerelease")
+    require(prerelease is None or all(
+        not (part.isdigit() and len(part) > 1 and part.startswith("0"))
+        for part in prerelease.split(".")), "Invalid canonical dataset version")
+    return int(match.group("major")), prerelease
+
+
 class Package:
     def __init__(self, manifest_path, expected_sha256):
         self.path = Path(manifest_path).absolute()
@@ -91,6 +104,8 @@ class Package:
         errors = sorted(Draft202012Validator(schema).iter_errors(self.manifest),
                         key=lambda error: str(error.json_path))
         require(not errors, f"Invalid manifest: {errors[0].json_path}: {errors[0].message}" if errors else "")
+        self.version_major, self.version_prerelease = parse_dataset_version(
+            self.manifest["dataset_version"])
         self.assets = {}
         for name in ASSETS:
             descriptor = self.manifest["artifacts"][name]
@@ -214,14 +229,21 @@ class Package:
         require({name: count for name, count in aggregated.items() if count} ==
                 {name: count for name, count in statuses.items() if count},
                 "Research family coverage differs from status totals")
-        version = self.manifest["dataset_version"]
-        if version.startswith("1.") and "-" not in version:
+        if self.version_major == 1 and self.version_prerelease is None:
             require(all(coverage["statuses"].get(state, 0) == 0 for state in
                         ("unperformed", "legacy-work", "investigating")) and
                     explicit == expected and
                     selected_assessments ==
                     statuses.get("established", 0) + statuses.get("inapplicable", 0),
                     "A final v1 package cannot contain open research obligations")
+            # The structural ledger has one metric key per entity/term. It has
+            # no declared research cutoff or source/period inventory, so even
+            # terminal counts cannot prove earliest-to-cutoff historical work.
+            # No payload field can safely waive this until a frozen, separately
+            # reviewed temporal-coverage contract and validator exist.
+            raise ConsumerError(
+                "A final v1 package requires an independently reviewed temporal "
+                "research-window and source-frame inventory; that contract is pending")
         evidence = self.assets["evidence"]
         require(type(evidence) is dict and evidence.get("schema") == "sces-evidence-catalog-v1" and
                 evidence.get("release") == release and evidence.get("source_commit") == commit and
