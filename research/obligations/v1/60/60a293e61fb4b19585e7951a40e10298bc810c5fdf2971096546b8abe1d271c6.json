@@ -1,0 +1,31 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:fa7ef34c99ea49b697b43076d17ca783:profile:identity",
+  "status": "established",
+  "summary": "For the exact Python entity, the pinned Python 3.13.0 Language Reference identifies Python as the language it describes and CPython as an implementation. This establishes the catalog's language identity boundary at that source edition. The entity's active state is a catalog classification and does not assert upstream support or maintenance status.",
+  "claims": [
+    {"kind": "claim", "id": "python-313-language-identity", "revision": 2}
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a20696-f359-7191-8126-8be227a898d7:01a206bb-7bdb-7b40-bd60-eba2a02bb9b9",
+      "date": "2026-11-23",
+      "locator": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/reference/introduction.rst",
+      "outcome": "inspected",
+      "note": "The direct-inspection receipt records acquisition of the pinned official introduction with source SHA-256 41aa1f7bcef53ac043e336112a6bb44ec17e99aa1bb77dbb0830a946965f9295. SCES research verification python-pilot-research-python-313-language-identity-r2--1 assesses its language and implementation passages and the index-state boundary against exact claim revision 2.",
+      "artifact": "sces/artifacts/python-corrected-research.jsonl",
+      "artifact_sha256": "de6b6663b1e51751dbaa8d53f8aaded2c3d97214a76f54285c44cf679b70d967"
+    }
+  ],
+  "review": {
+    "execution": "codex-rollout:01a206b4-268d-7d40-af53-ef24e6b5e199:01a206bc-faff-7c63-8839-e75fc2575841",
+    "date": "2026-11-23",
+    "assessment": "SCES independent-review verification python-pilot-review-python-313-language-identity-r2--1 independently reacquired the exact introduction, matched its source digest, and checked the frozen claim bytes. It examined the introduction's Python and alternate-implementation passages and challenged whether the repository context narrowed the subject to CPython or whether active meant upstream maintenance. The reviewer supported the language identity claim with those boundaries; the current disposition python-pilot-python-313-language-identity-r2--1 records supported and independently-reviewed.",
+    "artifact": "sces/artifacts/python-corrected-review.jsonl",
+    "artifact_sha256": "44cdb4e694058752f58358e4c95c0db277b096a524cd843795ebfefbaa13a2c3"
+  },
+  "reconsider_on": [
+    "A controlling correction to the pinned Python 3.13.0 reference changes the language or implementation boundary.",
+    "Material counterevidence or a change to the entity, claim, source edition, or SCES disposition changes the exact assessed scope."
+  ]
+}
