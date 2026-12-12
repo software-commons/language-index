@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/software-commons/language-index/blob/main/schemas/domain/scoped-coverage-v1.schema.json",
+  "title": "Language Index scoped research coverage v1",
+  "description": "Inventory shape only. Validation does not establish scientific completeness or authorize final 1.x publication.",
+  "oneOf": [
+    {"$ref": "#/$defs/inventory"},
+    {"$ref": "#/$defs/frame"},
+    {"$ref": "#/$defs/partition"}
+  ],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "slug": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"},
+    "hex": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "date": {"type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "timestamp": {"type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:[.][0-9]+)?Z$"},
+    "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "path": {"type": "string", "pattern": "^research/[a-zA-Z0-9._/-]+$"},
+    "artifactPath": {"type": "string", "pattern": "^(?:research/|sces/artifacts/)[a-zA-Z0-9._/-]+$"},
+    "claimRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "id", "revision"],
+      "properties": {"kind": {"const": "claim"}, "id": {"$ref": "#/$defs/slug"},
+                     "revision": {"type": "integer", "minimum": 1}}
+    },
+    "sourceRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "id", "revision"],
+      "properties": {"kind": {"const": "source"}, "id": {"$ref": "#/$defs/slug"},
+                     "revision": {"type": "integer", "minimum": 1}}
+    },
+    "artifact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {"path": {"$ref": "#/$defs/artifactPath"}, "sha256": {"$ref": "#/$defs/hex"}}
+    },
+    "search": {
+      "type": "object", "additionalProperties": false,
+      "required": ["execution", "timestamp", "locator", "assessment", "artifact", "receipt"],
+      "properties": {
+        "execution": {"$ref": "#/$defs/text"}, "timestamp": {"$ref": "#/$defs/timestamp"},
+        "locator": {"$ref": "#/$defs/text"}, "assessment": {"$ref": "#/$defs/text"},
+        "artifact": {"$ref": "#/$defs/artifact"}, "receipt": {"$ref": "#/$defs/artifact"}
+      }
+    },
+    "review": {
+      "type": "object", "additionalProperties": false,
+      "required": ["execution", "timestamp", "assessment", "countersearch", "artifact", "receipt"],
+      "properties": {
+        "execution": {"$ref": "#/$defs/text"}, "timestamp": {"$ref": "#/$defs/timestamp"},
+        "assessment": {"$ref": "#/$defs/text"}, "countersearch": {"$ref": "#/$defs/text"},
+        "artifact": {"$ref": "#/$defs/artifact"}, "receipt": {"$ref": "#/$defs/artifact"}
+      }
+    },
+    "pair": {
+      "type": "object", "additionalProperties": false,
+      "required": ["search", "review"],
+      "properties": {"search": {"$ref": "#/$defs/search"}, "review": {"$ref": "#/$defs/review"}}
+    },
+    "period": {
+      "type": "object", "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {"start": {"$ref": "#/$defs/date"}, "end": {"$ref": "#/$defs/date"}}
+    },
+    "inventory": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "record_type", "ontology_version", "discovery_cutoff",
+                   "research_cutoff", "entities", "candidates", "expected_obligations",
+                   "frames", "partitions"],
+      "properties": {
+        "schema": {"const": "scoped-coverage-v1"}, "record_type": {"const": "inventory"},
+        "ontology_version": {"const": "ontology-v1"},
+        "discovery_cutoff": {"$ref": "#/$defs/date"},
+        "research_cutoff": {"$ref": "#/$defs/date"},
+        "entities": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+        "candidates": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+        "expected_obligations": {"type": "array", "items": {"$ref": "#/$defs/text"}, "uniqueItems": true},
+        "frames": {"type": "array", "items": {"$ref": "#/$defs/path"}, "uniqueItems": true},
+        "partitions": {"type": "array", "items": {"$ref": "#/$defs/path"}, "uniqueItems": true}
+      }
+    },
+    "frame": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "record_type", "id", "subject", "family", "edition",
+                   "publisher", "source_ref", "source_revision", "archive_path",
+                   "access_limit", "span", "known_missing_waves", "details", "decision"],
+      "properties": {
+        "schema": {"const": "scoped-coverage-v1"}, "record_type": {"const": "frame"},
+        "id": {"$ref": "#/$defs/slug"}, "subject": {"$ref": "#/$defs/id"},
+        "family": {"enum": ["metric", "feature", "history", "implementation"]},
+        "edition": {"oneOf": [{"$ref": "#/$defs/id"}, {"const": "unversioned"}]},
+        "publisher": {"$ref": "#/$defs/text"},
+        "source_ref": {"$ref": "#/$defs/sourceRef"},
+        "source_revision": {"$ref": "#/$defs/text"},
+        "archive_path": {"$ref": "#/$defs/text"},
+        "access_limit": {"$ref": "#/$defs/text"},
+        "span": {"$ref": "#/$defs/period"},
+        "known_missing_waves": {"type": "array", "items": {"$ref": "#/$defs/period"}, "uniqueItems": true},
+        "details": {
+          "oneOf": [
+            {"type": "object", "additionalProperties": false,
+             "required": ["kind", "metric", "counted_unit", "population", "geography", "industry", "method_revision", "observation_class"],
+             "properties": {"kind": {"const": "metric"}, "metric": {"$ref": "#/$defs/slug"},
+                            "counted_unit": {"$ref": "#/$defs/text"}, "population": {"$ref": "#/$defs/slug"},
+                            "geography": {"$ref": "#/$defs/slug"}, "industry": {"$ref": "#/$defs/slug"},
+                            "method_revision": {"$ref": "#/$defs/text"},
+                            "observation_class": {"enum": ["observed", "source-reported-observation",
+                                                           "source-reported-estimate", "derived-estimate"]}}},
+            {"type": "object", "additionalProperties": false,
+             "required": ["kind", "boundary"],
+             "properties": {"kind": {"enum": ["feature", "history"]}, "boundary": {"$ref": "#/$defs/text"}}},
+            {"type": "object", "additionalProperties": false,
+             "required": ["kind", "target", "boundary"],
+             "properties": {"kind": {"const": "implementation"}, "target": {"$ref": "#/$defs/text"},
+                            "boundary": {"$ref": "#/$defs/text"}}}
+          ]
+        },
+        "decision": {"$ref": "#/$defs/pair"}
+      }
+    },
+    "cell": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "start", "end", "outcome", "claims", "basis", "reconsider_on", "evidence"],
+      "properties": {
+        "id": {"$ref": "#/$defs/hex"}, "start": {"$ref": "#/$defs/date"},
+        "end": {"$ref": "#/$defs/date"},
+        "outcome": {"enum": ["established", "inapplicable", "disputed-after-search",
+                             "unavailable-after-search", "investigating", "unperformed"]},
+        "claims": {"type": "array", "items": {"$ref": "#/$defs/claimRef"}, "uniqueItems": true},
+        "basis": {"$ref": "#/$defs/text"},
+        "reconsider_on": {"type": "array", "items": {"$ref": "#/$defs/text"}, "uniqueItems": true},
+        "evidence": {"oneOf": [{"$ref": "#/$defs/pair"}, {"type": "null"}]}
+      },
+      "allOf": [
+        {"if": {"properties": {"outcome": {"const": "established"}}},
+         "then": {"properties": {"claims": {"minItems": 1}, "evidence": {"$ref": "#/$defs/pair"}}}},
+        {"if": {"properties": {"outcome": {"enum": ["inapplicable", "disputed-after-search", "unavailable-after-search"]}}},
+         "then": {"properties": {"evidence": {"$ref": "#/$defs/pair"}}}},
+        {"if": {"properties": {"outcome": {"enum": ["disputed-after-search", "unavailable-after-search"]}}},
+         "then": {"properties": {"reconsider_on": {"minItems": 1}}}}
+      ]
+    },
+    "partition": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "record_type", "id", "key", "scope", "start", "end", "start_basis", "cells"],
+      "properties": {
+        "schema": {"const": "scoped-coverage-v1"}, "record_type": {"const": "partition"},
+        "id": {"$ref": "#/$defs/hex"}, "key": {"$ref": "#/$defs/text"},
+        "scope": {"type": "object", "minProperties": 2},
+        "start": {"$ref": "#/$defs/date"}, "end": {"$ref": "#/$defs/date"},
+        "start_basis": {
+          "type": "object", "additionalProperties": false,
+          "required": ["dated_evidence", "earlier_search_pathways", "evidence"],
+          "properties": {"dated_evidence": {"$ref": "#/$defs/text"},
+                         "earlier_search_pathways": {"type": "array", "minItems": 1,
+                                                     "items": {"$ref": "#/$defs/text"}, "uniqueItems": true},
+                         "evidence": {"$ref": "#/$defs/pair"}}
+        },
+        "cells": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/cell"}}
+      }
+    }
+  }
+}

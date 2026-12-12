@@ -75,6 +75,25 @@ class ObservationContract(unittest.TestCase):
         self.assertEqual(before, {path.relative_to(self.root): path.read_bytes()
                                   for path in self.root.rglob("*.json")})
 
+    def test_observation_accepts_hyphenated_ontology_metric_and_industry_ids(self):
+        metric_id = "developers.active-survey-respondents"
+        industry_id = "financial-services.banking"
+        metric_path = self.root / "ontology/v1/metrics/repositories.active.json"
+        metric = json.loads(metric_path.read_text(encoding="utf-8"))
+        metric.update(id=metric_id, family="developers", unit="persons",
+                      counted_object="Survey respondent")
+        write(self.root, f"ontology/v1/metrics/{metric_id}.json", metric)
+        industry = {"version": "ontology-v1", "kind": "industry", "id": industry_id,
+                    "label": "Banking", "definition": "Banking industry."}
+        write(self.root, f"ontology/v1/industries/{industry_id}.json", industry)
+        method = deepcopy(self.method)
+        method["unit"] = "persons"
+        write(self.root, "research/methods/fixture.method--1.json", method)
+        row = deepcopy(self.observation)
+        row.update(metric=metric_id, industry=industry_id, unit="persons")
+        self.path.write_bytes(encode(row))
+        self.assertIn(OBSERVATION, ObservationRegistry(self.root).observations)
+
     def test_wrong_unit_or_missing_denominator_is_rejected(self):
         row = deepcopy(self.observation)
         row["unit"] = "persons"
@@ -148,6 +167,35 @@ class ObservationContract(unittest.TestCase):
         with self.assertRaisesRegex(ObservationError, "No selected observations"):
             registry.export(None)
 
+    def test_selected_empirical_claim_needs_exactly_one_observation(self):
+        registry = ObservationRegistry(self.root)
+        claims = self.selected_payload(registry, self.observation)
+        report = {"source_commit": "a" * 40}
+        registry.observations = {}
+        with self.assertRaisesRegex(ObservationError, "exactly one domain observation"):
+            registry.selected(report, claims)
+        self.assertEqual(registry.selected(report, {
+            ("other-claim", 1): {"claim": {"predicate": "language-history"}}}), [])
+
+        duplicate = deepcopy(self.observation)
+        duplicate["id"] = "40000000000000000000000000000000"
+        write(self.root, f"registry/observations/{duplicate['id'][:2]}/{duplicate['id']}.json",
+              duplicate)
+        registry = ObservationRegistry(self.root)
+        with self.assertRaisesRegex(ObservationError, "exactly one domain observation"):
+            registry.selected(report, claims)
+
+    def test_policy_validation_uses_selected_binding_without_export(self):
+        commit = self.freeze()
+        registry = ObservationRegistry(self.root)
+        claims = self.selected_payload(registry, self.observation)
+        registry.index = SimpleNamespace(qualified=lambda policy:
+                                         ({"source_commit": commit}, claims))
+        self.assertEqual(registry.validate_active_selection(None), 1)
+        claims[("synthetic-observation", 1)]["claim"]["value"] = "wrong"
+        with self.assertRaisesRegex(ObservationError, "claim mismatch"):
+            registry.validate_active_selection(None)
+
     def test_selected_observation_requires_frozen_domain_schemas(self):
         commit = self.freeze()
         registry = ObservationRegistry(self.root)
@@ -209,6 +257,10 @@ class ObservationContract(unittest.TestCase):
         with self.assertRaisesRegex(ObservationError, "scope mismatch"):
             registry.selected(report, claims)
         claim["scope"]["classifier"] = "fixture"
+        claim["scope"]["surplus"] = "unreviewed"
+        with self.assertRaisesRegex(ObservationError, "scope mismatch"):
+            registry.selected(report, claims)
+        del claim["scope"]["surplus"]
         method = deepcopy(self.method)
         method["algorithm"] = "Changed after the frozen source commit"
         write(self.root, "research/methods/fixture.method--1.json", method)
@@ -252,6 +304,13 @@ class ObservationContract(unittest.TestCase):
         claims[("synthetic-observation", 1)]["dependencies"].append(
             {"basis": extra, "relation": "support"})
         self.assertEqual(len(registry.selected({"source_commit": commit}, claims)), 1)
+        claims[("synthetic-observation", 1)]["dependencies"][0]["relation"] = "context"
+        with self.assertRaisesRegex(ObservationError, "exact source dependency"):
+            registry.selected({"source_commit": commit}, claims)
+        claims[("synthetic-observation", 1)]["dependencies"][0]["relation"] = "support"
+        claims[("synthetic-observation", 1)]["dependencies"][1]["relation"] = "context"
+        with self.assertRaisesRegex(ObservationError, "method source dependency"):
+            registry.selected({"source_commit": commit}, claims)
 
     def test_scope_collision_and_cooccurrence_identity_are_rejected(self):
         row = deepcopy(self.observation)

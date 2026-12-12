@@ -50,6 +50,10 @@ referential integrity, dates, units, denominators, uncertainty intervals,
 method/source consistency, required metric scope, and derivation cycles. It
 performs no source acquisition and makes no qualification claim. The schema is
 [`observations-v1.schema.json`](../schemas/domain/observations-v1.schema.json).
+With `--policy <pinned-sces-checkout>`, the same read-only command also checks
+that every actively selected `empirical-observation` claim maps to exactly
+one observation with its exact canonical value and scope, selected support
+sources, and frozen method and domain bytes. Domain CI uses this mode.
 
 For canonical output, the observation's selected SCES claim must have subject
 `e-<language-id>`, predicate `empirical-observation`, and a value equal to the
