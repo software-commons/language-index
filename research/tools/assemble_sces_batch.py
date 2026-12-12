@@ -59,7 +59,8 @@ def complete_assessment_checks(assessment):
 
 
 def assessments_support_claim(assessments, edges):
-    if not any(edges[key(assessment["dependency"])]["relation"] == "support" for assessment in assessments):
+    if not any(edges[key(assessment["dependency"])]["relation"] in {"support", "premise"}
+               for assessment in assessments):
         return False
 
     for assessment in assessments:
@@ -68,7 +69,7 @@ def assessments_support_claim(assessments, edges):
         if not complete_assessment_checks(assessment):
             return False
         checks = assessment["checks"].values()
-        if relation in {"support", "context"} and outcome == "supports" and all(check == "pass" for check in checks):
+        if relation in {"support", "premise", "context"} and outcome == "supports" and all(check == "pass" for check in checks):
             continue
         if (relation == "context" and outcome in {"insufficient", "inapplicable"}
                 and all(check in {"pass", "not-applicable"} for check in checks)):
@@ -98,9 +99,40 @@ def assemble(batch, review, primary, independent, label, held):
     claims = {key(row): row for row in batch["claims"]}
     sources = {key(row): row for row in batch["sources"]}
     edges = defaultdict(dict)
+    premise_graph = defaultdict(set)
     for row in batch["dependencies"]:
-        require(key(row["claim"]) in claims, "Dependency has no frozen claim")
-        edges[key(row["claim"])][key(row)] = row
+        claim_id = key(row["claim"])
+        require(claim_id in claims, "Dependency has no frozen claim")
+        basis_id = key(row["basis"])
+        if row["basis"]["kind"] == "claim":
+            require(claims[claim_id].get("category") == "derived" and row["relation"] == "premise" and
+                    "citation" not in row and basis_id in claims,
+                    "Premise must be a frozen same-batch claim of a derived claim")
+            premise_graph[claim_id].add(basis_id)
+        else:
+            require(row["basis"]["kind"] == "source" and basis_id in sources and
+                    row["relation"] != "premise",
+                    "Source dependency must have a frozen source and cannot be a premise")
+        edges[claim_id][key(row)] = row
+    visited = set()
+    active = set()
+    for start in claims:
+        if start in visited:
+            continue
+        active.add(start)
+        stack = [(start, iter(premise_graph[start]))]
+        while stack:
+            node, children = stack[-1]
+            child = next(children, None)
+            if child is None:
+                stack.pop()
+                active.remove(node)
+                visited.add(node)
+            else:
+                require(child not in active, "Premise dependency cycle")
+                if child not in visited:
+                    active.add(child)
+                    stack.append((child, iter(premise_graph[child])))
     for group in (batch["sources"], batch["claims"], batch["dependencies"]):
         for row in group:
             record(row)
@@ -129,6 +161,20 @@ def assemble(batch, review, primary, independent, label, held):
         conclusion = row["conclusion"]
         require(conclusion in {"supported", "rejected", "inconclusive"}, "Unknown independent-review verdict")
         require(isinstance(claim["limitations"], list), "Frozen claim limitations must be an array")
+        if claim.get("category") == "derived":
+            require("method" in claim and "derivation" in claim,
+                    "Derived claim requires a recorded method and derivation")
+            reproduction = row.get("reproduction")
+            if reproduction is not None:
+                require(isinstance(reproduction, dict) and
+                        reproduction.get("result") in {"reproduced", "infeasible", "failed"} and
+                        isinstance(reproduction.get("reason"), str) and reproduction["reason"].strip() and
+                        isinstance(reproduction.get("artifact"), dict) and
+                        all(reproduction["artifact"].get(name) for name in ("path", "sha256")),
+                        "Derived reproduction record is incomplete")
+            require(conclusion != "supported" or
+                    (reproduction is not None and reproduction["result"] in {"reproduced", "infeasible"}),
+                    "Supported derivation requires reproduction or a documented feasibility barrier")
         claim_edges = edges[claim_id]
         refs = {}
         phase_conclusions = {}
@@ -144,10 +190,12 @@ def assemble(batch, review, primary, independent, label, held):
             acquisitions = []
             for assessment in assessments:
                 edge = claim_edges[key(assessment["dependency"])]
-                require(edge["basis"]["kind"] == "source", "Batch assembly accepts directly inspected source dependencies")
+                if edge["basis"]["kind"] == "claim":
+                    # A premise is an exact claim reference, never a fabricated source acquisition.
+                    continue
                 source_id = key(edge["basis"])
                 source = sources[source_id]
-                matches = [entry for entry in receipts[source_id] if entry["locator"] == source["locator"] and
+                matches = [entry for entry in receipts.get(source_id, ()) if entry["locator"] == source["locator"] and
                            entry.get("sha256") == source.get("captured_sha256")]
                 require(matches, f"Missing exact {role} receipt for {source['id']}")
                 capture = matches[0]
