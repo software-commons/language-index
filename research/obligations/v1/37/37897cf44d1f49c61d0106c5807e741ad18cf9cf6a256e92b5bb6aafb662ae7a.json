@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:cf7a0224ca4b428dacc55e1e9de99801:profile:identity",
+  "status": "established",
+  "summary": "The 1986 SIMULA Standard uses SIMULA to denote SIMULA 67 and distinguishes SIMULA I as a predecessor. This establishes the selected SIMULA 67 language identity within that source scope, separately from implementations and current maintenance.",
+  "claims": [
+    {
+      "id": "simula-67-language-identity",
+      "kind": "claim",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a20696-f359-7191-8126-8be227a898d7:01a206db-7653-7be0-be42-6e1492321b66",
+      "date": "2026-11-23",
+      "locator": "https://www.mn.uio.no/english/services/it/simula/versions/simula-1986/chap_0.htm",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification historical-research-simula-67-language-identity-r1 directly inspected SIMULA Standard, Chapter 0: General Introduction at this locator, matching source SHA-256 e43866097fa429cccda9c04a1906ef18af767065e232ade6ac903b281236fc4b and the exact selected identity claim. Its retained trace contains the acquisition receipt; the later SCES independent review is historical-independent-review-simula-67-language-identity-r1.",
+      "artifact": "sces/artifacts/historical-batches-research.jsonl",
+      "artifact_sha256": "65d7b1b75efca6fcf4fd4f830e6b44c3598dac944112759239ddc0bf678b108f"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/industrial_census_review",
+    "date": "2026-12-12",
+    "assessment": "The independent December obligation-v1 review checked this exact entity:cf7a0224ca4b428dacc55e1e9de99801:profile:identity key, selected claim and frozen entity, source and two phase receipts, and the source-specific boundary recorded for SIMULA 67. It cleared only the narrow identity mapping. The original claim's distinct SCES independent review is historical-independent-review-simula-67-language-identity-r1 with retained trace sces/artifacts/historical-batches-review.jsonl; this mapping review makes no new SCES acquisition or disposition claim.",
+    "artifact": "research/reviews/identity-obligation-breadth-review-2026-12-12.md",
+    "artifact_sha256": "682a931317079fddaca2e7cbf98ce19473e9a5f5c8aece4da86ebfa2f34f8bd5"
+  },
+  "reconsider_on": [
+    "A material correction to SIMULA Standard, Chapter 0: General Introduction changes the cited SIMULA 67 identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes this exact assessed scope."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:fa7ef34c99ea49b697b43076d17ca783:profile:identity",
+  "status": "established",
+  "summary": "For the exact Python entity, the pinned Python 3.13.0 Language Reference identifies Python as the language it describes and CPython as an implementation. This establishes the catalog's language identity boundary at that source edition. The entity's active state is a catalog classification and does not assert upstream support or maintenance status.",
+  "claims": [
+    {"kind": "claim", "id": "python-313-language-identity", "revision": 2}
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a20696-f359-7191-8126-8be227a898d7:01a206bb-7bdb-7b40-bd60-eba2a02bb9b9",
+      "date": "2026-11-23",
+      "locator": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/reference/introduction.rst",
+      "outcome": "inspected",
+      "note": "The direct-inspection receipt records acquisition of the pinned official introduction with source SHA-256 41aa1f7bcef53ac043e336112a6bb44ec17e99aa1bb77dbb0830a946965f9295. SCES research verification python-pilot-research-python-313-language-identity-r2--1 assesses its language and implementation passages and the index-state boundary against exact claim revision 2.",
+      "artifact": "sces/artifacts/python-corrected-research.jsonl",
+      "artifact_sha256": "de6b6663b1e51751dbaa8d53f8aaded2c3d97214a76f54285c44cf679b70d967"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/gawk_identity_remedy",
+    "date": "2026-12-12",
+    "assessment": "An independent agent reviewed this exact obligation-v1 key and assessment at pilot commit 98a98389b5c84a653f163d74f1d057a97b4e6689, reacquired the complete pinned Python 3.13.0 reference introduction, matched its 41aa1f7bcef53ac043e336112a6bb44ec17e99aa1bb77dbb0830a946965f9295 source digest, reproduced the claim/entity/selection and phase-receipt bindings, and challenged CPython conflation, upstream support-status inference, edition generalization, and ontology overreach. Its report supports the narrow identity mapping. The separate November SCES independent-review verification python-pilot-review-python-313-language-identity-r2--1 and trace sces/artifacts/python-corrected-review.jsonl establish the original claim's factual review; this December mapping review is not a new SCES execution.",
+    "artifact": "research/reviews/python-identity-obligation-mapping-2026-12-12.md",
+    "artifact_sha256": "7c19c493bd2c64f4f7f857f43d583fe7d830d75d118d38aad7a9df667d820f6a"
+  },
+  "reconsider_on": [
+    "A controlling correction to the pinned Python 3.13.0 reference changes the language or implementation boundary.",
+    "Material counterevidence or a change to the entity, claim, source edition, or SCES disposition changes the exact assessed scope."
+  ]
+}

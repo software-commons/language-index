@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:6a3719392c5d4f2eab5329d10fa70754:profile:identity",
+  "status": "established",
+  "summary": "The Rust Reference at the pinned project revision identifies Rust as a programming language and describes its releases. This establishes the selected language identity at that source revision; rustc, Cargo, the standard library, and target support are separate subjects.",
+  "claims": [
+    {
+      "kind": "claim",
+      "id": "rust-language-identity",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a20696-e192-7ce0-90d5-cb0260736d16:01a206d7-129d-7690-ace3-c000e83cd1c6",
+      "date": "2026-11-23",
+      "locator": "https://raw.githubusercontent.com/rust-lang/reference/c9cc32825b03fc206d9c6fe73e9ca6a2f3576d6c/src/introduction.md",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification wider-rust-research-rust-language-identity-r1--1 directly inspected the controlling Rust Reference, Introduction at this locator, matching source SHA-256 b1a3a55ef35472cab5fdf4f526cfa9e254cd786176c62c38f2ec4791eba569fd and the exact selected identity claim. The trace retains its acquisition receipt.",
+      "artifact": "sces/artifacts/wider-research.jsonl",
+      "artifact_sha256": "a17db0c2ec72ed29fe49505d1955a6ba99f99b10fb6a9509d2bb93831fe0b1f1"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/gawk_identity_remedy",
+    "date": "2026-12-12",
+    "assessment": "The independent December batch mapping review checked this exact obligation-v1 key, selected claim and frozen entity, source and phase-receipt chain, and challenged the pinned Rust Reference's language description against compiler, Cargo, library, and target-support boundaries. It found the narrow identity mapping suitable at the cited source edition. The original claim's distinct November SCES independent-review verification is wider-rust-independent-review-rust-language-identity-r1--1 with retained trace sces/artifacts/wider-review.jsonl; the December report is a separate obligation-mapping review and makes no new SCES execution claim.",
+    "artifact": "research/reviews/priority-a-identity-obligation-batch-review-2026-12-12.md",
+    "artifact_sha256": "a4f34e37b30a55dbbfd608e801e383b34a43ae1d192e4a052d45fec3af9f3f0a"
+  },
+  "reconsider_on": [
+    "A controlling correction to Rust Reference, Introduction changes the cited Rust identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes the exact assessed scope."
+  ]
+}

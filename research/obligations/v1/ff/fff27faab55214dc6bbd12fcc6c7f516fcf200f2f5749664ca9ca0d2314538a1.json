@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:b97a2dbaf9d644488c87e934193b55ff:profile:identity",
+  "status": "established",
+  "summary": "The public ISO/IEC 9075-1:2023 Framework preview identifies SQL as the database language specified by that series and distinguishes it from an SQL implementation. This establishes the selected standard-language identity at that edition, separately from vendor dialects, engines, and conformance claims.",
+  "claims": [
+    {
+      "kind": "claim",
+      "id": "sql-language-identity",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a20696-e192-7ce0-90d5-cb0260736d16:01a206e4-6165-7ee2-87bc-3a9e1cf72def",
+      "date": "2026-11-23",
+      "locator": "https://cdn.standards.iteh.ai/sist-preview/76583/937e2166ff594619a4fc86cdde8cade3/ISO-IEC-9075-1-2023.pdf",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification dialect-sql-research-sql-language-identity-r1--1 directly inspected the controlling ISO/IEC 9075-1:2023, SQL/Framework, preview at this locator, matching source SHA-256 97133eab7e6b53b57868e29a062bd8e6796e184249ca0882107cd14310054cb1 and the exact selected identity claim. The trace retains its acquisition receipt.",
+      "artifact": "sces/artifacts/sql-research.jsonl",
+      "artifact_sha256": "34c57a340f7c1f509dabc1c9789d7b4f5d2ad8efc19799b0b140460404a88f87"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/gawk_identity_remedy",
+    "date": "2026-12-12",
+    "assessment": "The independent December batch mapping review checked this exact obligation-v1 key, selected claim and frozen entity, source and phase-receipt chain, and challenged the ISO/IEC 9075-1:2023 preview's SQL language and implementation boundary against vendor dialect, database engine, and conformance inference. It found the narrow identity mapping suitable at the cited source edition. The original claim's distinct November SCES independent-review verification is dialect-sql-independent-review-sql-language-identity-r1--1 with retained trace sces/artifacts/sql-review.jsonl; the December report is a separate obligation-mapping review and makes no new SCES execution claim.",
+    "artifact": "research/reviews/priority-a-identity-obligation-batch-review-2026-12-12.md",
+    "artifact_sha256": "a4f34e37b30a55dbbfd608e801e383b34a43ae1d192e4a052d45fec3af9f3f0a"
+  },
+  "reconsider_on": [
+    "A controlling correction to ISO/IEC 9075-1:2023, SQL/Framework, preview changes the cited SQL identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes the exact assessed scope."
+  ]
+}

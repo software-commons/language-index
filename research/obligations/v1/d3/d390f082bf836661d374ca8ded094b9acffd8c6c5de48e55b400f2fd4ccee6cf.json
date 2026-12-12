@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:8a190d87273a45869486869a5ee6aecf:profile:identity",
+  "status": "established",
+  "summary": "The frozen IBM 6.4 Language Reference identifies IBM Enterprise COBOL for z/OS 6.4 as a named COBOL implementation. This establishes the selected implementation identity, not the COBOL language, another product edition, conformance, or present support.",
+  "claims": [
+    {
+      "id": "ibm-enterprise-cobol-zos-64-implementation-identity",
+      "kind": "claim",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a20776-d97b-7a21-bc84-40b54c353e89:01a20776-db1a-74a3-85ad-9bf3bd3f497f",
+      "date": "2026-11-23",
+      "locator": "https://publibfp.dhe.ibm.com/epubs/pdf/igy6lr40.pdf",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification supplemental-origin-rc5-research-ibm-enterprise-cobol-zos-64-implementation-identity-r1 directly inspected IBM Enterprise COBOL for z/OS 6.4 Language Reference, SC27-8713-03 at this locator, matching source SHA-256 eef69c81ab8bcd569eaa2a47f430ff70c5518d4929cff26e7ab1ed6170f5c0bc and the exact selected identity claim. The trace retains its acquisition receipt; the later SCES independent review is supplemental-origin-rc5-independent-review-ibm-enterprise-cobol-zos-64-implementation-identity-r1.",
+      "artifact": "sces/artifacts/supplemental-proof-research.jsonl",
+      "artifact_sha256": "85a8f604fe26816686204deb5e2cd40969bf9590dbb99bbb6cabc25e7e55eafb"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/industrial_census_review",
+    "date": "2026-12-12",
+    "assessment": "The independent December obligation-v1 review checked this exact entity:8a190d87273a45869486869a5ee6aecf:profile:identity key, selected claim and frozen entity, source and two phase receipts, and the source-specific boundary recorded for IBM Enterprise COBOL for z/OS 6.4. It cleared only the narrow identity mapping. The original claim's distinct SCES independent review is supplemental-origin-rc5-independent-review-ibm-enterprise-cobol-zos-64-implementation-identity-r1 with retained trace sces/artifacts/supplemental-proof-review.jsonl; this mapping review makes no new SCES acquisition or disposition claim.",
+    "artifact": "research/reviews/identity-obligation-remainder-review-2026-12-12.md",
+    "artifact_sha256": "4d8a262af8647bb7c01182cc03d9e3fcefb53c40314b92ae3e30f072bb855a3e"
+  },
+  "reconsider_on": [
+    "A material correction to IBM Enterprise COBOL for z/OS 6.4 Language Reference, SC27-8713-03 changes the cited IBM Enterprise COBOL for z/OS 6.4 identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes this exact assessed scope."
+  ]
+}

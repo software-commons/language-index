@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:59d11959b37e48ac93b9a1c9b3495541:profile:identity",
+  "status": "established",
+  "summary": "The Haskell 2010 Language Report identifies Haskell as a general-purpose functional programming language and leaves compilation and interpretation to implementations. This establishes the selected language identity at the report's edition; active is the index's catalog state.",
+  "claims": [
+    {
+      "kind": "claim",
+      "id": "haskell2010-language-identity",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a206b4-268d-7d40-af53-ef24e6b5e199:01a206ca-256d-7c42-9a29-2b8d5e488233",
+      "date": "2026-11-23",
+      "locator": "https://www.haskell.org/onlinereport/haskell2010/haskellch1.html",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification reference-haskell-research-haskell2010-language-identity-r1--1 directly inspected the controlling Haskell 2010 Language Report, Chapter 1 at this locator, matching source SHA-256 a455755512429c39ae2e4cbfbbf2c7eab93ec98a9cef6a5f86a4f08e7fdbefb1 and the exact selected identity claim. The trace retains its acquisition receipt.",
+      "artifact": "sces/artifacts/reference-research.jsonl",
+      "artifact_sha256": "cd4f88a5a1bd27aef65b8d8c19f9b85ebe04a6519137fd930b26220ccb0e0152"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/gawk_identity_remedy",
+    "date": "2026-12-12",
+    "assessment": "The independent December batch mapping review checked this exact obligation-v1 key, selected claim and frozen entity, source and phase-receipt chain, and challenged the Haskell 2010 report's language identity against GHC, later extensions, and implementation choices. It found the narrow identity mapping suitable at the cited source edition. The original claim's distinct November SCES independent-review verification is reference-haskell-independent-review-haskell2010-language-identity-r1--1 with retained trace sces/artifacts/reference-review.jsonl; the December report is a separate obligation-mapping review and makes no new SCES execution claim.",
+    "artifact": "research/reviews/priority-a-identity-obligation-batch-review-2026-12-12.md",
+    "artifact_sha256": "a4f34e37b30a55dbbfd608e801e383b34a43ae1d192e4a052d45fec3af9f3f0a"
+  },
+  "reconsider_on": [
+    "A controlling correction to Haskell 2010 Language Report, Chapter 1 changes the cited Haskell identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes the exact assessed scope."
+  ]
+}

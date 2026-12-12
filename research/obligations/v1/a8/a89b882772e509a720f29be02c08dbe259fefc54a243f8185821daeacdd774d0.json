@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:0d39d78e7c474cc8b9f272d1ae8a24a7:profile:identity",
+  "status": "established",
+  "summary": "W3C's dated Fifth Edition announcement identifies XML as Extensible Markup Language and the fifth edition as a corrected Recommendation. The selected identity maps to the XML language; edition semantics, processors, document profiles, and interoperability remain separate questions.",
+  "claims": [
+    {
+      "kind": "claim",
+      "id": "xml10-ed5-language-identity",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a206b4-268d-7d40-af53-ef24e6b5e199:01a206ca-256d-7c42-9a29-2b8d5e488233",
+      "date": "2026-11-23",
+      "locator": "https://www.w3.org/news/2008/extensible-markup-language-xml-10-fifth-edition-is-a-w3c-recommendation/",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification reference-xml-research-xml10-ed5-language-identity-r1--1 directly inspected the controlling Extensible Markup Language (XML) 1.0 Fifth Edition Is a W3C Recommendation at this locator, matching source SHA-256 fe1cb720d584d88fe9e418445ffa59353db87caf07bdd52ef4840545cfc1c4f1 and the exact selected identity claim. The trace retains its acquisition receipt.",
+      "artifact": "sces/artifacts/reference-research.jsonl",
+      "artifact_sha256": "cd4f88a5a1bd27aef65b8d8c19f9b85ebe04a6519137fd930b26220ccb0e0152"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/scope_roster_design",
+    "date": "2026-12-12",
+    "assessment": "The independent December mapping review checked this exact obligation-v1 key, selected claim and frozen entity, source and phase-receipt chain, and challenged the W3C announcement's language name against the corrected edition, XML 1.1, SGML/HTML interoperability, and processor or document-profile claims. It found the narrow identity mapping suitable at the cited source edition. The original claim's distinct November SCES independent-review verification is reference-xml-independent-review-xml10-ed5-language-identity-r1--1 with retained trace sces/artifacts/reference-review.jsonl; the December report is a separate obligation-mapping review and makes no new SCES execution claim.",
+    "artifact": "research/reviews/identity-obligation-continuation-review-2026-12-12.md",
+    "artifact_sha256": "95a2a3ea57117c0e88ad15052108c350791d7f97756818ca08f80af96d4bd7b6"
+  },
+  "reconsider_on": [
+    "A controlling correction to Extensible Markup Language (XML) 1.0 Fifth Edition Is a W3C Recommendation changes the cited XML identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes the exact assessed scope."
+  ]
+}

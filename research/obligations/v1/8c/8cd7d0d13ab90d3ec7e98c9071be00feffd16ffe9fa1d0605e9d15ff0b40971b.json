@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:b35f9c380ac7490f8d34702a1b9543c9:profile:identity",
+  "status": "established",
+  "summary": "The DEC/Olivetti Modula-3 research report defines the Modula-3 language separately from its predecessors and implementations. This establishes the selected language identity at the 1989 report scope; the scan's later 1990 amendments do not silently expand that scope.",
+  "claims": [
+    {
+      "id": "modula-3-language-identity",
+      "kind": "claim",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a20696-f359-7191-8126-8be227a898d7:01a206e5-cdeb-7970-8463-80d4e4e19046",
+      "date": "2026-11-23",
+      "locator": "https://softwarepreservation.computerhistory.org/modula3/doc/SRC-RR-52.pdf",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification archival-followup-research-modula-3-language-identity-r1 directly inspected Modula-3 Report (revised), SRC Research Report 52 at this locator, matching source SHA-256 d022f91be1a904dd1ed3ea76a04744eec89ff4e278fc0588f279c9b39714f73a and the exact selected identity claim. The trace retains its acquisition receipt; the later SCES independent review is archival-followup-independent-review-modula-3-language-identity-r1.",
+      "artifact": "sces/artifacts/archive-followup-research.jsonl",
+      "artifact_sha256": "1d678a2a5d90516fc3bb24ef6002646b540588246ae38d8c8f03a1b5133dcdcd"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/industrial_census_review",
+    "date": "2026-12-12",
+    "assessment": "The independent December obligation-v1 review checked this exact entity:b35f9c380ac7490f8d34702a1b9543c9:profile:identity key, selected claim and frozen entity, source and two phase receipts, and the source-specific boundary recorded for Modula-3. It cleared only the narrow identity mapping. The original claim's distinct SCES independent review is archival-followup-independent-review-modula-3-language-identity-r1 with retained trace sces/artifacts/archive-followup-review.jsonl; this mapping review makes no new SCES acquisition or disposition claim.",
+    "artifact": "research/reviews/identity-obligation-batch3-review-2026-12-12.md",
+    "artifact_sha256": "bcdb559602bd701629751cf272317ebbf3c9722b4fd763ceddbb3d6bb29d0c41"
+  },
+  "reconsider_on": [
+    "A material correction to Modula-3 Report (revised), SRC Research Report 52 changes the cited Modula-3 identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes this exact assessed scope."
+  ]
+}

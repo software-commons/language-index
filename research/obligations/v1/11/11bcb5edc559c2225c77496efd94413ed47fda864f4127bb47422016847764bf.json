@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:3d54956a11704c489e01aada8e291114:profile:identity",
+  "status": "established",
+  "summary": "The frozen Microsoft VBA language specification catalog identifies Visual Basic for Applications as a language. This maps the selected VBA identity without treating Office host object models, add-ins, executables, or the VB6 and VB.NET language lines as the same subject.",
+  "claims": [
+    {
+      "kind": "claim",
+      "id": "vba-language-boundary",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a20747-8f01-7e62-9ea5-2223ef033c3b:01a20747-90a6-7b52-b529-87bc5eadae8f",
+      "date": "2026-11-23",
+      "locator": "https://learn.microsoft.com/en-us/openspecs/microsoft_general_purpose_programming_languages/ms-vbal/d5418146-0bd2-45eb-9c7a-fd9502722c74",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification visual-basic-goal-research-vba-language-boundary-r1--1 directly inspected [MS-VBAL] VBA Language Specification, publication catalog at this locator, matching source SHA-256 071e69008e947597739e76ca0e4d69f1dd698868000644cd5af160cbb9a1a793 and the exact selected identity claim. The trace retains its acquisition receipt.",
+      "artifact": "sces/artifacts/visual-basic-goal-research.jsonl",
+      "artifact_sha256": "8bb793b7421945c61211bd38fff110832b745186a8cbf19dc524cdd3fe083527"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/scope_roster_design",
+    "date": "2026-12-12",
+    "assessment": "The independent December mapping review checked this exact obligation-v1 key, selected claim and frozen entity, source and phase-receipt chain, and challenged the Microsoft VBA specification boundary against host APIs, Office products, VB6, VB.NET, and installed binaries. It found the narrow identity mapping suitable at the cited source revision or revisions. The original claim's distinct November SCES independent-review verification is visual-basic-goal-independent-review-vba-language-boundary-r1--1 with retained trace sces/artifacts/visual-basic-goal-review.jsonl; the December report is a separate obligation-mapping review and makes no new SCES execution claim.",
+    "artifact": "research/reviews/identity-obligation-vb-sql-review-2026-12-12.md",
+    "artifact_sha256": "692cafe08b38a6c12d088d07dc655b8046c233d6a4973183a93c74b822f8938a"
+  },
+  "reconsider_on": [
+    "A controlling correction to any cited source ([MS-VBAL] VBA Language Specification, publication catalog) changes the cited Visual Basic for Applications identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes the exact assessed scope."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:13ee7d49820d5273b393a252955956df:profile:identity",
+  "status": "established",
+  "summary": "The IEC publication record for ISO/IEC 9899:2024 identifies C as the programming language specified by edition 5. This maps the selected C language identity, with edition-specific semantics, libraries, implementations, and product usage requiring separate evidence. Active is an index lifecycle value.",
+  "claims": [
+    {
+      "kind": "claim",
+      "id": "iso-c-language-identity",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a2070f-a299-7cb2-b606-d2ee85e3e25b:01a2072d-3e09-7403-be92-77c62535f598",
+      "date": "2026-11-23",
+      "locator": "https://webstore.iec.ch/en/publication/102886",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification c-language-research-iso-c-language-identity-r1--1 directly inspected the controlling IEC publication record for ISO/IEC 9899:2024, Programming languages — C at this locator, matching source SHA-256 49e07042b7f0da92e411c170bc8e73423e76a43be149baf773d47481fbd7c78b and the exact selected identity claim. The trace retains its acquisition receipt.",
+      "artifact": "sces/artifacts/c-language-research.jsonl",
+      "artifact_sha256": "795c6a7dd17783299899201c45ac80f720b1f60a063b5cc2d2bf873e7b9586a4"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/scope_roster_design",
+    "date": "2026-12-12",
+    "assessment": "The independent December mapping review checked this exact obligation-v1 key, selected claim and frozen entity, source and phase-receipt chain, and challenged the IEC catalog's language and edition boundary against a claim about a particular compiler, library, or all ISO C editions. It found the narrow identity mapping suitable at the cited source edition. The original claim's distinct November SCES independent-review verification is c-language-independent-review-iso-c-language-identity-r1--1 with retained trace sces/artifacts/c-language-review.jsonl; the December report is a separate obligation-mapping review and makes no new SCES execution claim.",
+    "artifact": "research/reviews/identity-obligation-continuation-review-2026-12-12.md",
+    "artifact_sha256": "95a2a3ea57117c0e88ad15052108c350791d7f97756818ca08f80af96d4bd7b6"
+  },
+  "reconsider_on": [
+    "A controlling correction to IEC publication record for ISO/IEC 9899:2024, Programming languages — C changes the cited C identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes the exact assessed scope."
+  ]
+}

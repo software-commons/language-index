@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:2fc7c71b65225a768105274ff37d5933:profile:identity",
+  "status": "established",
+  "summary": "The exact frozen Wolfram Language and System 14.3 Expressions page identifies Wolfram Language input grammar and FullForm while distinguishing the Wolfram System that processes expressions. This establishes the selected Wolfram Language identity at that documentation version, not a separate system-language identity, current edition status, or current product support.",
+  "claims": [
+    {
+      "id": "wolfram-language-identity",
+      "kind": "claim",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a2070f-a299-7cb2-b606-d2ee85e3e25b:01a2070f-a45a-7aa0-9801-5bf69fa6cf45",
+      "date": "2026-11-23",
+      "locator": "https://reference.wolfram.com/legacy/language/v14.3/tutorial/Expressions.html",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification identity-research-wolfram-language-identity-r1 directly inspected Wolfram Language 14.3 documentation, Expressions at this locator, matching source SHA-256 5ca9d361fd55e320d8ab7b1a695e8690b4b0bdc02550decc9748681898d7d1ad and the exact selected identity claim. The trace retains its acquisition receipt; the later SCES independent review is identity-independent-review-wolfram-language-identity-r1.",
+      "artifact": "sces/artifacts/identity-research.jsonl",
+      "artifact_sha256": "6ec8a77e1ce5922e3f65dc6d887c1a7072a3dcb94628cd95bcd4eadc26530fea"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/industrial_census_review",
+    "date": "2026-12-12",
+    "assessment": "The independent December obligation-v1 review checked this exact entity:2fc7c71b65225a768105274ff37d5933:profile:identity key, selected claim and frozen entity, source and two phase receipts, and the source-specific boundary recorded for Wolfram Language. It cleared only the narrow identity mapping. The original claim's distinct SCES independent review is identity-independent-review-wolfram-language-identity-r1 with retained trace sces/artifacts/identity-review.jsonl; this mapping review makes no new SCES acquisition or disposition claim.",
+    "artifact": "research/reviews/wolfram-v143-reacquisition-review-2026-12-12.md",
+    "artifact_sha256": "d4094392a1496bab1b0e8829102a1b018d1c2613f837c1287d0784ae58cb6b68"
+  },
+  "reconsider_on": [
+    "A material correction to Wolfram Language 14.3 documentation, Expressions changes the cited Wolfram Language identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes this exact assessed scope."
+  ]
+}

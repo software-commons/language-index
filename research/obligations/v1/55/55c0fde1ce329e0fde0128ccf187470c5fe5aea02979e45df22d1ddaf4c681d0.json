@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:a83ad44fab995c09a2bc646a7e887e5a:profile:identity",
+  "status": "established",
+  "summary": "The SAP ABAP 7.54 CDS documentation identifies the data definition language for CDS entities separately from CDS data control language. This establishes the selected ABAP CDS DDL language identity, distinct from HANA CDS, database SQL, the ABAP Dictionary, and the engine.",
+  "claims": [
+    {
+      "id": "sap-abap-cds-ddl-language-identity",
+      "kind": "claim",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a20696-e192-7ce0-90d5-cb0260736d16:01a2072a-2c5a-7433-ac97-dc874695404e",
+      "date": "2026-11-23",
+      "locator": "https://help.sap.com/doc/abapdocu_754_index_htm/7.54/en-US/abencds.htm",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification historic-replay-research-sap-abap-cds-ddl-language-identity-r1 directly inspected SAP ABAP 7.54 Keyword Documentation, ABAP CDS in ABAP Dictionary at this locator, matching source SHA-256 165d11169d734f446f17eb20efc75c66da1b64c06ec8c44232f162f1b2942868 and the exact selected identity claim. The trace retains its acquisition receipt; the later SCES independent review is historic-replay-independent-review-sap-abap-cds-ddl-language-identity-r1.",
+      "artifact": "sces/artifacts/historic-replay-research.jsonl",
+      "artifact_sha256": "e3d32605ea5684703d1f1c9e77c27d3d5f8ff256223d3a77ab5374d1b49da416"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/industrial_census_review",
+    "date": "2026-12-12",
+    "assessment": "The independent December obligation-v1 review checked this exact entity:a83ad44fab995c09a2bc646a7e887e5a:profile:identity key, selected claim and frozen entity, source and two phase receipts, and the source-specific boundary recorded for ABAP CDS DDL. It cleared only the narrow identity mapping. The original claim's distinct SCES independent review is historic-replay-independent-review-sap-abap-cds-ddl-language-identity-r1 with retained trace sces/artifacts/historic-replay-review.jsonl; this mapping review makes no new SCES acquisition or disposition claim.",
+    "artifact": "research/reviews/identity-obligation-batch3-review-2026-12-12.md",
+    "artifact_sha256": "bcdb559602bd701629751cf272317ebbf3c9722b4fd763ceddbb3d6bb29d0c41"
+  },
+  "reconsider_on": [
+    "A material correction to SAP ABAP 7.54 Keyword Documentation, ABAP CDS in ABAP Dictionary changes the cited ABAP CDS DDL identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes this exact assessed scope."
+  ]
+}

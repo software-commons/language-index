@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:574fe6265be158c98b3d60329ab94cda:profile:identity",
+  "status": "established",
+  "summary": "The Coq V8.5pl3 reference manual explicitly names Gallina the specification language. This establishes the selected Gallina language identity, distinct from Coq's Vernacular commands, tactics, prover implementation, and later Rocq editions.",
+  "claims": [
+    {
+      "id": "gallina-language-identity",
+      "kind": "claim",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a2070f-a299-7cb2-b606-d2ee85e3e25b:01a2070f-a45a-7aa0-9801-5bf69fa6cf45",
+      "date": "2026-11-23",
+      "locator": "https://rocq-prover.org/doc/V8.5pl3/refman/Reference-Manual003.html",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification identity-research-gallina-language-identity-r1 directly inspected Coq V8.5pl3 Reference Manual, The Gallina specification language at this locator, matching source SHA-256 e07ed60e8f429d5c4a577def49f1fa9a19428ecb4d85d26f37b2286b8bbdf0db and the exact selected identity claim. Its retained trace contains the acquisition receipt; the later SCES independent review is identity-independent-review-gallina-language-identity-r1.",
+      "artifact": "sces/artifacts/identity-research.jsonl",
+      "artifact_sha256": "6ec8a77e1ce5922e3f65dc6d887c1a7072a3dcb94628cd95bcd4eadc26530fea"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/industrial_census_review",
+    "date": "2026-12-12",
+    "assessment": "The independent December obligation-v1 review checked this exact entity:574fe6265be158c98b3d60329ab94cda:profile:identity key, selected claim and frozen entity, source and two phase receipts, and the source-specific boundary recorded for Gallina. It cleared only the narrow identity mapping. The original claim's distinct SCES independent review is identity-independent-review-gallina-language-identity-r1 with retained trace sces/artifacts/identity-review.jsonl; this mapping review makes no new SCES acquisition or disposition claim.",
+    "artifact": "research/reviews/identity-obligation-breadth-review-2026-12-12.md",
+    "artifact_sha256": "682a931317079fddaca2e7cbf98ce19473e9a5f5c8aece4da86ebfa2f34f8bd5"
+  },
+  "reconsider_on": [
+    "A material correction to Coq V8.5pl3 Reference Manual, The Gallina specification language changes the cited Gallina identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes this exact assessed scope."
+  ]
+}

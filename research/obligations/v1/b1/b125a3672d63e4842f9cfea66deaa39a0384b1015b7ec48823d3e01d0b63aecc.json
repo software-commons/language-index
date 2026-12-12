@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:88e72f4c97e241a88f5f0f0e136f7f21:profile:identity",
+  "status": "established",
+  "summary": "The pinned SETL4 maintainer README identifies SETL4 as an implementation of SETL. This establishes the selected implementation identity, not a distinct SETL4 language, conformance, current activity, or a complete implementation history.",
+  "claims": [
+    {
+      "id": "setl4-maintainer-implementation-identity",
+      "kind": "claim",
+      "revision": 2
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a20770-7e15-7351-a674-2f9a5b918d58:01a20770-7f22-7531-9562-4d23172c12e0",
+      "date": "2026-11-23",
+      "locator": "https://raw.githubusercontent.com/setl4/setl4/6e9d97cf1d8e1c453a74a8c5c8c405fbeec29e66/README.md",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification setl-family-repair-rc5-research-setl4-maintainer-implementation-identity-r2 directly inspected SETL4 project README at this locator, matching source SHA-256 05585d068c1bfe86cc1f7c9bdf0968dfffb139fe4e5198ec0fca7e4cde482d55 and the exact selected identity claim. The trace retains its acquisition receipt; the later SCES independent review is setl-family-repair-rc5-independent-review-setl4-maintainer-implementation-identity-r2.",
+      "artifact": "sces/artifacts/setl-family-repair-rc5-research.jsonl",
+      "artifact_sha256": "1794b1d031ca5cd03bb001efe590a95c62757fd1da92f61a8496c545bc7043e1"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/industrial_census_review",
+    "date": "2026-12-12",
+    "assessment": "The independent December obligation-v1 review checked this exact entity:88e72f4c97e241a88f5f0f0e136f7f21:profile:identity key, selected claim and frozen entity, source and two phase receipts, and the source-specific boundary recorded for SETL4. It cleared only the narrow identity mapping. The original claim's distinct SCES independent review is setl-family-repair-rc5-independent-review-setl4-maintainer-implementation-identity-r2 with retained trace sces/artifacts/setl-family-repair-rc5-review.jsonl; this mapping review makes no new SCES acquisition or disposition claim.",
+    "artifact": "research/reviews/identity-obligation-batch2-review-2026-12-12.md",
+    "artifact_sha256": "ad840f019e32dcf049dc4e7936a0e408ec8b00f433b5da1522d54382165fb3f9"
+  },
+  "reconsider_on": [
+    "A material correction to SETL4 project README changes the cited SETL4 identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes this exact assessed scope."
+  ]
+}

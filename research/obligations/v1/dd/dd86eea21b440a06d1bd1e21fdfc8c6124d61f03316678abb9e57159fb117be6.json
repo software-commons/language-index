@@ -1,0 +1,35 @@
+{
+  "version": "obligation-v1",
+  "key": "entity:dc92f24fa5565006b417c615116e12c1:profile:identity",
+  "status": "established",
+  "summary": "The HCL Informix 4GL Concepts and Use manual explicitly identifies 4GL as a programming language and describes its compiler and Rapid Development System separately. This establishes the selected Informix 4GL language identity, not the database or product packaging.",
+  "claims": [
+    {
+      "id": "informix-4gl-language-identity",
+      "kind": "claim",
+      "revision": 1
+    }
+  ],
+  "search": [
+    {
+      "execution": "codex-rollout:01a20696-e192-7ce0-90d5-cb0260736d16:01a20727-4a27-7100-90d6-8620d70f2e89",
+      "date": "2026-11-23",
+      "locator": "https://help.hcl-software.com/hclinformix/15.0/pdf/4gl/HCL_4GL%20Concepts%20and%20Use%2C%20v7.51.pdf",
+      "outcome": "inspected",
+      "note": "Historical SCES research verification archive-replay-research-informix-4gl-language-identity-r1 directly inspected HCL Informix 4GL Concepts and Use, Version 7.51 at this locator, matching source SHA-256 9d4389516ae597da62d153b0c8830d76cb300978b7e035c5b4112a522bbc9f8f and the exact selected identity claim. The trace retains its acquisition receipt; the later SCES independent review is archive-replay-independent-review-informix-4gl-language-identity-r1.",
+      "artifact": "sces/artifacts/archive-replay-research.jsonl",
+      "artifact_sha256": "0ede9cd9dacb0ead673cebb6fbfad1f14c4a7e7d0b913c71c050422f3fcf4ee5"
+    }
+  ],
+  "review": {
+    "execution": "codex-collaboration-task:/root/industrial_census_review",
+    "date": "2026-12-12",
+    "assessment": "The independent December obligation-v1 review checked this exact entity:dc92f24fa5565006b417c615116e12c1:profile:identity key, selected claim and frozen entity, source and two phase receipts, and the source-specific boundary recorded for Informix 4GL. It cleared only the narrow identity mapping. The original claim's distinct SCES independent review is archive-replay-independent-review-informix-4gl-language-identity-r1 with retained trace sces/artifacts/archive-replay-review.jsonl; this mapping review makes no new SCES acquisition or disposition claim.",
+    "artifact": "research/reviews/identity-obligation-batch3-review-2026-12-12.md",
+    "artifact_sha256": "bcdb559602bd701629751cf272317ebbf3c9722b4fd763ceddbb3d6bb29d0c41"
+  },
+  "reconsider_on": [
+    "A material correction to HCL Informix 4GL Concepts and Use, Version 7.51 changes the cited Informix 4GL identity boundary.",
+    "Material counterevidence or a change to the accepted entity, selected claim, source edition, or current SCES disposition changes this exact assessed scope."
+  ]
+}
