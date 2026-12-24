@@ -18,7 +18,7 @@ REVISION = re.compile(r"(?:[0-9a-f]{40}|v?[0-9]+\.[0-9]+(?:\.[0-9]+)?(?:-[a-z0-9
 LANGUAGE_KINDS = {"language", "family", "dialect", "edition", "implementation"}
 DISPOSITIONS = {"canonical", "dialect", "family", "alias", "implementation", "out-of-scope",
                 "duplicate", "rejected", "unresolved"}
-SCES_COMMIT = "ab26f278422772f2d9e5d4dd016407d14372a710"
+SCES_COMMIT = "71bd4a3e651253ede1e4506e4db6781043ff4837"
 REPOSITORY = "software-commons/language-index"
 DATASET = "language-index"
 DOMAIN_SCHEMA = "registry-v1"
@@ -331,7 +331,8 @@ class Index:
         selection = read(selection_path)
         directory = self.root / "sces" / "releases" / selection["release"]
         report = read(directory / "qualification.json")
-        payload = read(directory / "claims.json")
+        require(report.get("release") == selection["release"], "Publication and report release differ")
+        payload = self.release_payload(report)
         require(report["repository"] == REPOSITORY and not report["synthetic"],
                 "Synthetic or foreign release cannot qualify Language Index")
         require(report["dataset"] == DATASET and report["schema_version"] == DOMAIN_SCHEMA,
@@ -347,6 +348,39 @@ class Index:
             if entity["kind"] == "language":
                 require("e-" + entity["id"] in profiled, f"Missing qualified profile facet: {entity['id']}")
         return report, claims
+
+    def release_payload(self, report):
+        """Load every checked SCES claim part in report order for offline consumers."""
+        release = report.get("release")
+        require(type(release) is str and KEY.fullmatch(release), "Invalid release identity")
+        directory = self.root / "sces" / "releases" / release
+        artifacts = report.get("artifacts")
+        require(type(artifacts) is list and artifacts, "Missing release claim artifacts")
+        names = (["claims.json"] if len(artifacts) == 1 else
+                 [f"claims-{number:04d}.json" for number in range(1, len(artifacts) + 1)])
+        expected = {directory / name for name in names}
+        require(set(directory.glob("claims*.json")) == expected, "Incomplete or extra claim parts")
+        payload = []
+        prefix = f"sces/releases/{release}/"
+        for artifact, name in zip(artifacts, names):
+            require(type(artifact) is dict and set(artifact) == {"path", "sha256"} and
+                    artifact["path"] == prefix + name and
+                    type(artifact["sha256"]) is str and
+                    re.fullmatch(r"[0-9a-f]{64}", artifact["sha256"]),
+                    "Invalid or unordered release claim artifact")
+            data = (directory / name).read_bytes()
+            require(sha256(data).hexdigest() == artifact["sha256"], "Release claim artifact digest differs")
+            rows = decode(data)
+            require(type(rows) is list and rows, "Empty or invalid release claim part")
+            payload.extend(rows)
+        refs = []
+        for row in payload:
+            require(type(row) is dict and type(row.get("claim")) is dict and
+                    reference({key: row["claim"].get(key) for key in ("kind", "id", "revision")}),
+                    "Invalid release claim row")
+            refs.append({key: row["claim"][key] for key in ("kind", "id", "revision")})
+        require(refs == report.get("claims"), "Selected claim references differ from release payload")
+        return payload
 
     def bind_payload(self, payload):
         """Check that projected registry fields agree with the supplied SCES payload."""

@@ -8,4 +8,4 @@ Language Index is Software Commons' evidence-governed reference for software lan
 - [Publication control](docs/PUBLICATION.md)
 - [Population research and coverage methodology](research/campaigns/README.md)
 
-Research and publication follow [SCES-1.0](https://github.com/software-commons/.github/blob/ab26f278422772f2d9e5d4dd016407d14372a710/docs/standards/EVIDENCE_STANDARD.md). This repository contains the registry tooling and research procedures. Each canonical dataset release requires a versioned SCES qualification report.
+Research and publication follow [SCES-1.0](https://github.com/software-commons/.github/blob/71bd4a3e651253ede1e4506e4db6781043ff4837/docs/standards/EVIDENCE_STANDARD.md). This repository contains the registry tooling and research procedures. Each canonical dataset release requires a versioned SCES qualification report.

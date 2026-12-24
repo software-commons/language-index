@@ -1,6 +1,7 @@
 """Test shared index invariants without real language evidence."""
 
 from copy import deepcopy
+from hashlib import sha256
 from pathlib import Path
 import subprocess
 import sys
@@ -136,6 +137,30 @@ class RegistryArchitecture(unittest.TestCase):
         write(self.root, entity_path(FIRST), entity(FIRST, "language", "Fixture Alpha"))
         with self.assertRaises(RegistryError):
             Index(self.root).qualified()
+
+    def test_release_payload_requires_all_ordered_checked_parts(self):
+        release = "fixture-multipart"
+        directory = f"sces/releases/{release}"
+        refs = [ref("claim", "fixture-first"), ref("claim", "fixture-second")]
+        artifacts = []
+        for number, claim in enumerate(refs, 1):
+            name = f"claims-{number:04d}.json"
+            path = write(self.root, f"{directory}/{name}", [{"claim": claim, "dependencies": []}])
+            artifacts.append({"path": f"{directory}/{name}", "sha256": sha256(path.read_bytes()).hexdigest()})
+        report = {"release": release, "artifacts": artifacts, "claims": refs}
+        index = Index(self.root)
+        self.assertEqual([row["claim"] for row in index.release_payload(report)], refs)
+
+        with self.assertRaisesRegex(RegistryError, "unordered"):
+            index.release_payload(dict(report, artifacts=list(reversed(artifacts))))
+        with self.assertRaisesRegex(RegistryError, "references differ"):
+            index.release_payload(dict(report, claims=list(reversed(refs))))
+        (self.root / directory / "claims-0002.json").write_bytes(b"[]\n")
+        with self.assertRaisesRegex(RegistryError, "digest differs"):
+            index.release_payload(report)
+        (self.root / directory / "claims-0002.json").unlink()
+        with self.assertRaisesRegex(RegistryError, "Incomplete"):
+            index.release_payload(report)
 
     def test_unpinned_cross_index_reference_is_rejected(self):
         target = {"id": SECOND, "index": "software-commons/runtime-index", "revision": "main"}
