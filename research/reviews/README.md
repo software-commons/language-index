@@ -1,6 +1,6 @@
 # Independent review and acquisition receipts
 
-Follow the [pinned SCES research protocol](https://github.com/software-commons/.github/blob/ab26f278422772f2d9e5d4dd016407d14372a710/docs/protocols/CODEX_RESEARCH_PROTOCOL.md). This directory describes how to capture and inspect evidence. Put production verification records in `sces/records/verification/` and their permitted receipt excerpts in `sces/artifacts/`.
+Follow the [pinned SCES research protocol](https://github.com/software-commons/.github/blob/71bd4a3e651253ede1e4506e4db6781043ff4837/docs/protocols/CODEX_RESEARCH_PROTOCOL.md). This directory describes how to capture and inspect evidence. Put production verification records in `sces/records/verification/` and their permitted receipt excerpts in `sces/artifacts/`.
 
 ## Record the acquisition
 
