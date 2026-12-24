@@ -12,8 +12,8 @@ import unittest
 from test_architecture import FIRST, SECOND, Index, RegistryError, encode, entity, entity_path, ref, snapshots, write
 
 
-COMMIT = "ab26f278422772f2d9e5d4dd016407d14372a710"
-BUNDLE = "14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce"
+COMMIT = "71bd4a3e651253ede1e4506e4db6781043ff4837"
+BUNDLE = "94833c2d5ffff7f2d9b3ba99dd74f2573e115f54491b04530429e21a433b200d"
 
 
 @dataclass(frozen=True)
