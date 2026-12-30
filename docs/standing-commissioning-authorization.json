@@ -1,1 +1,45 @@
-{"actions":["commission","review-protected-controls","review-revised-candidates","activate-verified-governance","merge-through-protected-queue","clean-verified-integrated-branches"],"expiry":"completion-or-owner-revocation","integration_prs":{"software-commons/language-index":[3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"software-commons/license-index":[1]},"issued_on":"2026-11-23","kind":"standing-commissioning-owner-authorization","publication_authorization":"required-separately","repositories":["software-commons/language-index","software-commons/license-index"],"rulesets":[27874363,27875276],"scope":"commissioning-and-existing-integration"}
+{
+  "kind": "standing-commissioning-owner-authorization",
+  "scope": "license-index-documentation-172",
+  "repositories": ["software-commons/license-index"],
+  "repository_id": 1468281504,
+  "rulesets": [27875276],
+  "review_app_id": 5893334,
+  "integration_prs": {"software-commons/license-index": [172]},
+  "delegate": "Codex",
+  "issued_on": "2026-12-30",
+  "expiry": "completion-or-owner-revocation",
+  "publication_authorization": "required-separately",
+  "owner_record": {
+    "repository": "software-commons/language-index",
+    "ref": "refs/heads/codex-owner/license-index-documentation-172",
+    "path": "docs/standing-commissioning-authorization.json",
+    "parent": "fb4873aff55927076e4a651467c1e438cf88a926",
+    "owner_id": 93614894,
+    "owner_login": "TheCyberLocal",
+    "signer_login": "web-flow"
+  },
+  "target": {
+    "base_ref": "refs/heads/main",
+    "base": "3033daa6e6edb54ed4ca6e61ed7bb1dc688dd997",
+    "head_ref": "refs/heads/docs/knowledge-map-17",
+    "head": "dd2d67f5f73a491f2fbb17d6b0d6a4cd172eb66c",
+    "tree": "e77db8d4a8c5e86e1c8c64c0b2dae8a96845731d",
+    "only_modified_regular_blobs": {
+      "README.md": "d708f9128e665cb4f63a309dc5f742a146cda5e2",
+      "research/campaigns/aswf-and-man-pages-history.md": "bacfaac0c3c6421411ae7944df51dea43b3113cb"
+    }
+  },
+  "actions": [
+    "Commission an isolated reviewer profile solely for this candidate after independent review of this grant, the exact build and policy binding.",
+    "Qualify the exact reviewer on the existing isolated trial with distinct admission and final group reviews, required CI, evidence delivery and refusal of stale or changed inputs.",
+    "Activate only the independently verified digest against its checked predecessor, preserve prior receipts and retire the assignment deployment after reconciliation.",
+    "Submit only this candidate to independent admission, the mandatory singleton merge queue and independent final merge-group review."
+  ],
+  "conditions": [
+    "Verify the active organization owner, GitHub-verified owner commit, exact bytes, signed ref and revocation state before activation and throughout both review stages. Stop on drift, supersession, revocation, PR closure or merge. Preserve and reconcile audit records after termination.",
+    "Bind the exact test merge and queue commit independently to the named repository, base, head, tree, paths, patch, policy, frozen evidence, workflow sources, CI attempts, reviewer and audit receipts. Reject changed inputs, missing evidence, stale decisions and unresolved writes.",
+    "Preserve all existing protections, role separation, isolated operator confirmations, scope restrictions and required checks. No self-approval or reuse of previous grants, decisions, deployments or credentials as authority.",
+    "No authority for other production PRs, changed candidates, general commissioning, policy or protection changes, permission changes, credential issuance outside the established protected service, data changes, qualification of knowledge or publication."
+  ]
+}
