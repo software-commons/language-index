@@ -14,7 +14,7 @@ import sys
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from obligations import LANGUAGE_KINDS, Ledger, expected_obligations, read_json
+from obligations import LANGUAGE_KINDS, Ledger, read_json
 from scoped_coverage import (CoverageError, ScopedCoverage, SUPPORTED, TERMINAL,
                              canonical_hash, exact_date, family_of, require)
 
@@ -45,7 +45,15 @@ def assignment_path(subject, epoch):
 
 class ScopedCoverageV2(ScopedCoverage):
     def __init__(self, root, *, index=None, ontology=None):
-        super().__init__(root, index=index, ontology=ontology)
+        # Resolve the directory once. Read its contents at validation time,
+        # including on the first call if the files changed after construction.
+        self.root = Path(root).resolve()
+        self._provided_index = index
+        self._provided_ontology = ontology
+
+    def _begin_run(self):
+        """Rebuild the census, schemas and per-run state for this traversal."""
+        super().__init__(self.root, index=self._provided_index, ontology=self._provided_ontology)
         schema_path = self.root / "schemas/domain/scoped-coverage-v2.schema.json"
         require(schema_path.is_file() and schema_path.resolve() == schema_path,
                 "Missing or linked scoped-coverage v2 schema")
@@ -274,6 +282,7 @@ class ScopedCoverageV2(ScopedCoverage):
         return counts
 
     def validate(self):
+        self._begin_run()
         inventory_path = (BASE / "inventory.json").as_posix()
         inventory = self._load(inventory_path)
         require(inventory["record_type"] == "inventory", "Expected scoped v2 inventory")
@@ -364,7 +373,10 @@ class ScopedCoverageV2(ScopedCoverage):
             counts.update(self._partition(row, path_text, frame, ledger))
         require(used == set(frames), "Every declared source frame needs a scoped partition")
         missing_epoch = 0
-        supported_expected = {key for key in self.expected if family_of(key) in SUPPORTED}
+        # Family and implementation histories stay in the census, but
+        # only languages, dialects and editions may have v2 epochs.
+        supported_expected = {key for key in self.expected
+                              if family_of(key) in SUPPORTED and key.split(":")[1] in expected_subjects}
         for key in supported_expected:
             family = family_of(key)
             subject = key.split(":")[1]

@@ -10,7 +10,9 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+from index import Index
 from obligations import expected_obligations
+from ontology import Ontology
 from scoped_coverage import CoverageError, canonical_hash
 from scoped_coverage_v2 import (ScopedCoverageV2, applicability_path,
                                 assignment_path, epoch_path, frame_path,
@@ -155,6 +157,123 @@ class ScopedCoverageV2Tests(unittest.TestCase):
             "decision": self.base._pair("feature-applicability")}
         assignment = self.assignment_rosters[LANGUAGE, self.epoch]["assignments"][0]
         assignment.update(frames=[self.base.frame["id"]], state="assigned")
+
+    def test_revalidation_reloads_domain_findings_and_discards_old_epochs(self):
+        validator = ScopedCoverageV2(self.root, index=self.base.index,
+                                     ontology=self.base.ontology)
+        first = validator.validate()
+        self.assertEqual(validator.validate(), first)
+        observation = self.base.observation
+        uid = observation["id"]
+        path = f"registry/observations/{uid[:2]}/{uid}.json"
+        self.base._write(path, dict(observation, value="13"))
+        with self.assertRaisesRegex(CoverageError, "Claim does not match"):
+            validator.validate()
+        self.base._write(path, observation)
+        self.assertEqual(validator.validate(), first)
+
+    def test_family_and_implementation_history_cannot_take_a_language_epoch(self):
+        before = self._validate()
+        for uid, kind in (("8" * 32, "family"), ("9" * 32, "implementation")):
+            self.base.index.entities[uid] = {"id": uid, "kind": kind, "relations": []}
+        self._save()
+        after = self._validate()
+        for key in ("missing_supported_obligations", "missing_epoch_obligations",
+                    "represented_obligations"):
+            self.assertEqual(after[key], before[key])
+        added = after["expected_structural_obligations"] - before["expected_structural_obligations"]
+        self.assertGreater(added, 0)
+        self.assertEqual(after["unsupported_structural_obligations"],
+                         before["unsupported_structural_obligations"] + added)
+        self.assertFalse(after["complete_shape"])
+        self.assertFalse(after["release_qualified"])
+
+    def _filesystem_census(self):
+        declaration = {"snapshot": "demo", "campaign": "demo", "cutoff": "2026-12-10",
+                       "scope": "Synthetic population", "method": "Synthetic discovery",
+                       "limitations": ["Synthetic data only"]}
+        for name in ("current", "snapshots/demo"):
+            self.base._write(f"registry/coverage/{name}.json", declaration)
+        self.base.index = Index(self.root)
+        self.base.ontology = Ontology(self.root)
+        self.assignment_rosters[LANGUAGE, self.epoch] = self._assignments(LANGUAGE, self.epoch)
+        self._save()
+
+    def _write_family(self):
+        uid = "9" * 32
+        return self.base._write(f"registry/entities/{uid[:2]}/{uid}.json", {
+            "id": uid, "kind": "family", "name": "Synthetic family", "aliases": [],
+            "state": "active", "relations": [],
+            "identity_claim": {"kind": "claim", "id": "family-identity", "revision": 1}})
+
+    def _write_application(self):
+        return self.base._write("ontology/v1/applications/general.json", {
+            "version": "ontology-v1", "kind": "application", "id": "general",
+            "label": "General", "definition": "Additional synthetic application."})
+
+    def test_reload_filesystem_census_between_calls_and_before_first_call(self):
+        self._filesystem_census()
+        reused = ScopedCoverageV2(self.root)
+        self.assertEqual(reused.validate()["expected_structural_obligations"], 28)
+        pending = ScopedCoverageV2(self.root)
+        self._write_family()
+        for validator in (reused, pending, ScopedCoverageV2(self.root)):
+            with self.assertRaisesRegex(CoverageError, "Inventory entities differs"):
+                validator.validate()
+        self.base.index = Index(self.root)
+        self._save()
+        expanded = reused.validate()
+        self.assertEqual(expanded["expected_structural_obligations"], 37)
+        self.assertEqual(expanded, ScopedCoverageV2(self.root).validate())
+
+        self._write_application()
+        for validator in (reused, ScopedCoverageV2(self.root)):
+            with self.assertRaisesRegex(CoverageError, "expected_obligations differs"):
+                validator.validate()
+        self.base.ontology = Ontology(self.root)
+        self._save()
+        updated = reused.validate()
+        self.assertEqual(updated["expected_structural_obligations"], 38)
+        self.assertEqual(updated, ScopedCoverageV2(self.root).validate())
+        self.assertFalse(updated["release_qualified"])
+
+    def test_partial_injection_keeps_only_supplied_census_inputs(self):
+        self._filesystem_census()
+        fixed_index = ScopedCoverageV2(self.root, index=self.base.index)
+        fixed_ontology = ScopedCoverageV2(self.root, ontology=self.base.ontology)
+        original = fixed_index.validate()
+        self.assertEqual(fixed_ontology.validate(), original)
+        family = self._write_family()
+        self.assertEqual(fixed_index.validate(), original)
+        self.assertIs(fixed_index.index, self.base.index)
+        with self.assertRaisesRegex(CoverageError, "Inventory entities differs"):
+            fixed_ontology.validate()
+        family.unlink()
+        self._write_application()
+        self.assertEqual(fixed_ontology.validate(), original)
+        self.assertIs(fixed_ontology.ontology, self.base.ontology)
+        with self.assertRaisesRegex(CoverageError, "expected_obligations differs"):
+            fixed_index.validate()
+
+    def test_revalidation_reloads_schemas_even_with_injected_census(self):
+        validator = ScopedCoverageV2(self.root, index=self.base.index, ontology=self.base.ontology)
+        original = validator.validate()
+        current = self.root / "schemas/domain/scoped-coverage-v2.schema.json"
+        raw = current.read_bytes()
+        schema = json.loads(raw)
+        schema["$defs"]["inventory"]["properties"]["research_cutoff"] = {"const": "2000-01-01"}
+        current.write_text(json.dumps(schema), encoding="utf-8")
+        with self.assertRaisesRegex(CoverageError, "Scoped coverage schema rejected"):
+            validator.validate()
+        current.write_bytes(raw)
+        self.assertEqual(validator.validate(), original)
+        legacy_schema = self.root / "schemas/domain/scoped-coverage-v1.schema.json"
+        legacy_raw = legacy_schema.read_bytes()
+        legacy_schema.unlink()
+        with self.assertRaisesRegex(CoverageError, "Missing or linked scoped-coverage schema"):
+            validator.validate()
+        legacy_schema.write_bytes(legacy_raw)
+        self.assertEqual(validator.validate(), original)
 
     def test_valid_metric_keeps_parent_epoch_and_release_closed(self):
         result = self._validate()
